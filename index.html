@@ -27,8 +27,8 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .play{width:58px;height:58px;border-radius:50%;background:#fff;color:var(--a);font-size:21px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .me{flex:1;display:flex;flex-direction:column;overflow:hidden;padding:10px 14px 0}
 .bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.bar select{background:var(--a);color:#fff;border:0;border-radius:999px;font-weight:800;padding:0 12px;min-height:40px;max-width:52%}
-.pill{min-height:36px;padding:0 12px;border-radius:999px;background:var(--soft);font-weight:700;font-size:13px}
+.bar select{background:var(--a);color:#fff;border:0;border-radius:999px;font-weight:800;padding:0 12px;min-height:40px;flex:1 1 0;max-width:46%}
+.pill{min-height:36px;padding:0 10px;border-radius:999px;background:var(--soft);font-weight:700;font-size:13px}
 .pill.on{background:var(--sun);color:#1e1e1e}
 .sos{background:#b93a32;color:#fff;margin-left:auto}
 .search{width:100%;font-size:16px;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);min-height:48px}
@@ -44,6 +44,8 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px}
 .seg button{min-height:32px;padding:0 10px;border-radius:999px;font-weight:800;font-size:12px;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--a);color:#fff}
+.go{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;border-radius:16px;background:var(--a);color:#fff;font-weight:900;text-decoration:none;margin-bottom:8px;padding:6px 12px}
+.go.b{background:var(--sun);color:#1e1e1e}
 .note{font-size:13px;color:var(--mute);margin:4px 0 8px}
 .ov{position:fixed;inset:0;z-index:9;background:var(--bg);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 24px}
 .ov h2{margin:0 0 10px;font-size:26px;font-weight:900}
@@ -159,14 +161,17 @@ const TH=[
 ['ร้านขายยาอยู่ที่ไหน{q}','ran khaï ya you thi-naï {k}'],['เจ็บตรงนี้{p}','tchèp trong ni {k}'],['กระเป๋าเงินของ{i}ถูกขโมย{p}','kra-pao ngeun khong {I} thouk kha-moï {k}']
 ];
 const THUI={hello:'สวัสดี{p} {i}พูดภาษาฝรั่งเศส และกำลังใช้แอปแปลภาษา ขอบคุณที่รอ{p}',hellop:'สวัสดี{p} {i}พูดภาษาฝรั่งเศส และใช้แอปแปลภาษาแบบทันที ขอบคุณสำหรับความเข้าใจ{p}',label:'ข้อความถึงคุณ',ph:'คำตอบของคุณ…',reply:'ตอบกลับ',mic:'แตะไมโครโฟนบนแป้นพิมพ์ แล้วพูดได้เลย',turn:'ถึงตาคุณแล้ว ตอบได้ด้านล่าง'};
-const VC=['Nombres','Directions','Manger','Pratique','Lieux','Santé'];
+const VC=['Nombres','Directions','Manger','Pratique','Lieux','Santé','Conversation','Muay thaï','Massage & loisirs'];
 const VOC=[
 [0,'1','หนึ่ง','neung'],[0,'2','สอง','song'],[0,'3','สาม','sam'],[0,'4','สี่','si'],[0,'5','ห้า','ha'],[0,'6','หก','hok'],[0,'7','เจ็ด','tchèt'],[0,'8','แปด','pèt'],[0,'9','เก้า','kao'],[0,'10','สิบ','sip'],[0,'20','ยี่สิบ','yi-sip'],[0,'50','ห้าสิบ','ha-sip'],[0,'100','หนึ่งร้อย','neung roï'],[0,'500','ห้าร้อย','ha roï'],[0,'1 000','หนึ่งพัน','neung phan'],
 [1,'À gauche','ซ้าย','saï'],[1,'À droite','ขวา','khwa'],[1,'Tout droit','ตรงไป','trong paï'],[1,'Ici','ที่นี่','thi-ni'],[1,'Là-bas','ที่นั่น','thi-nan'],[1,'Près','ใกล้','klaï (ton descendant)'],[1,'Loin','ไกล','klaï (ton neutre)'],[1,'Arrêtez-vous ici','จอดที่นี่','tchot thi-ni'],[1,'Demi-tour','กลับรถ','klap rot'],
 [2,'De l\u2019eau (bouteille)','น้ำเปล่า','nam plao'],[2,'Sans glaçons','ไม่ใส่น้ำแข็ง','maï saï nam-khèng'],[2,'Riz','ข้าว','khao'],[2,'Poulet','ไก่','kaï'],[2,'Porc','หมู','mou'],[2,'Bœuf','เนื้อ','neua'],[2,'Crevettes','กุ้ง','koung'],[2,'Poisson','ปลา','pla'],[2,'Légumes','ผัก','phak'],[2,'Pas épicé','ไม่เผ็ด','maï phèt'],[2,'Un peu épicé','เผ็ดนิดหน่อย','phèt nit-noï'],[2,'Sans sucre','ไม่ใส่น้ำตาล','maï saï nam-tan'],[2,'Végétarien','มังสวิรัติ','mang-sa-wi-rat'],[2,'Café','กาแฟ','ka-fè'],[2,'Bière','เบียร์','bia'],[2,'Fruits','ผลไม้','phon-la-maï'],[2,'À emporter','ใส่ถุง','saï thoung'],
 [3,'Oui','ใช่','tchaï'],[3,'Non','ไม่ใช่','maï tchaï'],[3,'D\u2019accord','โอเค','o-ké'],[3,'Pas de souci','ไม่เป็นไร','maï pen raï'],[3,'Combien ?','เท่าไหร่','thao-raï'],[3,'Cher','แพง','phèng'],[3,'Pas cher','ถูก','thouk'],[3,'Une réduction ?','ลดได้ไหม','lot daï maï'],[3,'Ouvert','เปิด','peut'],[3,'Fermé','ปิด','pit'],[3,'Aujourd\u2019hui','วันนี้','wan-ni'],[3,'Demain','พรุ่งนี้','phroung-ni'],[3,'Hier','เมื่อวาน','meua-wan'],[3,'Maintenant','ตอนนี้','ton-ni'],[3,'Attendez','รอสักครู่','ro sak-khrou'],
 [4,'Hôtel','โรงแรม','rong-rèm'],[4,'Plage','ชายหาด','tchaï-hat'],[4,'Temple','วัด','wat'],[4,'Marché','ตลาด','ta-lat'],[4,'Aéroport','สนามบิน','sa-nam-bin'],[4,'Bateau','เรือ','reua'],[4,'Gare routière','สถานีขนส่ง','sa-tha-ni khon-song'],[4,'Toilettes','ห้องน้ำ','hong-nam'],[4,'Restaurant','ร้านอาหาร','ran a-han'],
-[5,'Pharmacie','ร้านขายยา','ran khaï ya'],[5,'Hôpital','โรงพยาบาล','rong pha-ya-ban'],[5,'Police','ตำรวจ','tam-rouat'],[5,'Médicament','ยา','ya'],[5,'Fièvre','ไข้','khaï'],[5,'Mal au ventre','ปวดท้อง','pouat thong'],[5,'Mal à la tête','ปวดหัว','pouat houa'],[5,'Moustique','ยุง','young'],[5,'Crème solaire','ครีมกันแดด','khrim kan-dèt'],[5,'Allergie','แพ้','phè']
+[5,'Pharmacie','ร้านขายยา','ran khaï ya'],[5,'Hôpital','โรงพยาบาล','rong pha-ya-ban'],[5,'Police','ตำรวจ','tam-rouat'],[5,'Médicament','ยา','ya'],[5,'Fièvre','ไข้','khaï'],[5,'Mal au ventre','ปวดท้อง','pouat thong'],[5,'Mal à la tête','ปวดหัว','pouat houa'],[5,'Moustique','ยุง','young'],[5,'Crème solaire','ครีมกันแดด','khrim kan-dèt'],[5,'Allergie','แพ้','phè'],
+[6,'Ça va ?','สบายดีไหม{q}','sa-baï di maï {k}'],[6,'Ça va bien, merci','สบายดี ขอบคุณ{p}','sa-baï di, khop-khoun {k}'],[6,'Comment vous appelez-vous ?','คุณชื่ออะไร{q}','khoun tcheu a-raï {k}'],[6,'Je m\u2019appelle …','{i}ชื่อ … {p}','{I} tcheu … {k}'],[6,'Je viens de France','{i}มาจากฝรั่งเศส{p}','{I} ma tchak fa-rang-sèt {k}'],[6,'Je ne parle pas thaï','{i}พูดภาษาไทยไม่ได้{p}','{I} phout pha-sa thaï maï daï {k}'],[6,'Un peu','นิดหน่อย','nit-noï'],[6,'Au revoir, à bientôt','แล้วพบกันใหม่{p}','lèo phop kan maï {k}'],[6,'Bonne nuit','ราตรีสวัสดิ์','ra-tri sa-wat'],[6,'C\u2019est très beau','สวยมาก','souay mak'],[6,'J\u2019ai faim','{i}หิวแล้ว{p}','{I} hiou lèo {k}'],[6,'J\u2019ai soif','{i}หิวน้ำ{p}','{I} hiou nam {k}'],[6,'Je suis fatigué','{i}เหนื่อย{p}','{I} neuay {k}'],[6,'Pas de problème','ไม่เป็นไร{p}','maï pen raï {k}'],[6,'Santé ! (trinquer)','ชนแก้ว!','tchon kèo !'],
+[7,'Camp de muay thaï','ค่ายมวยไทย','khaï mouay thaï'],[7,'Je cherche un camp d\u2019entraînement','{i}กำลังหาค่ายมวย{p}','{I} kam-lang ha khaï mouay {k}'],[7,'Où est le camp le plus proche ?','ค่ายมวยที่ใกล้ที่สุดอยู่ที่ไหน{q}','khaï mouay thi klaï thi-sout you thi-naï {k}'],[7,'Combien coûte un entraînement ?','ซ้อมครั้งหนึ่งเท่าไหร่{q}','som khrang neung thao-raï {k}'],[7,'Combien pour une semaine ?','หนึ่งอาทิตย์เท่าไหร่{q}','neung a-thit thao-raï {k}'],[7,'À quelle heure commence l\u2019entraînement ?','เริ่มซ้อมกี่โมง{q}','reum som ki mong {k}'],[7,'Je suis débutant','{i}เป็นมือใหม่{p}','{I} pen meu maï {k}'],[7,'Cours privé','เรียนตัวต่อตัว','rian toua to toua'],[7,'Gants de boxe','นวม','nouam'],[7,'Bandes de boxe','ผ้าพันมือ','pha phan meu'],[7,'Combat / match de boxe','ชกมวย','tchok mouay'],[7,'Stade de boxe','สนามมวย','sa-nam mouay'],[7,'Pause','พัก','phak'],
+[8,'Massage thaï','นวดแผนไทย','nouat phèn thaï'],[8,'Massage des pieds','นวดเท้า','nouat thao'],[8,'Plus fort','แรงขึ้น{p}','rèng kheun {k}'],[8,'Plus doux','เบาๆ{p}','bao bao {k}'],[8,'Ça fait mal','เจ็บ{p}','tchèp {k}'],[8,'Combien pour une heure ?','ชั่วโมงละเท่าไหร่{q}','tchoua-mong la thao-raï {k}'],[8,'Louer un scooter','เช่ารถมอเตอร์ไซค์','tchao rot mo-teu-saï'],[8,'Combien par jour ?','วันละเท่าไหร่{q}','wan la thao-raï {k}'],[8,'Parasol','ร่ม','rom'],[8,'Excursion en bateau','ทัวร์เรือ','thoua reua']
 ];
 function thx(s,q){const m=S.sex!=='f';return s.replace(/\{p\}/g,m?'ครับ':'ค่ะ').replace(/\{q\}/g,m?'ครับ':'คะ').replace(/\{i\}/g,m?'ผม':'ฉัน').replace(/\{k\}/g,m?'khrap':'kha').replace(/\{I\}/g,m?'phom':'tchan')}
 
@@ -214,7 +219,7 @@ let P=pack(S.lang),cat=-1,last='';
 
 /* voix */
 const SS=window.speechSynthesis||null;
-function voice(code){if(!SS)return null;const vs=SS.getVoices(),n=v=>v.lang.toLowerCase().replace('_','-'),c=code.toLowerCase();return vs.find(v=>n(v)===c)||vs.find(v=>n(v).startsWith(c.slice(0,2)))||null}
+function voice(code){if(!SS)return null;const vs=SS.getVoices(),n=v=>v.lang.toLowerCase().replace('_','-'),c=code.toLowerCase();const m=vs.filter(v=>n(v)===c||n(v).startsWith(c.slice(0,2)));return m.find(v=>v.localService&&!/siri|premium|enhanced|améliorée/i.test(v.name))||m.find(v=>v.localService)||m[0]||null}
 if(SS){try{SS.getVoices();SS.onvoiceschanged=()=>SS.getVoices()}catch(e){}}
 function say(t,force){if(!SS||!t||(!S.sound&&!force))return;try{SS.cancel();const code=L(S.lang)[2],u=new SpeechSynthesisUtterance(String(t).replace(/…/g,''));u.lang=code;const v=voice(code);if(v)u.voice=v;u.rate=S.slow?.72:.95;SS.speak(u)}catch(e){}}
 
@@ -223,14 +228,22 @@ function show(t){last=t;$('tMsg').textContent=t;fit();say(t)}
 function head(){P=pack(S.lang);$('tLbl').textContent=P.label;last='';$('tMsg').textContent=P.hello;fit();
  $('sexBox').innerHTML=S.lang==='th'?`<div class="seg" style="margin-bottom:8px" role="group" aria-label="Politesse"><button data-sex="m" aria-pressed="${S.sex!=='f'}">Je suis un homme</button><button data-sex="f" aria-pressed="${S.sex==='f'}">Je suis une femme</button></div>`:'';
  $('sound').classList.toggle('on',S.sound);$('sound').textContent=S.sound?'Son':'Muet';$('slow').classList.toggle('on',S.slow)}
+const STOP=new Set(['le','la','les','de','des','du','un','une','et','je','tu','il','vous','me','ma','mon','est','au','aux','en','pour','avec','ce','cette','qui','que','ou','svp','plait','sil']);
+const toks=q=>q.split(' ').filter(w=>w.length>1&&!STOP.has(w));
+const score=(t,qs)=>{const n=' '+norm(t)+' ';return qs.reduce((a,w)=>a+(n.includes(' '+w)?1:0),0)};
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 function render(){
  const th=S.lang==='th',q=norm($('q').value);
  if(cat>=100&&!th)cat=-1;
  const used=new Set(FR.map(([ci],i)=>P.ph[i]?ci:-1));
  $('cats').innerHTML=[[-1,'Tout'],...C.map((c,i)=>[i,c[0]]).filter(([i])=>used.has(i)),...(th?VC.map((n,k)=>[100+k,'Mots · '+n]):[])].map(([i,n])=>`<button data-c="${i}" aria-pressed="${i===cat}">${esc(n)}</button>`).join('');
- let h=FR.map(([ci,p],i)=>[ci,p,P.ph[i],i]).filter(([ci,p,t])=>t&&cat<100&&(cat<0||ci===cat)&&(!q||norm(p[0]+' '+t[0]).includes(q))).map(([ci,p,t,i])=>`<button class="row" data-i="${i}"><small>${esc(p[0])}</small><b>${esc(t[0])}</b>${t[1]?`<i>${esc(t[1])}</i>`:''}<span>&#9654;</span></button>`).join('');
- if(th)h+=VOC.map((v,i)=>[v,i]).filter(([v])=>(cat<0||cat===100+v[0])&&(!q||norm(v[1]+' '+v[2]).includes(q))).map(([v,i])=>`<button class="row" data-v="${i}"><small>${esc(VC[v[0]])} · ${esc(v[1])}</small><b>${esc(v[2])}</b><i>${esc(v[3])}</i><span>&#9654;</span></button>`).join('');
+ const qs=toks(q),out=[];
+ FR.forEach(([ci,p],i)=>{const t=P.ph[i];if(!t||cat>=100||(cat>=0&&ci!==cat))return;const sc=qs.length?score(p[0]+' '+t[0],qs):1;if(sc>0)out.push([sc,`<button class="row" data-i="${i}"><small>${esc(p[0])}</small><b>${esc(t[0])}</b>${t[1]?`<i>${esc(t[1])}</i>`:''}<span>&#9654;</span></button>`])});
+ if(th)VOC.forEach((v,i)=>{if(cat>=0&&cat!==100+v[0])return;const sc=qs.length?score(v[1],qs)+(norm(v[1])===q?5:0):1;if(sc>0)out.push([sc,`<button class="row" data-v="${i}"><small>${esc(VC[v[0]])} · ${esc(v[1])}</small><b>${esc(thx(v[2]))}</b><i>${esc(thx(v[3]))}</i><span>&#9654;</span></button>`])});
+ if(qs.length)out.sort((a,b)=>b[0]-a[0]);
+ const raw=$('q').value.trim(),sc=n=>`shortcuts://run-shortcut?name=${encodeURIComponent(n)}&input=text&text=${encodeURIComponent(raw)}`;
+ const go=raw?`<a class="go" href="${sc('Passerelle')}">Traduire tout ce texte (hors ligne) →</a><a class="go b" href="${sc('Passerelle FR')}">Sa réponse → en français</a>`:'';
+ const h=go+out.map(x=>x[1]).join('');
  $('list').innerHTML=(COL[S.lang]||th?'':'<p class="note">Version hors ligne : 20 phrases essentielles dans cette langue. Touche ▶ pour la prononciation.</p>')+(h||'<p class="note">Aucune phrase trouvée. Essaie un autre mot.</p>');
 }
 $('lang').innerHTML=LANGS.map(l=>`<option value="${l[0]}">${esc(l[1])}</option>`).join('');
@@ -241,7 +254,7 @@ $('sound').onclick=()=>{S.sound=!S.sound;if(!S.sound&&SS)SS.cancel();save();head
 $('slow').onclick=()=>{S.slow=!S.slow;save();head()};
 $('q').oninput=render;
 $('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=+b.dataset.c;render()};
-$('list').onclick=e=>{const b=e.target.closest('.row');if(!b)return;if(b.dataset.v!=null)show(VOC[+b.dataset.v][2]);else show(P.ph[+b.dataset.i][0])};
+$('list').onclick=e=>{const b=e.target.closest('.row');if(!b)return;if(b.dataset.v!=null)show(thx(VOC[+b.dataset.v][2]));else show(P.ph[+b.dataset.i][0])};
 $('tPlay').onclick=()=>say(last||$('tMsg').textContent,true);
 const EM=[['Union européenne','112','Police, pompiers, ambulance'],['Thaïlande · police touristique','1155','Parle anglais'],['Thaïlande','191 / 1669','Police / ambulance'],['Royaume-Uni','999','Ou 112'],['États-Unis · Canada','911','Police, pompiers, ambulance'],['Japon','110 / 119','Police / pompiers et ambulance']];
 $('ems').innerHTML=EM.map(([c,n,d])=>`<div class="em"><div><strong>${c}</strong><span>${d}</span></div><a href="tel:${n.split(' ')[0]}">${n}</a></div>`).join('');
