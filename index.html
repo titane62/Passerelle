@@ -19,109 +19,151 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 ui-rounded,-ap
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px}
 [hidden]{display:none!important}
-.them{flex:0 0 42%;position:relative;transform:rotate(180deg);background:var(--a);color:#fff;border-radius:0 0 30px 30px;overflow:hidden}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* moitié interlocuteur */
+.them{flex:0 0 36%;position:relative;transform:rotate(180deg);background:var(--a);color:#fff;border-radius:0 0 28px 28px;overflow:hidden}
 .deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.tin{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
-.lbl{font-size:14px;font-weight:700;opacity:.85}
-.msg{font-size:clamp(24px,7vw,44px);font-weight:900;line-height:1.15;max-width:22ch;overflow-wrap:anywhere}
-.play{width:58px;height:58px;border-radius:50%;background:#fff;color:var(--a);font-size:21px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.tin{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:14px 18px calc(14px + env(safe-area-inset-bottom))}
+.lbl{font-size:13px;font-weight:700;opacity:.85}
+.msg{font-size:clamp(22px,6.5vw,40px);font-weight:900;line-height:1.15;max-width:22ch;overflow-wrap:anywhere}
+.ta{display:flex;gap:10px;align-items:center}
+.play{width:54px;height:54px;border-radius:50%;background:#fff;color:var(--a);font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.ta .sm{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:18px}
+/* moitié voyageur */
 .me{flex:1;display:flex;flex-direction:column;overflow:hidden;padding:10px 14px 0}
-.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.bar select{background:var(--a);color:#fff;border:0;border-radius:999px;font-weight:800;padding:0 12px;min-height:40px;flex:1 1 0;max-width:46%}
-.pill{min-height:36px;padding:0 10px;border-radius:999px;background:var(--soft);font-weight:700;font-size:13px}
-.pill.on{background:var(--sun);color:#1e1e1e}
-.sos{background:#b93a32;color:#fff;margin-left:auto}
-.search{width:100%;font-size:16px;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);min-height:48px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none;flex:none}
-.chips button{flex:none;border-radius:999px;padding:0 13px;font-weight:800;font-size:13px;background:var(--soft);white-space:nowrap;min-height:38px}
-.chips button[aria-pressed=true]{background:var(--a);color:#fff}
-.list{flex:1;overflow-y:auto;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.bar{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.bar select{flex:1;background:var(--a);color:#fff;border:0;border-radius:999px;font-weight:800;padding:0 14px;min-height:44px}
+.ib{min-height:44px;padding:0 14px;border-radius:999px;background:var(--soft);font-weight:800;font-size:14px}
+.ib.on{background:var(--sun);color:#1e1e1e}
+.sos{background:#b93a32;color:#fff}
+.sw{position:relative;margin-bottom:8px}
+.sw input{width:100%;font-size:17px;padding:12px 46px 12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);min-height:52px}
+.sw input:focus{outline:none;border-color:var(--a)}
+.sw button{position:absolute;right:4px;top:4px;width:44px;height:44px;border-radius:50%;color:var(--mute);font-size:18px}
+.list{flex:1;overflow-y:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.quick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:72px;border-radius:18px;font-weight:800;font-size:12.5px;line-height:1.15;padding:6px}
+.quick b{font-size:22px;line-height:1}
+.qa{background:var(--sun);color:#1e1e1e}.qb{background:var(--a);color:#fff}.qc{background:#f28b5b;color:#1e1e1e}.qd{background:light-dark(#d8eee3,#21403a);color:var(--ink)}
+.sec{font-size:13px;font-weight:800;color:var(--mute);margin:4px 2px 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;min-height:66px;border-radius:16px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--a));font-weight:800;font-size:15px;line-height:1.2}
+.tile small{font-weight:600;font-size:12px;color:var(--mute)}
+.back{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--soft);font-weight:800;font-size:14px;margin-bottom:8px}
+.ttl{font-size:22px;font-weight:900;margin:2px 2px 10px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px}
 .row small{font-size:13px;color:var(--mute)}
-.row b{font-size:18px;font-weight:800;line-height:1.25}
+.row b{font-size:19px;font-weight:800;line-height:1.25}
 .row i{font-size:13px;color:var(--mute)}
-.row span{grid-row:1/span 3;grid-column:2;width:42px;height:42px;border-radius:50%;background:var(--sun);color:#1e1e1e;display:grid;place-items:center;font-weight:900}
-.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px}
-.seg button{min-height:32px;padding:0 10px;border-radius:999px;font-weight:800;font-size:12px;color:var(--mute)}
-.seg button[aria-pressed=true]{background:var(--a);color:#fff}
-.go{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;border-radius:16px;background:var(--a);color:#fff;font-weight:900;text-decoration:none;margin-bottom:8px;padding:6px 12px}
+.row span{grid-row:1/span 3;grid-column:2;width:44px;height:44px;border-radius:50%;background:var(--sun);color:#1e1e1e;display:grid;place-items:center;font-weight:900}
+.go{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;border-radius:16px;background:var(--a);color:#fff;font-weight:900;text-decoration:none;margin-bottom:8px;padding:6px 12px}
 .go.b{background:var(--sun);color:#1e1e1e}
-.note{font-size:13px;color:var(--mute);margin:4px 0 8px}
-.ov{position:fixed;inset:0;z-index:9;background:var(--bg);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 24px}
-.ov h2{margin:0 0 10px;font-size:26px;font-weight:900}
-.em{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
-.em span{display:block;font-size:13px;color:var(--mute)}
-.em a{font-size:28px;font-weight:900;color:#b93a32;text-decoration:none}
-
-.tools{display:flex;gap:6px;margin-bottom:8px;overflow-x:auto;scrollbar-width:none}
-.tools button{flex:none;min-height:38px;padding:0 12px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-weight:800;font-size:13px}
-.tools button.on{background:var(--sun);border-color:var(--sun);color:#1e1e1e}
-.ov .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:18px}
+.note{font-size:14px;color:var(--mute);margin:6px 2px 10px}
+/* écrans */
+.ov{position:fixed;inset:0;z-index:9;background:var(--bg);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 28px}
+.ov h2{margin:0 0 12px;font-size:26px;font-weight:900}
+.x{float:right;width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:18px}
+.full{position:fixed;inset:0;z-index:12;background:var(--a);color:#fff;display:flex;flex-direction:column}
+.fb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px}
+.fb.rot{transform:rotate(180deg)}
+.fb .t{font-size:clamp(34px,11vw,80px);font-weight:900;line-height:1.1;overflow-wrap:anywhere}
+.fb .p{font-size:18px;color:var(--sun);font-style:italic}
+.fb .f{font-size:16px;opacity:.75}
+.fn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
+.fn button{min-height:56px;border-radius:16px;background:rgba(255,255,255,.16);color:#fff;font-weight:900}
+.fn .y{background:var(--sun);color:#1e1e1e}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:8px;font-weight:800}
+.opt small{display:block;font-weight:600;color:var(--mute);font-size:13px}
+.tg{min-width:64px;border-radius:999px;background:var(--soft);font-weight:800}
+.tg.on{background:var(--a);color:#fff}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px}
+.seg button{min-height:36px;padding:0 12px;border-radius:999px;font-weight:800;font-size:13px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--a);color:#fff}
 .big{font-size:44px;font-weight:900;text-align:center;width:100%;padding:12px;border-radius:18px;border:2px solid var(--line);background:var(--card)}
 .th{font-size:26px;font-weight:900;text-align:center;margin:10px 0 2px}
 .thp{text-align:center;color:var(--mute);font-style:italic;margin-bottom:12px}
-.f{display:block;font-size:13px;font-weight:800;color:var(--mute);margin:10px 0 4px}
+.lab{display:block;font-size:13px;font-weight:800;color:var(--mute);margin:10px 0 4px}
 .in{width:100%;font-size:16px;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);min-height:48px}
-.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}
-.res{font-size:26px;font-weight:900;text-align:center;margin:12px 0}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.res{font-size:26px;font-weight:900;text-align:center}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.act button,.save{min-height:52px;border-radius:16px;background:var(--a);color:#fff;font-weight:900}
-.act button.b{background:var(--sun);color:#1e1e1e}
+.act button,.save{min-height:54px;border-radius:16px;background:var(--a);color:#fff;font-weight:900}
+.act .y{background:var(--sun);color:#1e1e1e}
 .save{width:100%;margin-top:12px}
 .mine{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
 .mine small{color:var(--mute)}.mine button{grid-row:1/span 2;grid-column:2;color:#b93a32;font-weight:800}
-.hint{font-size:13px;color:var(--mute);margin:6px 0}
+.hint{font-size:14px;color:var(--mute);margin:6px 0}
+.em{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.em span{display:block;font-size:13px;color:var(--mute)}
+.em a{font-size:28px;font-weight:900;color:#b93a32;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="them">
- <svg class="deco" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="330" cy="70" r="34" fill="#ffcf5a" opacity=".85"/><g stroke="#ffcf5a" stroke-width="5" stroke-linecap="round" opacity=".6"><path d="M330 18v-12M330 134v-12M278 70h-12M394 70h-12M293 33l-8-8M375 115l-8-8M293 107l-8 8M375 25l-8 8"/></g><path d="M0 255q50-22 100 0t100 0 100 0 100 0V300H0z" fill="#fff" opacity=".12"/><g opacity=".25" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M58 262q-6-70 14-120"/><path d="M72 142q-36-6-54 18M72 142q-24-30-54-26M72 142q10-34 42-38M72 142q34-8 52 16"/></g><path d="M150 52l40 8 20-14 8 4-12 18 22 6 6-5 6 2-6 12-36-2-26 18-8-2 14-20-28-9z" fill="#fff" opacity=".3"/></svg>
+ <svg class="deco" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="330" cy="70" r="34" fill="#ffcf5a" opacity=".85"/><g stroke="#ffcf5a" stroke-width="5" stroke-linecap="round" opacity=".6"><path d="M330 18v-12M330 134v-12M278 70h-12M394 70h-12M293 33l-8-8M375 115l-8-8M293 107l-8 8M375 25l-8 8"/></g><path d="M0 255q50-22 100 0t100 0 100 0 100 0V300H0z" fill="#fff" opacity=".12"/><g opacity=".22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M58 262q-6-70 14-120"/><path d="M72 142q-36-6-54 18M72 142q-24-30-54-26M72 142q10-34 42-38M72 142q34-8 52 16"/></g></svg>
  <div class="tin">
   <div class="lbl" id="tLbl"></div>
   <div class="msg" id="tMsg"></div>
-  <button class="play" id="tPlay" aria-label="Play">&#9654;</button>
+  <div class="ta"><button class="sm" id="favBtn" aria-label="Favori">☆</button><button class="play" id="tPlay" aria-label="Play">&#9654;</button><button class="sm" id="fullBtn" aria-label="Plein écran">⤢</button></div>
  </div>
 </div>
 <div class="me">
  <div class="bar">
   <select id="lang" aria-label="Langue"></select>
-  <button class="pill on" id="sound">Son</button>
-  <button class="pill" id="slow">Lent</button>
-  <button class="pill sos" id="sosBtn">SOS</button>
+  <button class="ib" id="setBtn">Réglages</button>
+  <button class="ib sos" id="sosBtn">SOS</button>
  </div>
- <div id="sexBox"></div>
- <div class="tools"><button id="favBtn">☆ Favori</button><button id="priceBtn">Prix & chiffres</button><button id="addBtn">+ Ma phrase</button></div>
- <input class="search" id="q" type="search" placeholder="Cherche une phrase (gare, addition…)" aria-label="Chercher">
- <div class="chips" id="cats"></div>
+ <div class="sw"><input id="q" type="text" autocomplete="off" enterkeyhint="search" placeholder="Écris ou cherche une phrase…" aria-label="Chercher ou écrire"><button id="qx" aria-label="Effacer" hidden>✕</button></div>
  <div class="list" id="list"></div>
 </div>
+
+<div class="full" id="full" hidden>
+ <div class="fb rot" id="fBox"><div class="t" id="fT"></div><div class="p" id="fP"></div><div class="f" id="fF"></div></div>
+ <div class="fn"><button id="fRot">Retourner</button><button class="y" id="fPlay">&#9654; Lire</button><button id="fX">Fermer</button></div>
+</div>
+
+<div class="ov" id="set" hidden>
+ <button class="x" data-close="set" aria-label="Fermer">✕</button>
+ <h2>Réglages</h2>
+ <div id="sexOpt" class="opt"><div>Politesse en thaï<small>khrap pour un homme, kha pour une femme</small></div><div class="seg" id="sexSeg"><button data-sex="m">Homme</button><button data-sex="f">Femme</button></div></div>
+ <div class="opt"><div>Lecture automatique<small>Lire chaque phrase quand tu la touches</small></div><button class="tg" id="sound"></button></div>
+ <div class="opt"><div>Voix lente<small>Plus facile à comprendre</small></div><button class="tg" id="slow"></button></div>
+ <div class="opt"><div>Face à face<small>Texte du haut retourné vers ton interlocuteur</small></div><button class="tg" id="flip"></button></div>
+ <h2 style="margin-top:20px;font-size:20px">Traduire n'importe quelle phrase</h2>
+ <p class="hint">Les boutons « Traduire tout » utilisent tes raccourcis iPhone <b>Passerelle</b> (français → langue) et <b>Passerelle FR</b> (langue → français), avec les langues téléchargées dans l'appli Traduire. Ils marchent sans réseau.</p>
+ <p class="hint">Sans son ? Télécharge la voix : Réglages de l'iPhone → Accessibilité → Contenu énoncé → Voix.</p>
+</div>
+
 <div class="ov" id="price" hidden>
  <button class="x" data-close="price" aria-label="Fermer">✕</button>
  <h2>Prix & chiffres</h2>
  <input class="big" id="pN" inputmode="numeric" placeholder="350" aria-label="Nombre">
  <div class="th" id="pTh"></div><div class="thp" id="pThP"></div>
- <div class="act"><button id="pShow">Montrer en face</button><button class="b" id="pSay">&#9654; Écouter</button></div>
- <div id="pConv"><span class="f" id="pRateL">Taux</span><div class="cv"><input class="in" id="pRate" inputmode="decimal"><div class="res" id="pRes">—</div></div><p class="hint">Entre le taux du jour une fois (vu au bureau de change) : l’appli le retient.</p></div>
+ <div class="act"><button id="pShow">Montrer en grand</button><button class="y" id="pSay">&#9654; Écouter</button></div>
+ <div id="pConv"><span class="lab" id="pRateL">Taux</span><div class="cv"><input class="in" id="pRate" inputmode="decimal"><div class="res" id="pRes">—</div></div><p class="hint">Entre le taux du jour une fois (bureau de change) : l'appli le retient.</p></div>
 </div>
+
 <div class="ov" id="add" hidden>
  <button class="x" data-close="add" aria-label="Fermer">✕</button>
  <h2>Mes phrases</h2>
- <p class="hint">Ajoute tes propres phrases pour la langue choisie. Astuce : traduis-la avec le bouton « Traduire tout » ou l’appli Traduire, puis copie-colle la traduction ici. Elles marchent ensuite sans réseau.</p>
- <label class="f" for="aFr">En français</label><input class="in" id="aFr" placeholder="Je cherche un camp de muay thaï">
- <label class="f" for="aTr" id="aTrL">Traduction</label><input class="in" id="aTr">
- <label class="f" for="aPr">Prononciation (facultatif)</label><input class="in" id="aPr">
+ <p class="hint">Ajoute tes propres phrases pour la langue choisie. Traduis-la avec « Traduire tout », copie la traduction et colle-la ici : elle marchera ensuite sans réseau.</p>
+ <label class="lab" for="aFr">En français</label><input class="in" id="aFr" placeholder="Je voudrais une noix de coco">
+ <label class="lab" for="aTr" id="aTrL">Traduction</label><input class="in" id="aTr">
+ <label class="lab" for="aPr">Prononciation (facultatif)</label><input class="in" id="aPr">
  <button class="save" id="aSave">Enregistrer</button>
  <div id="aList"></div>
 </div>
+
 <div class="ov" id="sos" hidden>
+ <button class="x" data-close="sos" aria-label="Fermer">✕</button>
  <h2>Urgences</h2>
  <div id="ems"></div>
- <button class="pill on" id="sosX" style="width:100%;min-height:52px;margin-top:6px">Fermer</button>
+ <button class="save" id="sosPh" style="background:#b93a32">Phrases d'urgence</button>
 </div>
 <script>
 {
-const S0={sex:'m'};let S=S0;
+let S={sex:'m'};
 /* [fr, es, esP, en, enP, it, itP] */
 const C=[
 ['Essentiels',[
@@ -199,7 +241,7 @@ const TH=[
 ['ร้านขายยาอยู่ที่ไหน{q}','ran khaï ya you thi-naï {k}'],['เจ็บตรงนี้{p}','tchèp trong ni {k}'],['กระเป๋าเงินของ{i}ถูกขโมย{p}','kra-pao ngeun khong {I} thouk kha-moï {k}']
 ];
 const THUI={hello:'สวัสดี{p} {i}พูดภาษาฝรั่งเศส และกำลังใช้แอปแปลภาษา ขอบคุณที่รอ{p}',hellop:'สวัสดี{p} {i}พูดภาษาฝรั่งเศส และใช้แอปแปลภาษาแบบทันที ขอบคุณสำหรับความเข้าใจ{p}',label:'ข้อความถึงคุณ',ph:'คำตอบของคุณ…',reply:'ตอบกลับ',mic:'แตะไมโครโฟนบนแป้นพิมพ์ แล้วพูดได้เลย',turn:'ถึงตาคุณแล้ว ตอบได้ด้านล่าง'};
-const VC=['Nombres','Directions','Manger','Pratique','Lieux','Santé','Conversation','Muay thaï','Massage & loisirs','Plats thaï','Taxi & tuk-tuk','Marché'];
+const VC=['Nombres','Directions','Manger','Pratique','Lieux','Santé','Conversation','Muay thaï','Massage & loisirs','Plats thaï','Taxi & tuk-tuk','Marché','Hôtel','Santé & pharmacie','Bus, train, bateau','Heures & jours','Temples & visites','Plage & plongée','Problèmes & aide','Téléphone & argent','Laverie & services','Rencontres'];
 const VOC=[
 [0,'1','หนึ่ง','neung'],[0,'2','สอง','song'],[0,'3','สาม','sam'],[0,'4','สี่','si'],[0,'5','ห้า','ha'],[0,'6','หก','hok'],[0,'7','เจ็ด','tchèt'],[0,'8','แปด','pèt'],[0,'9','เก้า','kao'],[0,'10','สิบ','sip'],[0,'20','ยี่สิบ','yi-sip'],[0,'50','ห้าสิบ','ha-sip'],[0,'100','หนึ่งร้อย','neung roï'],[0,'500','ห้าร้อย','ha roï'],[0,'1 000','หนึ่งพัน','neung phan'],
 [1,'À gauche','ซ้าย','saï'],[1,'À droite','ขวา','khwa'],[1,'Tout droit','ตรงไป','trong paï'],[1,'Ici','ที่นี่','thi-ni'],[1,'Là-bas','ที่นั่น','thi-nan'],[1,'Près','ใกล้','klaï (ton descendant)'],[1,'Loin','ไกล','klaï (ton neutre)'],[1,'Arrêtez-vous ici','จอดที่นี่','tchot thi-ni'],[1,'Demi-tour','กลับรถ','klap rot'],
@@ -212,7 +254,17 @@ const VOC=[
 [8,'Massage thaï','นวดแผนไทย','nouat phèn thaï'],[8,'Massage des pieds','นวดเท้า','nouat thao'],[8,'Plus fort','แรงขึ้น{p}','rèng kheun {k}'],[8,'Plus doux','เบาๆ{p}','bao bao {k}'],[8,'Ça fait mal','เจ็บ{p}','tchèp {k}'],[8,'Combien pour une heure ?','ชั่วโมงละเท่าไหร่{q}','tchoua-mong la thao-raï {k}'],[8,'Louer un scooter','เช่ารถมอเตอร์ไซค์','tchao rot mo-teu-saï'],[8,'Combien par jour ?','วันละเท่าไหร่{q}','wan la thao-raï {k}'],[8,'Parasol','ร่ม','rom'],[8,'Excursion en bateau','ทัวร์เรือ','thoua reua'],
 [9,'Pad thaï','ผัดไทย','phat thaï'],[9,'Riz frit','ข้าวผัด','khao phat'],[9,'Soupe tom yum aux crevettes','ต้มยำกุ้ง','tom yam koung'],[9,'Curry vert','แกงเขียวหวาน','kèng khiao wan'],[9,'Salade de papaye','ส้มตำ','som tam'],[9,'Riz gluant à la mangue','ข้าวเหนียวมะม่วง','khao niao ma-mouang'],[9,'Poulet grillé','ไก่ย่าง','kaï yang'],[9,'Soupe de nouilles','ก๋วยเตี๋ยว','kouay-tiao'],[9,'Porc sauté au basilic','ผัดกะเพราหมู','phat ka-phrao mou'],[9,'Eau de coco','น้ำมะพร้าว','nam ma-phrao'],[9,'C\u2019est très épicé ?','เผ็ดมากไหม{q}','phèt mak maï {k}'],[9,'Sans cacahuètes','ไม่ใส่ถั่ว','maï saï thoua'],[9,'Sans glutamate','ไม่ใส่ผงชูรส','maï saï phong-tchou-rot'],[9,'Encore un, s\u2019il vous plaît','เอาอีกหนึ่ง{p}','ao ik neung {k}'],
 [10,'Tuk-tuk','ตุ๊กตุ๊ก','touk-touk'],[10,'Allumez le compteur, s\u2019il vous plaît','ช่วยเปิดมิเตอร์ด้วย{p}','tchouay peut mi-teu douay {k}'],[10,'Arrêtez-vous ici','จอดตรงนี้{p}','tchot trong ni {k}'],[10,'À l\u2019aéroport, s\u2019il vous plaît','ไปสนามบิน{p}','paï sa-nam-bin {k}'],[10,'Combien pour aller à … ?','ไป … เท่าไหร่{q}','paï … thao-raï {k}'],[10,'Moins vite, s\u2019il vous plaît','ขับช้าๆ หน่อย{p}','khap tcha tcha noï {k}'],[10,'Pouvez-vous m\u2019attendre ici ?','รอที่นี่ได้ไหม{q}','ro thi-ni daï maï {k}'],
-[11,'Je peux voir ?','ขอดูหน่อย{p}','kho dou noï {k}'],[11,'Vous pouvez faire moins cher ?','ถูกกว่านี้ได้ไหม{q}','thouk kwa ni daï maï {k}'],[11,'J\u2019en prends deux','เอาสองอัน{p}','ao song an {k}'],[11,'C\u2019est trop cher pour moi','แพงไป{p}','phèng paï {k}'],[11,'Je reviens plus tard','เดี๋ยวกลับมา{p}','diao klap ma {k}'],[11,'Vous avez une autre couleur ?','มีสีอื่นไหม{q}','mi si eun maï {k}'],[11,'Une autre taille ?','มีไซส์อื่นไหม{q}','mi saï eun maï {k}']
+[11,'Je peux voir ?','ขอดูหน่อย{p}','kho dou noï {k}'],[11,'Vous pouvez faire moins cher ?','ถูกกว่านี้ได้ไหม{q}','thouk kwa ni daï maï {k}'],[11,'J\u2019en prends deux','เอาสองอัน{p}','ao song an {k}'],[11,'C\u2019est trop cher pour moi','แพงไป{p}','phèng paï {k}'],[11,'Je reviens plus tard','เดี๋ยวกลับมา{p}','diao klap ma {k}'],[11,'Vous avez une autre couleur ?','มีสีอื่นไหม{q}','mi si eun maï {k}'],[11,'Une autre taille ?','มีไซส์อื่นไหม{q}','mi saï eun maï {k}'],
+[12,'Avez-vous une chambre pour ce soir ?','มีห้องว่างคืนนี้ไหม{q}','mi hong wang kheun-ni maï {k}'],[12,'C\u2019est combien la nuit ?','คืนละเท่าไหร่{q}','kheun la thao-raï {k}'],[12,'Chambre climatisée','ห้องแอร์','hong è'],[12,'Chambre avec ventilateur','ห้องพัดลม','hong phat-lom'],[12,'Je reste deux nuits','{i}จะพักสองคืน{p}','{I} tcha phak song kheun {k}'],[12,'Le petit-déjeuner est compris ?','รวมอาหารเช้าไหม{q}','rouam a-han tchao maï {k}'],[12,'À quelle heure faut-il libérer la chambre ?','เช็คเอาท์กี่โมง{q}','tchék-ao ki mong {k}'],[12,'Je peux voir la chambre ?','ขอดูห้องก่อนได้ไหม{q}','kho dou hong kon daï maï {k}'],[12,'La clé, s\u2019il vous plaît','ขอกุญแจ{p}','kho koun-tchè {k}'],[12,'Il n\u2019y a pas d\u2019eau chaude','ไม่มีน้ำร้อน{p}','maï mi nam ron {k}'],[12,'Pouvez-vous changer les serviettes ?','ช่วยเปลี่ยนผ้าเช็ดตัวได้ไหม{q}','tchouay plian pha-tchèt-toua daï maï {k}'],[12,'Moustiquaire','มุ้ง','moung'],
+[13,'J\u2019ai de la diarrhée','{i}ท้องเสีย{p}','{I} thong-sia {k}'],[13,'J\u2019ai de la fièvre','{i}เป็นไข้{p}','{I} pen khaï {k}'],[13,'J\u2019ai mal à la gorge','{i}เจ็บคอ{p}','{I} tchèp kho {k}'],[13,'J\u2019ai mal aux dents','{i}ปวดฟัน{p}','{I} pouat fan {k}'],[13,'J\u2019ai vomi','{i}อาเจียน{p}','{I} a-tchian {k}'],[13,'Coup de soleil','ผิวไหม้แดด','phiou maï dèt'],[13,'Piqûre de moustique','ยุงกัด','young kat'],[13,'Un pansement, s\u2019il vous plaît','ขอพลาสเตอร์ปิดแผล{p}','kho plas-teu pit phlè {k}'],[13,'Paracétamol','พาราเซตามอล','pa-ra-sé-ta-mon'],[13,'Où est l\u2019hôpital le plus proche ?','โรงพยาบาลที่ใกล้ที่สุดอยู่ที่ไหน{q}','rong pha-ya-ban thi klaï thi-sout you thi-naï {k}'],[13,'J\u2019ai une assurance','{i}มีประกัน{p}','{I} mi pra-kan {k}'],[13,'Appelez un médecin, s\u2019il vous plaît','เรียกหมอให้หน่อย{p}','riak mo haï noï {k}'],
+[14,'Où prend-on le bus pour … ?','ขึ้นรถไป … ที่ไหน{q}','kheun rot paï … thi-naï {k}'],[14,'Ce bus va à … ?','รถคันนี้ไป … ไหม{q}','rot khan ni paï … maï {k}'],[14,'À quelle heure part le bateau ?','เรือออกกี่โมง{q}','reua ok ki mong {k}'],[14,'Un aller simple','ตั๋วเที่ยวเดียว','toua thiao diao'],[14,'Un aller-retour','ตั๋วไปกลับ','toua paï klap'],[14,'Train de nuit','รถไฟนอน','rot-faï non'],[14,'Couchette du bas','เตียงล่าง','tiang lang'],[14,'Combien de temps ça prend ?','ใช้เวลานานเท่าไหร่{q}','tchaï wé-la nan thao-raï {k}'],[14,'Prévenez-moi quand on arrive','ถึงแล้วบอกด้วย{p}','theung lèo bok douay {k}'],[14,'Je descends ici','ลงที่นี่{p}','long thi-ni {k}'],[14,'Bateau pour l\u2019île','เรือไปเกาะ','reua paï ko'],[14,'Moto-taxi','มอเตอร์ไซค์รับจ้าง','mo-teu-saï rap-tchang'],
+[15,'Quelle heure est-il ?','กี่โมงแล้ว{q}','ki mong lèo {k}'],[15,'Matin','ตอนเช้า','ton tchao'],[15,'Après-midi','ตอนบ่าย','ton baï'],[15,'Soir','ตอนเย็น','ton yen'],[15,'Nuit','กลางคืน','klang kheun'],[15,'Ce soir','คืนนี้','kheun-ni'],[15,'Dans 5 minutes','อีกห้านาที','ik ha na-thi'],[15,'Une heure','หนึ่งชั่วโมง','neung tchoua-mong'],[15,'La semaine prochaine','อาทิตย์หน้า','a-thit na'],[15,'Lundi','วันจันทร์','wan tchan'],[15,'Mardi','วันอังคาร','wan ang-khan'],[15,'Mercredi','วันพุธ','wan phout'],[15,'Jeudi','วันพฤหัส','wan pha-reu-hat'],[15,'Vendredi','วันศุกร์','wan souk'],[15,'Samedi','วันเสาร์','wan sao'],[15,'Dimanche','วันอาทิตย์','wan a-thit'],
+[16,'Peut-on entrer ?','เข้าไปได้ไหม{q}','khao paï daï maï {k}'],[16,'Faut-il enlever ses chaussures ?','ต้องถอดรองเท้าไหม{q}','tong thot rong-thao maï {k}'],[16,'Peut-on prendre des photos ?','ถ่ายรูปได้ไหม{q}','thaï roup daï maï {k}'],[16,'Combien coûte l\u2019entrée ?','ค่าเข้าเท่าไหร่{q}','kha khao thao-raï {k}'],[16,'À quelle heure ça ferme ?','ปิดกี่โมง{q}','pit ki mong {k}'],[16,'Statue de Bouddha','พระพุทธรูป','phra-phout-tha-roup'],[16,'Moine','พระ','phra'],[16,'Musée','พิพิธภัณฑ์','phi-phit-tha-phan'],[16,'Marché de nuit','ตลาดกลางคืน','ta-lat klang-kheun'],
+[17,'Où est la plage ?','ชายหาดอยู่ที่ไหน{q}','tchaï-hat you thi-naï {k}'],[17,'Peut-on se baigner ici ?','ว่ายน้ำที่นี่ได้ไหม{q}','waï-nam thi-ni daï maï {k}'],[17,'Il y a des méduses ?','มีแมงกะพรุนไหม{q}','mi mèng-ka-phroun maï {k}'],[17,'La mer est agitée ?','คลื่นแรงไหม{q}','khleun rèng maï {k}'],[17,'Louer un masque et un tuba','เช่าหน้ากากดำน้ำ','tchao na-kak dam-nam'],[17,'Plongée','ดำน้ำ','dam-nam'],[17,'Excursion snorkeling','ทัวร์ดำน้ำตื้น','thoua dam-nam teun'],[17,'Bateau longue-queue','เรือหางยาว','reua hang-yao'],[17,'Chaise longue','เก้าอี้ชายหาด','kao-i tchaï-hat'],[17,'Coucher de soleil','พระอาทิตย์ตก','phra-a-thit tok'],
+[18,'J\u2019ai perdu mon passeport','{i}ทำพาสปอร์ตหาย{p}','{I} tham pas-pot haï {k}'],[18,'J\u2019ai perdu mon téléphone','{i}ทำโทรศัพท์หาย{p}','{I} tham tho-ra-sap haï {k}'],[18,'On m\u2019a volé mon sac','กระเป๋าของ{i}ถูกขโมย{p}','kra-pao khong {I} thouk kha-moï {k}'],[18,'Où est le poste de police ?','สถานีตำรวจอยู่ที่ไหน{q}','sa-tha-ni tam-rouat you thi-naï {k}'],[18,'Ambassade de France','สถานทูตฝรั่งเศส','sa-than-thout fa-rang-sèt'],[18,'J\u2019ai eu un accident','{i}ประสบอุบัติเหตุ{p}','{I} pra-sop ou-bat-ti-hèt {k}'],[18,'Laissez-moi tranquille !','อย่ายุ่งกับ{i}!','ya young kap {I} !'],[18,'Ce n\u2019est pas le bon prix','ราคาไม่ถูกต้อง{p}','ra-kha maï thouk-tong {k}'],[18,'Je voudrais un reçu','ขอใบเสร็จ{p}','kho baï-sèt {k}'],[18,'Pouvez-vous appeler ce numéro ?','ช่วยโทรเบอร์นี้ได้ไหม{q}','tchouay tho beu ni daï maï {k}'],
+[19,'Carte SIM touristique','ซิมนักท่องเที่ยว','sim nak-thong-thiao'],[19,'Je voudrais recharger mon téléphone (crédit)','{i}อยากเติมเงินโทรศัพท์{p}','{I} yak teum ngeun tho-ra-sap {k}'],[19,'Où puis-je charger mon téléphone ?','ชาร์จโทรศัพท์ได้ที่ไหน{q}','tchat tho-ra-sap daï thi-naï {k}'],[19,'Il y a du wifi ?','มีไวไฟไหม{q}','mi waï-faï maï {k}'],[19,'Bureau de change','ที่แลกเงิน','thi lèk ngeun'],[19,'Je voudrais changer des euros','{i}อยากแลกเงินยูโร{p}','{I} yak lèk ngeun you-ro {k}'],[19,'Vous avez la monnaie ?','มีเงินทอนไหม{q}','mi ngeun thon maï {k}'],[19,'Gardez la monnaie','ไม่ต้องทอน{p}','maï tong thon {k}'],[19,'Je peux payer par QR code ?','จ่ายด้วยคิวอาร์โค้ดได้ไหม{q}','tchaï douay khiou-a-khot daï maï {k}'],
+[20,'Laverie','ร้านซักผ้า','ran sak pha'],[20,'Combien le kilo ?','กิโลละเท่าไหร่{q}','ki-lo la thao-raï {k}'],[20,'Quand est-ce que ce sera prêt ?','เสร็จเมื่อไหร่{q}','sèt meua-raï {k}'],[20,'Coiffeur','ร้านตัดผม','ran tat phom'],[20,'Un peu plus court','สั้นอีกนิด{p}','san ik nit {k}'],[20,'Supermarché','ซูเปอร์มาร์เก็ต','sou-peu-ma-két'],[20,'Supérette (7-Eleven)','เซเว่น','sé-wén'],[20,'Bureau de poste','ไปรษณีย์','praï-sa-ni'],
+[21,'Vous parlez anglais ?','คุณพูดภาษาอังกฤษได้ไหม{q}','khoun phout pha-sa ang-krit daï maï {k}'],[21,'C\u2019est mon premier voyage en Thaïlande','นี่เป็นครั้งแรกที่{i}มาเมืองไทย{p}','ni pen khrang rèk thi {I} ma meuang thaï {k}'],[21,'J\u2019adore la Thaïlande','{i}ชอบเมืองไทยมาก{p}','{I} tchop meuang thaï mak {k}'],[21,'Je suis en vacances','{i}มาเที่ยว{p}','{I} ma thiao {k}'],[21,'Je suis ici pour le muay thaï','{i}มาฝึกมวยไทย{p}','{I} ma feuk mouay thaï {k}'],[21,'Vous êtes très gentil','คุณใจดีมาก{p}','khoun tchaï-di mak {k}'],[21,'On peut faire une photo ensemble ?','ถ่ายรูปด้วยกันได้ไหม{q}','thaï roup douay-kan daï maï {k}'],[21,'Bon appétit','ทานให้อร่อย{p}','than haï a-roï {k}'],[21,'Bonne chance','โชคดี{p}','tchok di {k}'],[21,'Quel âge avez-vous ?','คุณอายุเท่าไหร่{q}','khoun a-you thao-raï {k}']
 ];
 function thx(s,q){const m=S.sex!=='f';return s.replace(/\{p\}/g,m?'ครับ':'ค่ะ').replace(/\{q\}/g,m?'ครับ':'คะ').replace(/\{i\}/g,m?'ผม':'ฉัน').replace(/\{k\}/g,m?'khrap':'kha').replace(/\{I\}/g,m?'phom':'tchan')}
 
@@ -240,27 +292,29 @@ ko:['안녕하세요! 저는 프랑스어를 하고 번역 앱을 사용하고 �
 };
 
 
+
 const FR=[];C.forEach((c,ci)=>c[1].forEach(p=>FR.push([ci,p])));
 const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-S=Object.assign({sex:'m',lang:'th',sound:true,slow:false,fav:{},rec:{},mine:{},rates:{}},load('pho-state')||{});
+S=Object.assign({sex:'m',lang:'th',sound:true,slow:false,flip:true,fav:{},rec:{},mine:{},rates:{}},load('pho-state')||{});
 for(const k of ['fav','rec','mine','rates'])if(!S[k]||typeof S[k]!=='object')S[k]={};
 const save=()=>store('pho-state',S);
 const LANGS=[['th','Thaï','th-TH'],['es','Espagnol','es-ES'],['en','Anglais','en-GB'],['it','Italien','it-IT'],['pt','Portugais','pt-PT'],['pt-BR','Portugais (Brésil)','pt-BR'],['de','Allemand','de-DE'],['nl','Néerlandais','nl-NL'],['el','Grec','el-GR'],['hr','Croate','hr-HR'],['tr','Turc','tr-TR'],['pl','Polonais','pl-PL'],['cs','Tchèque','cs-CZ'],['sv','Suédois','sv-SE'],['ru','Russe','ru-RU'],['ar','Arabe','ar-SA'],['hi','Hindi','hi-IN'],['vi','Vietnamien','vi-VN'],['id','Indonésien','id-ID'],['ja','Japonais','ja-JP'],['zh','Chinois (mandarin)','zh-CN'],['ko','Coréen','ko-KR']];
 const L=c=>LANGS.find(l=>l[0]===c)||LANGS[0];
-const CUR={th:['baths (THB)','บาท'],en:['livres (GBP)','pounds'],'pt-BR':['reais (BRL)','reais'],tr:['livres turques (TRY)','lira'],pl:['zlotys (PLN)','złotych'],cs:['couronnes (CZK)','korun'],sv:['couronnes (SEK)','kronor'],ru:['roubles (RUB)','рублей'],hi:['roupies (INR)','रुपये'],vi:['dôngs (VND)','đồng'],id:['roupies (IDR)','rupiah'],ja:['yens (JPY)','円'],zh:['yuans (CNY)','元'],ko:['wons (KRW)','원']};
+const CUR={th:['bahts (THB)','บาท'],en:['livres (GBP)','pounds'],'pt-BR':['reais (BRL)','reais'],tr:['livres turques (TRY)','lira'],pl:['zlotys (PLN)','złotych'],cs:['couronnes (CZK)','korun'],sv:['couronnes (SEK)','kronor'],ru:['roubles (RUB)','рублей'],hi:['roupies (INR)','रुपये'],vi:['dôngs (VND)','đồng'],id:['roupies (IDR)','rupiah'],ja:['yens (JPY)','円'],zh:['yuans (CNY)','元'],ko:['wons (KRW)','원']};
 const COL={es:1,en:3,it:5};
 const UI={es:['¡Hola! Hablo francés y uso un traductor. Gracias por su paciencia.','Un mensaje para usted'],en:['Hello! I speak French and I\u2019m using a translator. Thank you for your patience.','A message for you'],it:['Buongiorno! Parlo francese e uso un traduttore. Grazie per la pazienza.','Un messaggio per lei']};
+const TINT=['#0f5e63','#f2b705','#f28b5b','#4c9a7c','#5b7cf2','#b93a32','#9b6bd6','#2a9db5','#d9762b','#6b8e23'];
 function pack(c){
  if(c==='th')return{hello:thx(THUI.hello),label:THUI.label,ph:TH.map(([t,p])=>[thx(t),thx(p)])};
  const k=COL[c];if(k)return{hello:UI[c][0],label:UI[c][1],ph:FR.map(([,p])=>[p[k],p[k+1]])};
  const x=XL[c];const ph=FR.map(()=>null);KEY.forEach((fi,j)=>{ph[fi]=[x[2][j],'']});return{hello:x[0],label:x[1],ph};
 }
-let P=pack(S.lang),cat=-1,curKey=null;
+let P=pack(S.lang),view=-1,cur=null;
 const mine=()=>S.mine[S.lang]||(S.mine[S.lang]=[]);
-/* élément par clé : p12 (phrase), v5 (vocabulaire thaï), m3 (ma phrase) */
+const favs=()=>S.fav[S.lang]||(S.fav[S.lang]=[]);
 function item(k){const t=k[0],i=+k.slice(1);
  if(t==='p'){const r=P.ph[i];return r?{fr:FR[i][1][0],tr:r[0],pr:r[1],lab:C[FR[i][0]][0]}:null}
  if(t==='v'){if(S.lang!=='th')return null;const v=VOC[i];return v?{fr:v[1],tr:thx(v[2]),pr:thx(v[3]),lab:VC[v[0]]}:null}
@@ -273,50 +327,78 @@ function voice(code){if(!SS)return null;const vs=SS.getVoices(),n=v=>v.lang.toLo
 if(SS){try{SS.getVoices();SS.onvoiceschanged=()=>SS.getVoices()}catch(e){}}
 function say(t,force){if(!SS||!t||(!S.sound&&!force))return;try{SS.cancel();const code=L(S.lang)[2],u=new SpeechSynthesisUtterance(String(t).replace(/…/g,''));u.lang=code;const v=voice(code);if(v)u.voice=v;u.rate=S.slow?.72:.95;SS.speak(u)}catch(e){}}
 
-function fit(){const m=$('tMsg'),n=m.textContent.length;m.style.fontSize=n>140?'20px':n>90?'25px':n>50?'31px':''}
-function favUI(){const on=!!(curKey&&(S.fav[S.lang]||[]).includes(curKey));$('favBtn').textContent=on?'★ Favori':'☆ Favori';$('favBtn').classList.toggle('on',on);$('favBtn').disabled=!curKey}
-function show(t,key){$('tMsg').textContent=t;fit();say(t);curKey=key||null;
- if(key){const r=(S.rec[S.lang]||[]).filter(x=>x!==key);r.unshift(key);S.rec[S.lang]=r.slice(0,15);save()}favUI()}
-function head(){P=pack(S.lang);$('tLbl').textContent=P.label;curKey=null;$('tMsg').textContent=P.hello;fit();favUI();
- $('sexBox').innerHTML=S.lang==='th'?`<div class="seg" style="margin-bottom:8px" role="group" aria-label="Politesse"><button data-sex="m" aria-pressed="${S.sex!=='f'}">Je suis un homme</button><button data-sex="f" aria-pressed="${S.sex==='f'}">Je suis une femme</button></div>`:'';
- $('sound').classList.toggle('on',S.sound);$('sound').textContent=S.sound?'Son':'Muet';$('slow').classList.toggle('on',S.slow)}
+/* affichage pour l'interlocuteur */
+function fit(){const m=$('tMsg'),n=m.textContent.length;m.style.fontSize=n>140?'18px':n>90?'22px':n>50?'28px':''}
+function topUI(){$('favBtn').textContent=cur&&cur.key&&favs().includes(cur.key)?'★':'☆';$('favBtn').style.visibility=cur&&cur.key?'visible':'hidden';document.querySelector('.them').style.transform=S.flip?'':'none'}
+function show(it,key,force){cur={...it,key};$('tMsg').textContent=it.tr;fit();say(it.tr,force);
+ if(key){const r=(S.rec[S.lang]||[]).filter(x=>x!==key);r.unshift(key);S.rec[S.lang]=r.slice(0,20);save()}topUI()}
+function head(){P=pack(S.lang);$('tLbl').textContent=P.label;cur=null;$('tMsg').textContent=P.hello;fit();topUI()}
 
+/* recherche */
 const STOP=new Set(['le','la','les','de','des','du','un','une','et','je','tu','il','vous','me','ma','mon','est','au','aux','en','pour','avec','ce','cette','qui','que','ou','svp','plait','sil']);
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const toks=q=>q.split(' ').filter(w=>w.length>1&&!STOP.has(w));
 const score=(t,qs)=>{const n=' '+norm(t)+' ';return qs.reduce((a,w)=>a+(n.includes(' '+w)?1:0),0)};
-function allKeys(){const k=[];FR.forEach((_,i)=>{if(P.ph[i])k.push('p'+i)});if(S.lang==='th')VOC.forEach((_,i)=>k.push('v'+i));mine().forEach((_,i)=>k.push('m'+i));return k}
-function inCat(k){if(cat===-1)return true;if(cat===-2)return(S.fav[S.lang]||[]).includes(k);if(cat===-4)return k[0]==='m';
- const t=k[0],i=+k.slice(1);if(t==='p')return cat>=0&&cat<100&&FR[i][0]===cat;if(t==='v')return cat===100+VOC[i][0];return false}
-function row(k,it){return `<button class="row" data-k="${k}"><small>${esc(it.lab)} · ${esc(it.fr)}</small><b>${esc(it.tr)}</b>${it.pr?`<i>${esc(it.pr)}</i>`:''}<span>&#9654;</span></button>`}
+function keysOf(v){
+ if(v===-2)return favs().slice();if(v===-3)return(S.rec[S.lang]||[]).slice();if(v===-4)return mine().map((_,i)=>'m'+i);
+ const k=[];if(v===-1||v<100)FR.forEach((x,i)=>{if(P.ph[i]&&(v===-1||x[0]===v))k.push('p'+i)});
+ if(S.lang==='th'&&(v===-1||v>=100))VOC.forEach((x,i)=>{if(v===-1||x[0]===v-100)k.push('v'+i)});
+ if(v===-1)mine().forEach((_,i)=>k.push('m'+i));return k}
+function rows(keys){return keys.map(k=>[k,item(k)]).filter(x=>x[1]).map(([k,it])=>`<button class="row" data-k="${k}"><small>${esc(it.lab)} · ${esc(it.fr)}</small><b>${esc(it.tr)}</b>${it.pr?`<i>${esc(it.pr)}</i>`:''}<span>&#9654;</span></button>`).join('')}
+function cats(){const t=[];C.forEach((c,i)=>{const n=FR.filter((x,j)=>x[0]===i&&P.ph[j]).length;if(n)t.push([i,c[0],n])});
+ if(S.lang==='th')VC.forEach((n,i)=>t.push([100+i,n,VOC.filter(v=>v[0]===i).length]));return t}
+function name(v){if(v===-2)return'★ Favoris';if(v===-3)return'Récents';if(v===-4)return'Mes phrases';if(v>=100)return VC[v-100];return C[v][0]}
 function render(){
- const th=S.lang==='th',q=norm($('q').value),qs=toks(q),raw=$('q').value.trim();
- if(cat>=100&&!th)cat=-1;
- const used=new Set(FR.map(([ci],i)=>P.ph[i]?ci:-1));
- const chips=[[-1,'Tout'],[-2,'★ Favoris'],[-3,'Récents'],[-4,'Mes phrases'],...C.map((c,i)=>[i,c[0]]).filter(([i])=>used.has(i)),...(th?VC.map((n,k)=>[100+k,n]):[])];
- $('cats').innerHTML=chips.map(([i,n])=>`<button data-c="${i}" aria-pressed="${i===cat}">${esc(n)}</button>`).join('');
- let keys=cat===-3?(S.rec[S.lang]||[]):allKeys().filter(inCat);
- let out=keys.map(k=>[k,item(k)]).filter(x=>x[1]).map(([k,it])=>[qs.length?score(it.fr+' '+it.tr,qs)+(norm(it.fr)===q?5:0):1,row(k,it)]).filter(x=>x[0]>0);
- if(qs.length)out.sort((a,b)=>b[0]-a[0]);
- const sc=n=>`shortcuts://run-shortcut?name=${encodeURIComponent(n)}&input=text&text=${encodeURIComponent(raw)}`;
- const go=raw?`<a class="go" href="${sc('Passerelle')}">Traduire tout ce texte (hors ligne) →</a><a class="go b" href="${sc('Passerelle FR')}">Sa réponse → en français</a>`:'';
- const empty=cat===-2?'Pas encore de favoris : affiche une phrase puis touche « ☆ Favori ».':cat===-3?'Les phrases que tu montres apparaîtront ici.':cat===-4?'Touche « + Ma phrase » pour ajouter tes propres phrases.':'Aucune phrase trouvée. Utilise le bouton « Traduire tout ».';
- $('list').innerHTML=(COL[S.lang]||th||cat<-1?'':'<p class="note">Version hors ligne : 20 phrases essentielles dans cette langue, plus tes propres phrases.</p>')+go+(out.map(x=>x[1]).join('')||`<p class="note">${empty}</p>`);
+ const raw=$('q').value.trim(),q=norm(raw),qs=toks(q);$('qx').hidden=!raw;
+ let h='';
+ if(raw){
+  const sc=n=>`shortcuts://run-shortcut?name=${encodeURIComponent(n)}&input=text&text=${encodeURIComponent(raw)}`;
+  h+=`<a class="go" href="${sc('Passerelle')}">Traduire tout ce texte (hors ligne) →</a><a class="go b" href="${sc('Passerelle FR')}">Sa réponse → en français</a>`;
+  const out=keysOf(-1).map(k=>[k,item(k)]).filter(x=>x[1]).map(([k,it])=>[k,(qs.length?score(it.fr+' '+it.tr,qs):0)+(norm(it.fr)===q?5:0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,40);
+  h+=out.length?`<p class="sec">Phrases prêtes qui correspondent</p>`+rows(out.map(x=>x[0])):'<p class="note">Pas de phrase prête : utilise « Traduire tout ».</p>';
+ }else if(view===-1){
+  h+=`<div class="quick"><button class="qa" data-v="-2"><b>★</b>Favoris</button><button class="qb" data-v="-3"><b>↺</b>Récents</button><button class="qc" data-open="price"><b>฿</b>Prix</button><button class="qd" data-open="add"><b>＋</b>Ma phrase</button></div>`;
+  if(!COL[S.lang]&&S.lang!=='th')h+='<p class="note">Hors ligne : 20 phrases essentielles dans cette langue, plus tes propres phrases.</p>';
+  h+='<p class="sec">Rubriques</p><div class="grid">'+cats().map(([v,n,c],i)=>`<button class="tile" style="--c:${TINT[i%TINT.length]}" data-v="${v}">${esc(n)}<small>${c} phrase${c>1?'s':''}</small></button>`).join('')+'</div>';
+ }else{
+  h+=`<button class="back" data-v="-1">‹ Toutes les rubriques</button><div class="ttl">${esc(name(view))}</div>`;
+  const r=rows(keysOf(view));
+  h+=r||`<p class="note">${view===-2?'Pas encore de favoris : montre une phrase puis touche ☆ en haut.':view===-3?'Les phrases que tu montres apparaîtront ici.':'Touche « Ma phrase » pour en ajouter.'}</p>`;
+  if(view===-4)h+=`<button class="save" data-open="add">+ Ajouter une phrase</button>`;
+ }
+ $('list').innerHTML=h;
 }
+function go(v){view=v;$('q').value='';render();$('list').scrollTop=0}
 $('lang').innerHTML=LANGS.map(l=>`<option value="${l[0]}">${esc(l[1])}</option>`).join('');
 $('lang').value=L(S.lang)[0];
-$('lang').onchange=e=>{S.lang=e.target.value;save();cat=-1;head();render()};
-$('sexBox').onclick=e=>{const b=e.target.closest('[data-sex]');if(!b)return;S.sex=b.dataset.sex;save();head();render()};
-$('sound').onclick=()=>{S.sound=!S.sound;if(!S.sound&&SS)SS.cancel();save();head()};
-$('slow').onclick=()=>{S.slow=!S.slow;save();head()};
+$('lang').onchange=e=>{S.lang=e.target.value;save();head();go(-1)};
 $('q').oninput=render;
-$('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=+b.dataset.c;render()};
-$('list').onclick=e=>{const b=e.target.closest('.row');if(!b)return;const it=item(b.dataset.k);if(it)show(it.tr,b.dataset.k)};
-$('tPlay').onclick=()=>say($('tMsg').textContent,true);
-$('favBtn').onclick=()=>{if(!curKey)return;const f=S.fav[S.lang]||[];S.fav[S.lang]=f.includes(curKey)?f.filter(x=>x!==curKey):[curKey,...f];save();favUI();if(cat===-2)render()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b)$(b.dataset.close).hidden=true});
+$('qx').onclick=()=>{$('q').value='';render();$('q').focus()};
+$('list').onclick=e=>{
+ const o=e.target.closest('[data-open]');if(o){openOv(o.dataset.open);return}
+ const v=e.target.closest('[data-v]');if(v){go(+v.dataset.v);return}
+ const b=e.target.closest('.row');if(!b)return;const it=item(b.dataset.k);if(it)show(it,b.dataset.k,!!e.target.closest('span'))};
+$('tPlay').onclick=()=>say(cur?cur.tr:$('tMsg').textContent,true);
+$('favBtn').onclick=()=>{if(!cur||!cur.key)return;const f=favs();S.fav[S.lang]=f.includes(cur.key)?f.filter(x=>x!==cur.key):[cur.key,...f];save();topUI();if(view===-2)render()};
 
-/* prix & chiffres */
+/* plein écran */
+function openFull(){const t=cur?cur:{tr:$('tMsg').textContent,pr:'',fr:''};$('fT').textContent=t.tr;$('fP').textContent=t.pr||'';$('fF').textContent=t.fr||'';$('fBox').classList.toggle('rot',S.flip);$('full').hidden=false}
+$('fullBtn').onclick=openFull;
+$('fRot').onclick=()=>$('fBox').classList.toggle('rot');
+$('fPlay').onclick=()=>say($('fT').textContent,true);
+$('fX').onclick=()=>{$('full').hidden=true};
+
+/* écrans */
+function openOv(id){$(id).hidden=false;if(id==='price')priceUI();if(id==='add'){const raw=$('q').value.trim();if(raw&&!$('aFr').value)$('aFr').value=raw;addUI()}if(id==='set')setUI()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b)$(b.dataset.close).hidden=true});
+$('setBtn').onclick=()=>openOv('set');
+$('sosBtn').onclick=()=>openOv('sos');
+function setUI(){$('sexOpt').hidden=S.lang!=='th';for(const b of $('sexSeg').children)b.setAttribute('aria-pressed',b.dataset.sex===(S.sex==='f'?'f':'m'));
+ for(const [id,k] of [['sound','sound'],['slow','slow'],['flip','flip']]){$(id).classList.toggle('on',!!S[k]);$(id).textContent=S[k]?'Oui':'Non'}}
+$('sexSeg').onclick=e=>{const b=e.target.closest('[data-sex]');if(!b)return;S.sex=b.dataset.sex;save();setUI();head();render()};
+for(const id of ['sound','slow','flip'])$(id).onclick=()=>{S[id]=!S[id];if(id==='sound'&&!S.sound&&SS)SS.cancel();save();setUI();topUI()};
+
+/* prix */
 const TD=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'],TP=['soun','neung','song','sam','si','ha','hok','tchèt','pèt','kao'],TU=['','สิบ','ร้อย','พัน','หมื่น','แสน'],TUP=['','sip','roï','phan','meun','sèn'];
 function thN(n){if(n===0)return[TD[0],TP[0]];let t='',p=[];const mil=Math.floor(n/1e6),r=n%1e6;
  if(mil){const a=thN(mil);t+=a[0]+'ล้าน';p.push(a[1],'lan')}
@@ -325,34 +407,34 @@ function thN(n){if(n===0)return[TD[0],TP[0]];let t='',p=[];const mil=Math.floor(
   if(pos===1&&d===1){t+='สิบ';p.push('sip')}else if(pos===1&&d===2){t+='ยี่สิบ';p.push('yi-sip')}
   else if(pos===0&&d===1&&n>=10){t+='เอ็ด';p.push('èt')}else{t+=TD[d]+TU[pos];p.push(TP[d]+(TUP[pos]?'-'+TUP[pos]:''))}}
  return[t,p.join(' ')]}
-function priceUI(){
- const v=parseInt(String($('pN').value).replace(/\D/g,''),10),cur=CUR[S.lang],th=S.lang==='th';
- if(isNaN(v)){$('pTh').textContent='';$('pThP').textContent='';}
- else if(th){const r=thN(v);$('pTh').textContent=r[0]+' บาท';$('pThP').textContent=r[1]+' bat'}
- else{$('pTh').textContent=v.toLocaleString('fr-FR')+(cur?' '+cur[1]:'');$('pThP').textContent=''}
- $('pConv').hidden=!cur;
- if(cur){$('pRateL').textContent='1 € = combien de '+cur[0]+' ?';$('pRate').placeholder=th?'ex. 37':'taux du jour';if(document.activeElement!==$('pRate'))$('pRate').value=S.rates[S.lang]||'';
-  const r=parseFloat(String($('pRate').value).replace(',','.'));$('pRes').textContent=!isNaN(v)&&r>0?'≈ '+(v/r).toLocaleString('fr-FR',{maximumFractionDigits:2})+' €':'—'}
-}
-function priceText(){const v=parseInt(String($('pN').value).replace(/\D/g,''),10);if(isNaN(v))return'';if(S.lang==='th')return thN(v)[0]+' บาท';const cur=CUR[S.lang];return v+(cur?' '+cur[1]:'')}
-$('priceBtn').onclick=()=>{$('price').hidden=false;priceUI()};
+const pv=()=>parseInt(String($('pN').value).replace(/\D/g,''),10);
+function priceText(){const v=pv();if(isNaN(v))return'';if(S.lang==='th')return thN(v)[0]+' บาท';const c=CUR[S.lang];return v+(c?' '+c[1]:'')}
+function priceUI(){const v=pv(),c=CUR[S.lang];
+ if(isNaN(v)){$('pTh').textContent='';$('pThP').textContent=''}
+ else if(S.lang==='th'){const r=thN(v);$('pTh').textContent=r[0]+' บาท';$('pThP').textContent=r[1]+' bat'}
+ else{$('pTh').textContent=v.toLocaleString('fr-FR')+(c?' '+c[1]:'');$('pThP').textContent=''}
+ $('pConv').hidden=!c;if(!c)return;
+ $('pRateL').textContent='1 € = combien de '+c[0]+' ?';$('pRate').placeholder=S.lang==='th'?'ex. 37':'taux du jour';
+ if(document.activeElement!==$('pRate'))$('pRate').value=S.rates[S.lang]||'';
+ const r=parseFloat(String($('pRate').value).replace(',','.'));$('pRes').textContent=!isNaN(v)&&r>0?'≈ '+(v/r).toLocaleString('fr-FR',{maximumFractionDigits:2})+' €':'—'}
 $('pN').oninput=priceUI;
 $('pRate').oninput=()=>{S.rates[S.lang]=$('pRate').value;save();priceUI()};
 $('pSay').onclick=()=>say(priceText(),true);
-$('pShow').onclick=()=>{const t=priceText();if(!t)return;$('price').hidden=true;show(t,null)};
+$('pShow').onclick=()=>{const t=priceText();if(!t)return;$('price').hidden=true;show({tr:t,pr:$('pThP').textContent,fr:pv()+''},null,false);openFull()};
 
 /* mes phrases */
 function addUI(){$('aTrL').textContent='Traduction en '+L(S.lang)[1].toLowerCase();
  $('aList').innerHTML=mine().map((m,i)=>`<div class="mine"><b>${esc(m[1])}</b><button data-del="${i}">Supprimer</button><small>${esc(m[0])}</small></div>`).join('')}
-$('addBtn').onclick=()=>{$('add').hidden=false;const raw=$('q').value.trim();if(raw&&!$('aFr').value)$('aFr').value=raw;addUI()};
 $('aSave').onclick=()=>{const fr=$('aFr').value.trim(),tr=$('aTr').value.trim();if(!fr||!tr){$('aSave').textContent='Remplis le français et la traduction';setTimeout(()=>$('aSave').textContent='Enregistrer',1800);return}
  mine().push([fr,tr,$('aPr').value.trim()]);save();$('aFr').value=$('aTr').value=$('aPr').value='';addUI();render();$('aSave').textContent='Enregistrée ✓';setTimeout(()=>$('aSave').textContent='Enregistrer',1500)};
 $('aList').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;mine().splice(+b.dataset.del,1);
  for(const k of ['fav','rec'])S[k][S.lang]=(S[k][S.lang]||[]).filter(x=>x[0]!=='m');save();addUI();render()};
 
+/* urgences */
 const EM=[['Union européenne','112','Police, pompiers, ambulance'],['Thaïlande · police touristique','1155','Parle anglais'],['Thaïlande','191 / 1669','Police / ambulance'],['Royaume-Uni','999','Ou 112'],['États-Unis · Canada','911','Police, pompiers, ambulance'],['Japon','110 / 119','Police / pompiers et ambulance']];
 $('ems').innerHTML=EM.map(([c,n,d])=>`<div class="em"><div><strong>${c}</strong><span>${d}</span></div><a href="tel:${n.split(' ')[0]}">${n}</a></div>`).join('');
-$('sosBtn').onclick=()=>{$('sos').hidden=false};$('sosX').onclick=()=>{$('sos').hidden=true};
+$('sosPh').onclick=()=>{$('sos').hidden=true;go(C.findIndex(c=>c[0]==='Santé & urgences'))};
+
 head();render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
