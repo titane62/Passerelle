@@ -41,9 +41,10 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .sw input:focus{outline:none;border-color:var(--a)}
 .sw button{position:absolute;right:4px;top:4px;width:44px;height:44px;border-radius:50%;color:var(--mute);font-size:18px}
 .list{flex:1;overflow-y:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
-.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .quick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:72px;border-radius:18px;font-weight:800;font-size:12.5px;line-height:1.15;padding:6px}
 .quick b{font-size:22px;line-height:1}
+.qe{background:#5b7cf2;color:#fff}.qf{background:light-dark(#efe6d8,#2b3333);color:var(--ink)}
 .qa{background:var(--sun);color:#1e1e1e}.qb{background:var(--a);color:#fff}.qc{background:#f28b5b;color:#1e1e1e}.qd{background:light-dark(#d8eee3,#21403a);color:var(--ink)}
 .sec{font-size:13px;font-weight:800;color:var(--mute);margin:4px 2px 8px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -96,6 +97,17 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .em{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
 .em span{display:block;font-size:13px;color:var(--mute)}
 .em a{font-size:28px;font-weight:900;color:#b93a32;text-decoration:none}
+.chk{display:flex;flex-wrap:wrap;gap:6px}
+.chk label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;background:var(--soft);font-weight:700;font-size:14px}
+.chk input{width:18px;height:18px;accent-color:var(--a)}
+textarea.in{min-height:80px;resize:vertical}
+.cardv{position:fixed;inset:0;z-index:12;background:#fff;color:#1e1e1e;display:flex;flex-direction:column}
+.cardv .cb{flex:1;overflow-y:auto;padding:24px 20px}
+.cardv .cb.rot{transform:rotate(180deg)}
+.cardv h3{margin:0 0 14px;font-size:24px;line-height:1.25;color:#0f5e63}
+.cardv .al{background:#fde3df;border:3px solid #b93a32;border-radius:16px;padding:14px;font-size:22px;font-weight:900;line-height:1.3;margin-bottom:14px;color:#7a1d16}
+.cardv .fl{margin-bottom:12px}.cardv .fl small{display:block;font-size:13px;font-weight:800;color:#7a6f64;text-transform:none}.cardv .fl div{font-size:20px;font-weight:800;white-space:pre-wrap;overflow-wrap:anywhere}
+.cardv .fn button{background:#efe6d8;color:#1e1e1e}.cardv .fn .y{background:#0f5e63;color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -126,7 +138,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 <div class="ov" id="set" hidden>
  <button class="x" data-close="set" aria-label="Fermer">✕</button>
  <h2>Réglages</h2>
- <div id="sexOpt" class="opt"><div>Politesse en thaï<small>khrap pour un homme, kha pour une femme</small></div><div class="seg" id="sexSeg"><button data-sex="m">Homme</button><button data-sex="f">Femme</button></div></div>
+ <div id="sexOpt" class="opt"><div>Je suis<small>Accords et politesse (thaï, espagnol, italien)</small></div><div class="seg" id="sexSeg"><button data-sex="m">Homme</button><button data-sex="f">Femme</button></div></div>
  <div class="opt"><div>Lecture automatique<small>Lire chaque phrase quand tu la touches</small></div><button class="tg" id="sound"></button></div>
  <div class="opt"><div>Voix lente<small>Plus facile à comprendre</small></div><button class="tg" id="slow"></button></div>
  <div class="opt"><div>Face à face<small>Texte du haut retourné vers ton interlocuteur</small></div><button class="tg" id="flip"></button></div>
@@ -153,6 +165,24 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
  <label class="lab" for="aPr">Prononciation (facultatif)</label><input class="in" id="aPr">
  <button class="save" id="aSave">Enregistrer</button>
  <div id="aList"></div>
+</div>
+
+<div class="ov" id="card" hidden>
+ <button class="x" data-close="card" aria-label="Fermer">✕</button>
+ <h2>Ma carte</h2>
+ <p class="hint">Remplis-la une fois avant de partir. Elle s'affiche traduite dans la langue choisie, pour la montrer au restaurant, à l'hôtel ou en cas d'urgence. Elle reste uniquement sur ton téléphone.</p>
+ <label class="lab" for="cName">Ton nom</label><input class="in" id="cName">
+ <span class="lab">Allergies alimentaires</span><div class="chk" id="cAlg"></div>
+ <label class="lab" for="cHotel">Hôtel : nom et adresse (colle l'adresse en langue locale depuis ta réservation)</label><textarea class="in" id="cHotel"></textarea>
+ <label class="lab" for="cBlood">Groupe sanguin</label><input class="in" id="cBlood" placeholder="ex. A+">
+ <label class="lab" for="cMeds">Traitement / médicaments</label><input class="in" id="cMeds">
+ <label class="lab" for="cContact">Contact d'urgence (nom et numéro)</label><input class="in" id="cContact" placeholder="Nom — +33 6 …">
+ <label class="lab" for="cIns">Assurance voyage (nom et numéro)</label><input class="in" id="cIns">
+ <button class="save" id="cShow">Afficher ma carte</button>
+</div>
+<div class="cardv" id="cardV" hidden>
+ <div class="cb" id="cvBox"></div>
+ <div class="fn"><button id="cvRot">Retourner</button><button class="y" id="cvPlay">&#9654; Lire</button><button id="cvX">Fermer</button></div>
 </div>
 
 <div class="ov" id="sos" hidden>
@@ -241,7 +271,7 @@ const TH=[
 ['ร้านขายยาอยู่ที่ไหน{q}','ran khaï ya you thi-naï {k}'],['เจ็บตรงนี้{p}','tchèp trong ni {k}'],['กระเป๋าเงินของ{i}ถูกขโมย{p}','kra-pao ngeun khong {I} thouk kha-moï {k}']
 ];
 const THUI={hello:'สวัสดี{p} {i}พูดภาษาฝรั่งเศส และกำลังใช้แอปแปลภาษา ขอบคุณที่รอ{p}',hellop:'สวัสดี{p} {i}พูดภาษาฝรั่งเศส และใช้แอปแปลภาษาแบบทันที ขอบคุณสำหรับความเข้าใจ{p}',label:'ข้อความถึงคุณ',ph:'คำตอบของคุณ…',reply:'ตอบกลับ',mic:'แตะไมโครโฟนบนแป้นพิมพ์ แล้วพูดได้เลย',turn:'ถึงตาคุณแล้ว ตอบได้ด้านล่าง'};
-const VC=['Nombres','Directions','Manger','Pratique','Lieux','Santé','Conversation','Muay thaï','Massage & loisirs','Plats thaï','Taxi & tuk-tuk','Marché','Hôtel','Santé & pharmacie','Bus, train, bateau','Heures & jours','Temples & visites','Plage & plongée','Problèmes & aide','Téléphone & argent','Laverie & services','Rencontres'];
+const VC=['Nombres','Directions','Manger','Pratique','Lieux','Santé','Conversation','Muay thaï','Massage & loisirs','Plats thaï','Taxi & tuk-tuk','Marché','Hôtel & logement','Santé & pharmacie','Bus, train, bateau','Heures & jours','Temples & visites','Plage & plongée','Problèmes & aide','Téléphone & argent','Laverie & services','Rencontres'];
 const VOC=[
 [0,'1','หนึ่ง','neung'],[0,'2','สอง','song'],[0,'3','สาม','sam'],[0,'4','สี่','si'],[0,'5','ห้า','ha'],[0,'6','หก','hok'],[0,'7','เจ็ด','tchèt'],[0,'8','แปด','pèt'],[0,'9','เก้า','kao'],[0,'10','สิบ','sip'],[0,'20','ยี่สิบ','yi-sip'],[0,'50','ห้าสิบ','ha-sip'],[0,'100','หนึ่งร้อย','neung roï'],[0,'500','ห้าร้อย','ha roï'],[0,'1 000','หนึ่งพัน','neung phan'],
 [1,'À gauche','ซ้าย','saï'],[1,'À droite','ขวา','khwa'],[1,'Tout droit','ตรงไป','trong paï'],[1,'Ici','ที่นี่','thi-ni'],[1,'Là-bas','ที่นั่น','thi-nan'],[1,'Près','ใกล้','klaï (ton descendant)'],[1,'Loin','ไกล','klaï (ton neutre)'],[1,'Arrêtez-vous ici','จอดที่นี่','tchot thi-ni'],[1,'Demi-tour','กลับรถ','klap rot'],
@@ -293,13 +323,42 @@ ko:['안녕하세요! 저는 프랑스어를 하고 번역 앱을 사용하고 �
 
 
 
+/* Muay thaï complet (thaï) */
+VOC.push(
+[7,'Coup de poing','หมัด','mat'],[7,'Coup de pied','เตะ','tè'],[7,'Coup de genou','เข่า','khao'],[7,'Coup de coude','ศอก','sok'],[7,'Corps à corps (clinch)','ปล้ำ','plam'],[7,'Garde','การ์ด','kat'],[7,'Sac de frappe','กระสอบทราย','kra-sop-saï'],[7,'Paos (boucliers)','เป้า','pao'],[7,'Sparring','ซ้อมต่อสู้','som to-sou'],[7,'Corde à sauter','เชือกกระโดด','tcheuak kra-dot'],[7,'Course à pied','วิ่ง','wing'],[7,'Entraîneur','ครูมวย','khrou mouay'],[7,'Plus fort !','แรงๆ','rèng rèng'],[7,'Encore','อีก','ik'],[7,'Round','ยก','yok'],[7,'Arbitre','กรรมการ','kam-ma-kan'],[7,'Danse rituelle (wai khru)','ไหว้ครู','waï khrou'],[7,'Je suis blessé','{i}บาดเจ็บ{p}','{I} bat-tchèp {k}'],[7,'Je voudrais combattre','{i}อยากขึ้นชก{p}','{I} yak kheun tchok {k}'],[7,'Combien pour un mois ?','เดือนละเท่าไหร่{q}','deuan la thao-raï {k}'],[7,'Le logement est compris ?','รวมที่พักไหม{q}','rouam thi-phak maï {k}'],[7,'Deux entraînements par jour','ซ้อมวันละสองรอบ','som wan la song rop'],[7,'Merci, maître','ขอบคุณครู{p}','khop-khoun khrou {k}']
+);
+/* Contenu supplémentaire espagnol, anglais, italien : [rubrique, [[fr, es, en, it], …]] */
+const VWG=[
+['Conversation',[['Ça va ?','¿Qué tal?','How are you?','Come va?'],['Très bien, merci','Muy bien, gracias','Very well, thank you','Molto bene, grazie'],['Comment vous appelez-vous ?','¿Cómo se llama?','What\u2019s your name?','Come si chiama?'],['Je m\u2019appelle …','Me llamo …','My name is …','Mi chiamo …'],['Je viens de France','Soy de Francia','I\u2019m from France','Vengo dalla Francia'],['Je suis en vacances','Estoy de vacaciones','I\u2019m on holiday','Sono in vacanza'],['Au revoir','Adiós','Goodbye','Arrivederci'],['À bientôt','Hasta pronto','See you soon','A presto'],['Bonne nuit','Buenas noches','Good night','Buonanotte'],['Pas de problème','No hay problema','No problem','Nessun problema'],['D\u2019accord','De acuerdo','OK','D\u2019accordo'],['Bon appétit','Buen provecho','Enjoy your meal','Buon appetito'],['Santé ! (trinquer)','¡Salud!','Cheers!','Salute!']]],
+['Directions',[['À gauche','A la izquierda','On the left','A sinistra'],['À droite','A la derecha','On the right','A destra'],['Tout droit','Todo recto','Straight ahead','Sempre dritto'],['C\u2019est près d\u2019ici ?','¿Está cerca de aquí?','Is it near here?','È qui vicino?'],['Pouvez-vous me montrer sur la carte ?','¿Me lo puede mostrar en el mapa?','Can you show me on the map?','Me lo può mostrare sulla mappa?'],['Je cherche cette adresse','Busco esta dirección','I\u2019m looking for this address','Cerco questo indirizzo'],['Ici','Aquí','Here','Qui'],['Là-bas','Allí','Over there','Là']]],
+['À table',[['Un café, s\u2019il vous plaît','Un café, por favor','A coffee, please','Un caffè, per favore'],['Une bière, s\u2019il vous plaît','Una cerveza, por favor','A beer, please','Una birra, per favore'],['Un verre de vin rouge','Una copa de vino tinto','A glass of red wine','Un bicchiere di vino rosso'],['Le menu du jour','El menú del día','Today\u2019s set menu','Il menù del giorno'],['Sans viande','Sin carne','Without meat','Senza carne'],['C\u2019est épicé ?','¿Es picante?','Is it spicy?','È piccante?'],['Je n\u2019ai pas commandé ça','No he pedido esto','I didn\u2019t order this','Non ho ordinato questo'],['À emporter','Para llevar','To take away','Da portare via'],['Une carafe d\u2019eau','Una jarra de agua','A jug of tap water','Una caraffa d\u2019acqua'],['Le service est compris ?','¿El servicio está incluido?','Is service included?','Il servizio è incluso?']]],
+['Hôtel',[['Avez-vous une chambre pour ce soir ?','¿Tiene una habitación para esta noche?','Do you have a room for tonight?','Avete una camera per stanotte?'],['C\u2019est combien la nuit ?','¿Cuánto cuesta la noche?','How much is it per night?','Quanto costa a notte?'],['Le petit-déjeuner est compris ?','¿El desayuno está incluido?','Is breakfast included?','La colazione è inclusa?'],['À quelle heure faut-il libérer la chambre ?','¿A qué hora hay que dejar la habitación?','What time is check-out?','A che ora bisogna lasciare la camera?'],['Il n\u2019y a pas d\u2019eau chaude','No hay agua caliente','There\u2019s no hot water','Non c\u2019è acqua calda'],['La clé, s\u2019il vous plaît','La llave, por favor','The key, please','La chiave, per favore'],['Pouvez-vous appeler un taxi ?','¿Puede llamar a un taxi?','Could you call a taxi?','Può chiamare un taxi?']]],
+['Santé',[['J\u2019ai de la fièvre','Tengo fiebre','I have a fever','Ho la febbre'],['J\u2019ai mal à la tête','Me duele la cabeza','I have a headache','Ho mal di testa'],['J\u2019ai mal au ventre','Me duele el estómago','I have a stomach ache','Ho mal di pancia'],['J\u2019ai mal à la gorge','Me duele la garganta','I have a sore throat','Ho mal di gola'],['Où est l\u2019hôpital ?','¿Dónde está el hospital?','Where is the hospital?','Dov\u2019è l\u2019ospedale?'],['J\u2019ai une assurance voyage','Tengo seguro de viaje','I have travel insurance','Ho un\u2019assicurazione di viaggio'],['Coup de soleil','Quemadura de sol','Sunburn','Scottatura']]],
+['Bus, train, bateau',[['Où prend-on le bus pour … ?','¿Dónde se coge el autobús para …?','Where do I get the bus to …?','Dove si prende l\u2019autobus per …?'],['Un aller simple','Un billete de ida','A single ticket','Un biglietto di sola andata'],['Un aller-retour','Un billete de ida y vuelta','A return ticket','Un biglietto di andata e ritorno'],['Ce train va à … ?','¿Este tren va a …?','Does this train go to …?','Questo treno va a …?'],['Quel quai ?','¿Qué andén?','Which platform?','Quale binario?'],['Je descends ici','Me bajo aquí','I\u2019m getting off here','Scendo qui'],['Le train est en retard ?','¿El tren lleva retraso?','Is the train delayed?','Il treno è in ritardo?'],['Louer une voiture','Alquilar un coche','Rent a car','Noleggiare un\u2019auto'],['Station-service','Gasolinera','Petrol station','Distributore di benzina']]],
+['Marché',[['Je peux essayer ?','¿Puedo probármelo?','Can I try it on?','Posso provarlo?'],['Vous avez une autre couleur ?','¿Lo tiene en otro color?','Do you have another colour?','Ce l\u2019avete in un altro colore?'],['Vous pouvez faire un prix ?','¿Me hace un descuento?','Can you give me a discount?','Mi fa uno sconto?'],['Un sac, s\u2019il vous plaît','Una bolsa, por favor','A bag, please','Un sacchetto, per favore'],['Ouvert / fermé','Abierto / cerrado','Open / closed','Aperto / chiuso']]],
+['Problèmes & aide',[['J\u2019ai perdu mon passeport','He perdido mi pasaporte','I\u2019ve lost my passport','Ho perso il passaporto'],['J\u2019ai perdu mon téléphone','He perdido mi móvil','I\u2019ve lost my phone','Ho perso il telefono'],['On m\u2019a volé mon sac','Me han robado el bolso','My bag has been stolen','Mi hanno rubato la borsa'],['Où est le commissariat ?','¿Dónde está la comisaría?','Where is the police station?','Dov\u2019è la questura?'],['Ambassade de France','Embajada de Francia','French Embassy','Ambasciata di Francia'],['J\u2019ai eu un accident','He tenido un accidente','I\u2019ve had an accident','Ho avuto un incidente'],['Laissez-moi tranquille !','¡Déjeme en paz!','Leave me alone!','Mi lasci in pace!']]],
+['Téléphone & argent',[['Il y a du wifi ?','¿Hay wifi?','Is there wifi?','C\u2019è il wifi?'],['Où puis-je charger mon téléphone ?','¿Dónde puedo cargar el móvil?','Where can I charge my phone?','Dove posso caricare il telefono?'],['Bureau de change','Casa de cambio','Bureau de change','Cambio valuta'],['Gardez la monnaie','Quédese con el cambio','Keep the change','Tenga il resto'],['Une carte SIM, s\u2019il vous plaît','Una tarjeta SIM, por favor','A SIM card, please','Una SIM, per favore']]],
+['Plage',[['Où est la plage ?','¿Dónde está la playa?','Where is the beach?','Dov\u2019è la spiaggia?'],['On peut se baigner ici ?','¿Se puede nadar aquí?','Can we swim here?','Si può fare il bagno qui?'],['Louer un parasol','Alquilar una sombrilla','Rent a beach umbrella','Noleggiare un ombrellone'],['Deux transats','Dos tumbonas','Two sun loungers','Due lettini'],['La mer est dangereuse ?','¿El mar es peligroso?','Is the sea dangerous?','Il mare è pericoloso?']]],
+['Heures & jours',[['Quelle heure est-il ?','¿Qué hora es?','What time is it?','Che ore sono?'],['Aujourd\u2019hui','Hoy','Today','Oggi'],['Demain','Mañana','Tomorrow','Domani'],['Hier','Ayer','Yesterday','Ieri'],['Ce soir','Esta noche','Tonight','Stasera'],['Le matin','Por la mañana','In the morning','La mattina'],['Dans cinq minutes','En cinco minutos','In five minutes','Tra cinque minuti'],['À quelle heure ça ouvre ?','¿A qué hora abre?','What time does it open?','A che ora apre?']]]
+];
+const VW=[];VWG.forEach(([n,l],ci)=>l.forEach(r=>VW.push([ci,...r])));
+const VWC={es:2,en:3,'en-US':3,it:4};
+/* Ma carte : textes par langue (f = femme) */
+const ALG=[['arachides','ถั่วลิสง','cacahuetes','peanuts','arachidi'],['fruits de mer','อาหารทะเล','marisco','seafood','frutti di mare'],['crevettes et crustacés','กุ้งและสัตว์มีเปลือก','crustáceos','shellfish','crostacei'],['poisson','ปลา','pescado','fish','pesce'],['gluten','กลูเตน','gluten','gluten','glutine'],['lait','นม','leche','milk','latte'],['œufs','ไข่','huevos','eggs','uova']];
+const ALC={th:1,es:2,en:3,it:4};
+const CARD={
+th:{head:f=>(f?'ฉัน':'ผม')+'เป็นคนฝรั่งเศส กรุณาช่วย'+(f?'ฉัน':'ผม')+'ด้วย'+(f?'ค่ะ':'ครับ'),alg:(f,x)=>(f?'ฉัน':'ผม')+'แพ้'+x+' กรุณาอย่าใส่'+x+'ในอาหาร อันตรายมาก'+(f?'ค่ะ':'ครับ'),hotel:'ที่พักของฉัน',blood:'กรุ๊ปเลือด',meds:'ยาที่ใช้ประจำ',contact:'ผู้ติดต่อฉุกเฉิน',ins:'ประกันการเดินทาง',name:'ชื่อ'},
+es:{head:f=>'Soy '+(f?'francesa':'francés')+'. ¿Puede ayudarme, por favor?',alg:(f,x)=>'Soy '+(f?'alérgica':'alérgico')+' a: '+x+'. Por favor, nada de '+x+' en mi comida: es peligroso para mí.',hotel:'Mi hotel',blood:'Grupo sanguíneo',meds:'Medicación',contact:'Contacto de emergencia',ins:'Seguro de viaje',name:'Nombre'},
+en:{head:()=>'I am French. Could you help me, please?',alg:(f,x)=>'I am allergic to: '+x+'. Please, no '+x+' in my food: it is dangerous for me.',hotel:'My hotel',blood:'Blood type',meds:'Medication',contact:'Emergency contact',ins:'Travel insurance',name:'Name'},
+it:{head:()=>'Sono francese. Può aiutarmi, per favore?',alg:(f,x)=>'Sono '+(f?'allergica':'allergico')+' a: '+x+'. Per favore, niente '+x+' nel mio piatto: è pericoloso per me.',hotel:'Il mio hotel',blood:'Gruppo sanguigno',meds:'Farmaci',contact:'Contatto di emergenza',ins:'Assicurazione di viaggio',name:'Nome'}};
+
 const FR=[];C.forEach((c,ci)=>c[1].forEach(p=>FR.push([ci,p])));
 const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-S=Object.assign({sex:'m',lang:'th',sound:true,slow:false,flip:true,fav:{},rec:{},mine:{},rates:{}},load('pho-state')||{});
-for(const k of ['fav','rec','mine','rates'])if(!S[k]||typeof S[k]!=='object')S[k]={};
+S=Object.assign({sex:'m',lang:'th',sound:true,slow:false,flip:true,fav:{},rec:{},mine:{},rates:{},card:{}},load('pho-state')||{});
+for(const k of ['fav','rec','mine','rates','card'])if(!S[k]||typeof S[k]!=='object')S[k]={};
 const save=()=>store('pho-state',S);
 const LANGS=[['th','Thaï','th-TH'],['es','Espagnol','es-ES'],['en','Anglais','en-GB'],['it','Italien','it-IT'],['pt','Portugais','pt-PT'],['pt-BR','Portugais (Brésil)','pt-BR'],['de','Allemand','de-DE'],['nl','Néerlandais','nl-NL'],['el','Grec','el-GR'],['hr','Croate','hr-HR'],['tr','Turc','tr-TR'],['pl','Polonais','pl-PL'],['cs','Tchèque','cs-CZ'],['sv','Suédois','sv-SE'],['ru','Russe','ru-RU'],['ar','Arabe','ar-SA'],['hi','Hindi','hi-IN'],['vi','Vietnamien','vi-VN'],['id','Indonésien','id-ID'],['ja','Japonais','ja-JP'],['zh','Chinois (mandarin)','zh-CN'],['ko','Coréen','ko-KR']];
 const L=c=>LANGS.find(l=>l[0]===c)||LANGS[0];
@@ -318,6 +377,7 @@ const favs=()=>S.fav[S.lang]||(S.fav[S.lang]=[]);
 function item(k){const t=k[0],i=+k.slice(1);
  if(t==='p'){const r=P.ph[i];return r?{fr:FR[i][1][0],tr:r[0],pr:r[1],lab:C[FR[i][0]][0]}:null}
  if(t==='v'){if(S.lang!=='th')return null;const v=VOC[i];return v?{fr:v[1],tr:thx(v[2]),pr:thx(v[3]),lab:VC[v[0]]}:null}
+ if(t==='w'){const c=VWC[S.lang],w=VW[i];return c&&w?{fr:w[1],tr:w[c],pr:'',lab:VWG[w[0]][0]}:null}
  if(t==='m'){const m=mine()[i];return m?{fr:m[0],tr:m[1],pr:m[2]||'',lab:'Ma phrase'}:null}
  return null}
 
@@ -341,13 +401,15 @@ const toks=q=>q.split(' ').filter(w=>w.length>1&&!STOP.has(w));
 const score=(t,qs)=>{const n=' '+norm(t)+' ';return qs.reduce((a,w)=>a+(n.includes(' '+w)?1:0),0)};
 function keysOf(v){
  if(v===-2)return favs().slice();if(v===-3)return(S.rec[S.lang]||[]).slice();if(v===-4)return mine().map((_,i)=>'m'+i);
- const k=[];if(v===-1||v<100)FR.forEach((x,i)=>{if(P.ph[i]&&(v===-1||x[0]===v))k.push('p'+i)});
- if(S.lang==='th'&&(v===-1||v>=100))VOC.forEach((x,i)=>{if(v===-1||x[0]===v-100)k.push('v'+i)});
+ const k=[];if(v===-1||(v>=0&&v<100))FR.forEach((x,i)=>{if(P.ph[i]&&(v===-1||x[0]===v))k.push('p'+i)});
+ if(S.lang==='th'&&(v===-1||(v>=100&&v<200)))VOC.forEach((x,i)=>{if(v===-1||x[0]===v-100)k.push('v'+i)});
+ if(VWC[S.lang]&&(v===-1||v>=200))VW.forEach((x,i)=>{if(v===-1||x[0]===v-200)k.push('w'+i)});
  if(v===-1)mine().forEach((_,i)=>k.push('m'+i));return k}
 function rows(keys){return keys.map(k=>[k,item(k)]).filter(x=>x[1]).map(([k,it])=>`<button class="row" data-k="${k}"><small>${esc(it.lab)} · ${esc(it.fr)}</small><b>${esc(it.tr)}</b>${it.pr?`<i>${esc(it.pr)}</i>`:''}<span>&#9654;</span></button>`).join('')}
 function cats(){const t=[];C.forEach((c,i)=>{const n=FR.filter((x,j)=>x[0]===i&&P.ph[j]).length;if(n)t.push([i,c[0],n])});
- if(S.lang==='th')VC.forEach((n,i)=>t.push([100+i,n,VOC.filter(v=>v[0]===i).length]));return t}
-function name(v){if(v===-2)return'★ Favoris';if(v===-3)return'Récents';if(v===-4)return'Mes phrases';if(v>=100)return VC[v-100];return C[v][0]}
+ if(S.lang==='th')VC.forEach((n,i)=>t.push([100+i,n,VOC.filter(v=>v[0]===i).length]));
+ if(VWC[S.lang])VWG.forEach(([n,l],i)=>t.push([200+i,n,l.length]));return t}
+function name(v){if(v===-2)return'★ Favoris';if(v===-3)return'Récents';if(v===-4)return'Mes phrases';if(v>=200)return VWG[v-200][0];if(v>=100)return VC[v-100];return C[v][0]}
 function render(){
  const raw=$('q').value.trim(),q=norm(raw),qs=toks(q);$('qx').hidden=!raw;
  let h='';
@@ -357,7 +419,7 @@ function render(){
   const out=keysOf(-1).map(k=>[k,item(k)]).filter(x=>x[1]).map(([k,it])=>[k,(qs.length?score(it.fr+' '+it.tr,qs):0)+(norm(it.fr)===q?5:0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,40);
   h+=out.length?`<p class="sec">Phrases prêtes qui correspondent</p>`+rows(out.map(x=>x[0])):'<p class="note">Pas de phrase prête : utilise « Traduire tout ».</p>';
  }else if(view===-1){
-  h+=`<div class="quick"><button class="qa" data-v="-2"><b>★</b>Favoris</button><button class="qb" data-v="-3"><b>↺</b>Récents</button><button class="qc" data-open="price"><b>฿</b>Prix</button><button class="qd" data-open="add"><b>＋</b>Ma phrase</button></div>`;
+  h+=`<div class="quick"><button class="qa" data-v="-2"><b>★</b>Favoris</button><button class="qb" data-v="-3"><b>↺</b>Récents</button><button class="qc" data-open="price"><b>฿</b>Prix</button><button class="qe" data-open="card"><b>▣</b>Ma carte</button><button class="qd" data-v="-4"><b>✎</b>Mes phrases</button><button class="qf" data-open="add"><b>＋</b>Ajouter</button></div>`;
   if(!COL[S.lang]&&S.lang!=='th')h+='<p class="note">Hors ligne : 20 phrases essentielles dans cette langue, plus tes propres phrases.</p>';
   h+='<p class="sec">Rubriques</p><div class="grid">'+cats().map(([v,n,c],i)=>`<button class="tile" style="--c:${TINT[i%TINT.length]}" data-v="${v}">${esc(n)}<small>${c} phrase${c>1?'s':''}</small></button>`).join('')+'</div>';
  }else{
@@ -389,11 +451,11 @@ $('fPlay').onclick=()=>say($('fT').textContent,true);
 $('fX').onclick=()=>{$('full').hidden=true};
 
 /* écrans */
-function openOv(id){$(id).hidden=false;if(id==='price')priceUI();if(id==='add'){const raw=$('q').value.trim();if(raw&&!$('aFr').value)$('aFr').value=raw;addUI()}if(id==='set')setUI()}
+function openOv(id){$(id).hidden=false;if(id==='price')priceUI();if(id==='add'){const raw=$('q').value.trim();if(raw&&!$('aFr').value)$('aFr').value=raw;addUI()}if(id==='set')setUI();if(id==='card')cardForm()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b)$(b.dataset.close).hidden=true});
 $('setBtn').onclick=()=>openOv('set');
 $('sosBtn').onclick=()=>openOv('sos');
-function setUI(){$('sexOpt').hidden=S.lang!=='th';for(const b of $('sexSeg').children)b.setAttribute('aria-pressed',b.dataset.sex===(S.sex==='f'?'f':'m'));
+function setUI(){$('sexOpt').hidden=!['th','es','it'].includes(S.lang);for(const b of $('sexSeg').children)b.setAttribute('aria-pressed',b.dataset.sex===(S.sex==='f'?'f':'m'));
  for(const [id,k] of [['sound','sound'],['slow','slow'],['flip','flip']]){$(id).classList.toggle('on',!!S[k]);$(id).textContent=S[k]?'Oui':'Non'}}
 $('sexSeg').onclick=e=>{const b=e.target.closest('[data-sex]');if(!b)return;S.sex=b.dataset.sex;save();setUI();head();render()};
 for(const id of ['sound','slow','flip'])$(id).onclick=()=>{S[id]=!S[id];if(id==='sound'&&!S.sound&&SS)SS.cancel();save();setUI();topUI()};
@@ -429,6 +491,25 @@ $('aSave').onclick=()=>{const fr=$('aFr').value.trim(),tr=$('aTr').value.trim();
  mine().push([fr,tr,$('aPr').value.trim()]);save();$('aFr').value=$('aTr').value=$('aPr').value='';addUI();render();$('aSave').textContent='Enregistrée ✓';setTimeout(()=>$('aSave').textContent='Enregistrer',1500)};
 $('aList').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;mine().splice(+b.dataset.del,1);
  for(const k of ['fav','rec'])S[k][S.lang]=(S[k][S.lang]||[]).filter(x=>x[0]!=='m');save();addUI();render()};
+
+/* ma carte */
+const CF=[['cName','name'],['cHotel','hotel'],['cBlood','blood'],['cMeds','meds'],['cContact','contact'],['cIns','ins']];
+function cardForm(){const c=S.card;for(const [id,k] of CF)$(id).value=c[k]||'';
+ $('cAlg').innerHTML=ALG.map((a,i)=>`<label><input type="checkbox" data-a="${i}" ${(c.alg||[]).includes(i)?'checked':''}>${esc(a[0])}</label>`).join('')}
+function cardSave(){const c=S.card;for(const [id,k] of CF)c[k]=$(id).value.trim();c.alg=[...$('cAlg').querySelectorAll('input:checked')].map(x=>+x.dataset.a);save()}
+for(const [id] of CF)$(id).oninput=cardSave;
+$('cAlg').onchange=cardSave;
+let cardSpeech='';
+function cardView(){cardSave();const c=S.card,f=S.sex==='f',T=CARD[S.lang]||CARD.en,col=ALC[S.lang]||3;
+ const al=(c.alg||[]).map(i=>ALG[i][col]).join(', ');
+ const F=(lab,v)=>v?`<div class="fl"><small>${esc(lab)}</small><div>${esc(v)}</div></div>`:'';
+ cardSpeech=[T.head(f),al?T.alg(f,al):''].filter(Boolean).join(' ');
+ $('cvBox').innerHTML=`<h3>${esc(T.head(f))}</h3>`+(al?`<div class="al">${esc(T.alg(f,al))}</div>`:'')+F(T.name,c.name)+F(T.hotel,c.hotel)+F(T.blood,c.blood)+F(T.meds,c.meds)+F(T.contact,c.contact)+F(T.ins,c.ins);
+ $('cvBox').classList.toggle('rot',S.flip);$('cardV').hidden=false}
+$('cShow').onclick=cardView;
+$('cvRot').onclick=()=>$('cvBox').classList.toggle('rot');
+$('cvPlay').onclick=()=>say(cardSpeech,true);
+$('cvX').onclick=()=>{$('cardV').hidden=true};
 
 /* urgences */
 const EM=[['Union européenne','112','Police, pompiers, ambulance'],['Thaïlande · police touristique','1155','Parle anglais'],['Thaïlande','191 / 1669','Police / ambulance'],['Royaume-Uni','999','Ou 112'],['États-Unis · Canada','911','Police, pompiers, ambulance'],['Japon','110 / 119','Police / pompiers et ambulance']];
