@@ -191,6 +191,16 @@ textarea.in{min-height:80px;resize:vertical}
 .docv img{max-width:100%;max-height:100%}
 .docv h3{margin:0;padding:calc(12px + env(safe-area-inset-top)) 16px 8px;font-size:18px}
 .docv .fn button{background:rgba(255,255,255,.16);color:#fff}
+.ov,#list{zoom:var(--z,1)}
+.fd{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.fd b{font-size:20px}.fd i{color:var(--a);font-size:14px}.fd span{font-size:14px}.fd small{font-size:12px;color:var(--mute);font-weight:700}
+.vr{font-size:24px;font-weight:900;color:var(--a)}
+.ploc{margin-top:8px;text-align:center}.ploc b{display:block;font-size:34px;font-weight:900}.ploc small{display:block;color:var(--mute);font-size:13px;margin-top:4px;letter-spacing:.5px}
+.qo{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.qo b{font-size:18px}.qo i{font-size:13px;color:var(--mute)}.qo.ok{border-color:#2f8f6b;background:light-dark(#dff3e8,#1d3a2e)}.qo.ko{border-color:#b93a32;background:light-dark(#fde3df,#3a1d1d)}
+.jr{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 44px 12px 14px;margin-bottom:8px}.jr small{color:var(--mute);font-weight:800}.jr p{margin:6px 0 0;white-space:pre-wrap}
+.jr button{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;background:var(--soft)}
+.prof{display:flex;align-items:center;gap:8px;margin:0 0 10px}.prof span{font-weight:800;color:var(--mute);font-size:13px}.prof select{flex:1}
 </style>
 </head>
 <body>
@@ -215,7 +225,7 @@ textarea.in{min-height:80px;resize:vertical}
 
 <div class="full" id="full" hidden>
  <div class="fb rot" id="fBox"><div class="t" id="fT"></div><div class="p" id="fP"></div><div class="f" id="fF"></div></div>
- <div class="fn"><button id="fRot">Retourner</button><button class="y" id="fPlay">&#9654; Lire</button><button id="fX">Fermer</button></div>
+ <div class="fn"><button id="fRot">Retourner</button><button class="y" id="fPlay">&#9654; Lire</button><button id="fX">Fermer</button><button id="fFix">✎ Corriger</button></div>
 </div>
 
 <div class="ov" id="set" hidden>
@@ -225,9 +235,10 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Lecture automatique<small>Lire chaque phrase quand tu la touches</small></div><button class="tg" id="sound"></button></div>
  <div class="opt"><div>Voix lente<small>Plus facile à comprendre</small></div><button class="tg" id="slow"></button></div>
  <div class="opt"><div>Face à face<small>Texte du haut retourné vers ton interlocuteur</small></div><button class="tg" id="flip"></button></div>
+ <div class="opt"><div>Taille du texte<small>Phrases et menus</small></div><div class="seg" id="zSeg"><button data-z="0.9">A-</button><button data-z="1">A</button><button data-z="1.15">A+</button><button data-z="1.3">A++</button></div></div>
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 22</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 23</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -250,6 +261,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="th" id="pTh"></div><div class="thp" id="pThP"></div>
  <div class="act"><button id="pShow">Montrer en grand</button><button class="y" id="pSay">&#9654; Écouter</button></div>
  <div id="pConv"><span class="lab" id="pRateL">Taux</span><div class="cv"><input class="in" id="pRate" inputmode="decimal"><div class="res" id="pRes">—</div></div><p class="hint" id="pHint">Le taux se met à jour tout seul quand tu as internet. Tu peux aussi entrer celui de ton bureau de change.</p></div>
+ <div class="ploc" id="pLoc" hidden><b id="pLocN"></b><small id="pLocT"></small><input class="in1" id="pDec" placeholder="Colle ou tape des chiffres locaux pour les lire" style="margin-top:8px"><div class="th" id="pDecR"></div></div>
  <span class="lab">Marchander : propose un prix</span><div class="act3"><button data-off=".5">−50 %</button><button data-off=".6">−40 %</button><button data-off=".7">−30 %</button></div><button id="pDisc">&#9654; « Vous pouvez baisser ? »</button>
 </div>
 
@@ -267,6 +279,7 @@ textarea.in{min-height:80px;resize:vertical}
 <div class="ov" id="card" hidden>
  <button class="x" data-close="card" aria-label="Fermer">✕</button>
  <h2>Ma carte</h2>
+ <div class="prof"><span>Voyageur</span><select class="in1" id="cProf"></select></div>
  <p class="hint">Remplis-la une fois avant de partir. Elle s'affiche traduite dans la langue choisie, pour la montrer au restaurant, à l'hôtel ou en cas d'urgence. Elle reste uniquement sur ton téléphone.</p>
  <label class="lab" for="cName">Ton nom</label><input class="in" id="cName">
  <span class="lab">Allergies alimentaires</span><div class="chk" id="cAlg"></div>
@@ -364,6 +377,7 @@ textarea.in{min-height:80px;resize:vertical}
   <button class="save" id="dPinGo">Ouvrir</button>
   <button class="save" id="dForgot" style="background:#8a8079">J'ai oublié le code</button></div>
  <div id="dBody">
+ <div class="prof"><span>Voyageur</span><select class="in1" id="dProf"></select></div>
  <label class="lab" for="dLab">Type de document</label>
  <select class="in1" id="dLab"><option>Passeport</option><option>Carte d'identité</option><option>Visa</option><option>Permis de conduire</option><option>Assurance voyage</option><option>Billet d'avion</option><option>Réservation d'hôtel</option><option>Carnet de vaccination</option><option>Ordonnance</option><option>Carte bancaire (verso masqué)</option><option>Autre</option></select>
  <label class="dadd" id="dAddL">📷 Ajouter une photo<input type="file" id="dFile" accept="image/*" hidden></label>
@@ -376,6 +390,35 @@ textarea.in{min-height:80px;resize:vertical}
  <h3 id="dvT"></h3>
  <div class="im"><img id="dvImg" alt=""></div>
  <div class="fn"><button id="dvShare">Partager</button><button id="dvDel">Supprimer</button><button class="y" id="dvX">Fermer</button></div>
+</div>
+<div class="ov" id="food" hidden>
+ <button class="x" data-close="food" aria-label="Fermer">✕</button>
+ <h2>Plats typiques</h2><p class="hint" id="fdHead"></p>
+ <p class="hint">Touche un plat pour le montrer en grand au serveur. Le pays se choisit dans la Fiche pays.</p>
+ <div id="fdList"></div>
+</div>
+<div class="ov" id="conv2" hidden>
+ <button class="x" data-close="conv2" aria-label="Fermer">✕</button>
+ <h2>Convertisseur</h2>
+ <select class="in1" id="vType" aria-label="Type"></select>
+ <div class="row2" style="margin-top:8px;align-items:center"><input class="big" id="vN" inputmode="decimal" placeholder="0" aria-label="Valeur"><b id="vU" style="font-size:20px"></b></div>
+ <div id="vRes" style="margin-top:10px"></div>
+</div>
+<div class="ov" id="learn" hidden>
+ <button class="x" data-close="learn" aria-label="Fermer">✕</button>
+ <h2>Apprendre</h2><p class="hint" id="lHead"></p>
+ <p class="sec">Les 5 phrases du jour (touche pour écouter)</p>
+ <div id="lList"></div>
+ <button class="save" id="lStart">Faire le quiz</button>
+ <div id="lQuiz" hidden><p style="font-weight:900;font-size:18px" id="lQ"></p><div id="lOpts"></div><p class="hint" id="lMsg"></p></div>
+</div>
+<div class="ov" id="jrn" hidden>
+ <button class="x" data-close="jrn" aria-label="Fermer">✕</button>
+ <h2>Carnet de voyage</h2>
+ <textarea class="in" id="jTxt" placeholder="Ce que j'ai vu, mangé, ressenti aujourd'hui…"></textarea>
+ <button class="save" id="jAdd">Ajouter la note du jour</button>
+ <div id="jList" style="margin-top:12px"></div>
+ <button class="save" id="jShare" style="background:#2f8f6b">Partager</button>
 </div>
 <script>
 {
@@ -2555,7 +2598,7 @@ function render(){
   h+=out.length?`<p class="sec">Phrases prêtes qui correspondent</p>`+rows(out.map(x=>x[0])):'<p class="note">Pas de phrase prête : utilise « Traduire tout ».</p>';
  }else if(view===-1){
   h+=online()?`<button class="golive" id="goLive">Conversation en direct<small>Chacun parle dans sa langue · traduction et voix en direct</small></button>`:`<button class="golive off" disabled>Conversation en direct<small>Sans réseau : utilise les phrases prêtes et « Traduire tout »</small></button>`;
-  h+=`<div class="quick"><button class="qa" data-v="-2"><b>★</b>Favoris</button><button class="qb" data-v="-3"><b>↺</b>Récents</button><button class="qc" data-open="price"><b>฿</b>Prix</button><button class="qe" data-open="card"><b>▣</b>Ma carte</button><button class="qd" data-v="-4"><b>✎</b>Mes phrases</button><button class="qf" data-open="add"><b>＋</b>Ajouter</button></div><p class="sec">Outils de voyage</p><div class="quick q2"><button class="qg" data-open="taxi"><b>🚕</b>Ramène-moi</button><button class="qh" data-open="pict"><b>👉</b>Pictos</button><button class="qi" data-open="pays"><b>🌍</b>Fiche pays</button><button class="qj" data-open="exp"><b>💰</b>Dépenses</button><button class="qc" data-open="price"><b>⚖</b>Marchander</button><button class="qe" data-open="sos"><b>🆘</b>Urgences</button><button class="qb" data-open="photo"><b>📷</b>Photo</button><button class="qg" data-open="chk"><b>✅</b>Check-list</button><button class="qi" data-open="docs"><b>🛂</b>Mes papiers</button></div>`;
+  h+=`<div class="quick"><button class="qa" data-v="-2"><b>★</b>Favoris</button><button class="qb" data-v="-3"><b>↺</b>Récents</button><button class="qc" data-open="price"><b>฿</b>Prix</button><button class="qe" data-open="card"><b>▣</b>Ma carte</button><button class="qd" data-v="-4"><b>✎</b>Mes phrases</button><button class="qf" data-open="add"><b>＋</b>Ajouter</button></div><p class="sec">Outils de voyage</p><div class="quick q2"><button class="qg" data-open="taxi"><b>🚕</b>Ramène-moi</button><button class="qh" data-open="pict"><b>👉</b>Pictos</button><button class="qi" data-open="pays"><b>🌍</b>Fiche pays</button><button class="qj" data-open="exp"><b>💰</b>Dépenses</button><button class="qc" data-open="price"><b>⚖</b>Marchander</button><button class="qe" data-open="sos"><b>🆘</b>Urgences</button><button class="qb" data-open="photo"><b>📷</b>Photo</button><button class="qg" data-open="chk"><b>✅</b>Check-list</button><button class="qi" data-open="docs"><b>🛂</b>Mes papiers</button><button class="qh" data-open="food"><b>🍜</b>Plats</button><button class="qe" data-open="conv2"><b>📏</b>Convertir</button><button class="qj" data-open="learn"><b>🎓</b>Apprendre</button><button class="qd" data-open="jrn"><b>📔</b>Carnet</button></div>`;
   if(!COL[S.lang]&&S.lang!=='th')h+='<p class="note">Hors ligne : 20 phrases essentielles dans cette langue, plus tes propres phrases.</p>';
   h+='<p class="sec">Rubriques</p><div class="grid">'+cats().map(([v,n,c],i)=>`<button class="tile" style="--c:${TINT[i%TINT.length]}" data-v="${v}">${esc(n)}<small>${c} phrase${c>1?'s':''}</small></button>`).join('')+'</div>';
  }else{
@@ -2970,11 +3013,11 @@ const dAll=()=>dTx('readonly',s=>s.getAll());
 function shrink(file){return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=2000,k=Math.min(1,m/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(b=>b?ok(b):ko(),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);ko()};im.src=u})}
 let dUrls=[];
 async function docsUI(){dUrls.forEach(u=>URL.revokeObjectURL(u));dUrls=[];let L=[];try{L=await dAll()}catch(e){$('dList').innerHTML='<p class="hint">Ce téléphone ne permet pas de garder des photos ici.</p>';return}
- L.sort((a,b)=>b.t-a.t);
+ L=L.filter(x=>(x.p||'moi')===(S.prof||'moi'));L.sort((a,b)=>b.t-a.t);
  $('dList').innerHTML=L.length?L.map(x=>{const u=URL.createObjectURL(x.b);dUrls.push(u);return`<button class="dc" data-dv="${x.id}"><img src="${u}" alt=""><span>${esc(x.l)}</span></button>`}).join(''):'<p class="hint">Aucun papier enregistré pour l’instant.</p>'}
 $('dFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('dAddL').textContent='Enregistrement…';
  try{const b=await shrink(f);const l=$('dLab').value==='Autre'?(prompt('Nom du document ?','Document')||'Document'):$('dLab').value;
-  await dTx('readwrite',s=>s.put({id:Date.now()+''+Math.random().toString(36).slice(2,6),t:Date.now(),l,b}));
+  await dTx('readwrite',s=>s.put({id:Date.now()+''+Math.random().toString(36).slice(2,6),t:Date.now(),l,b,p:S.prof||'moi'}));
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}}catch(err){alert('Impossible d’enregistrer cette photo.')}
  $('dAddL').textContent='📷 Ajouter une photo';docsUI()};
 let dCur=null;
@@ -3012,7 +3055,7 @@ const b64=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result)
 const unb64=u=>fetch(u).then(r=>r.blob());
 $('bSave').onclick=async()=>{const withDocs=$('bDocs').checked;let docs=[];
  if(withDocs){if(S.pin&&!docsOpen){const v=prompt('Code de Mes papiers :','');if(v===null)return;if(await hashPin(v.trim())!==S.pin){alert('Code incorrect.');return}docsOpen=true}
-  try{docs=await Promise.all((await dAll()).map(async x=>({id:x.id,t:x.t,l:x.l,d:await b64(x.b)})))}catch(e){}}
+  try{docs=await Promise.all((await dAll()).map(async x=>({id:x.id,t:x.t,l:x.l,p:x.p,d:await b64(x.b)})))}catch(e){}}
  const st=JSON.parse(JSON.stringify(S));delete st.pin;delete st.pinSalt;
  const data={app:'passerelle',v:1,date:Date.now(),s:st,docs};
  const d=new Date(),name='Passerelle sauvegarde '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';
@@ -3023,7 +3066,7 @@ let pend=null;
 $('bFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const j=JSON.parse(await f.text());if(j.app!=='passerelle'||!j.s)throw 0;pend=j}catch(err){alert('Ce fichier n’est pas une sauvegarde Passerelle.');return}
  $('bWhat').textContent='Fichier du '+new Date(pend.date).toLocaleDateString('fr-FR')+(pend.docs&&pend.docs.length?' · '+pend.docs.length+' photo(s) de papiers':'')+'. Que veux-tu faire ?';$('bChoice').hidden=false};
-async function putDocs(list,skip){for(const x of list||[]){if(skip&&skip.has(x.id))continue;try{const b=await unb64(x.d);await dTx('readwrite',s=>s.put({id:x.id,t:x.t,l:x.l,b}))}catch(e){}}}
+async function putDocs(list,skip){for(const x of list||[]){if(skip&&skip.has(x.id))continue;try{const b=await unb64(x.d);await dTx('readwrite',s=>s.put({id:x.id,t:x.t,l:x.l,p:x.p,b}))}catch(e){}}}
 $('bReplace').onclick=async()=>{if(!pend||!confirm('Remplacer toutes tes données par celles du fichier ?'))return;
  const keep={pin:S.pin,pinSalt:S.pinSalt};Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,pend.s,keep);if(!keep.pin){delete S.pin;delete S.pinSalt}
  save();await putDocs(pend.docs);alert('Données restaurées.');location.reload()};
@@ -3038,6 +3081,138 @@ $('bMerge').onclick=async()=>{if(!pend)return;const o=pend.s;
  save();let have=new Set();try{have=new Set((await dAll()).map(x=>x.id))}catch(e){}await putDocs(pend.docs,have);
  const nd=(pend.docs||[]).length;$('bChoice').hidden=true;pend=null;render();alert('Ajouté à tes données : phrases, favoris, adresses, dépenses et check-lists'+(nd?', et '+nd+' photo(s) de papiers':'')+'.')};
 $('bCancel').onclick=()=>{pend=null;$('bChoice').hidden=true};
+
+/* plats typiques : [nom local, prononciation, description, étiquettes] — v viande, p porc, m poisson/fruits de mer, e épicé, g végétarien possible, s sucré */
+const FOOD={
+th:[['ผัดไทย','phat thaï','Nouilles de riz sautées, œuf, tofu, cacahuètes, crevettes ou poulet','m g'],['ต้มยำกุ้ง','tom yam koung','Soupe aigre et piquante aux crevettes, citronnelle, galanga','m e'],['แกงเขียวหวาน','kèng khiéo wann','Curry vert au lait de coco, souvent au poulet','v e'],['ส้มตำ','som tam','Salade de papaye verte pilée, très épicée, parfois au crabe','e m'],['ข้าวผัด','khao phat','Riz sauté, au porc, poulet ou crevettes','v'],['ผัดกะเพรา','phat ka-phrao','Viande hachée sautée au basilic sacré et piment, avec œuf frit','v e'],['ข้าวมันไก่','khao mann kaï','Poulet poché et riz cuit au bouillon, sauce au gingembre','v'],['มัสมั่น','mat-sa-mann','Curry doux et parfumé, bœuf ou poulet, pommes de terre, cacahuètes','v'],['ข้าวเหนียวมะม่วง','khao niao ma-mouang','Riz gluant au lait de coco avec mangue','s g']],
+es:[['Paella','pa-é-ya','Riz au safran : valenciana (poulet, lapin) ou aux fruits de mer','m v'],['Tortilla española','tor-ti-ya','Omelette épaisse aux pommes de terre et oignons','g'],['Gazpacho','gath-pa-tcho','Soupe froide de tomate, poivron, concombre','g'],['Jamón ibérico','ha-monn','Jambon cru affiné','p'],['Croquetas','kro-ké-tass','Croquettes à la béchamel, jambon ou morue','p m'],['Patatas bravas','pa-ta-tass bra-vass','Pommes de terre frites, sauce piquante','e g'],['Pulpo a la gallega','poul-po','Poulpe, paprika, huile d’olive','m'],['Churros con chocolate','tchou-ross','Beignets à tremper dans un chocolat chaud épais','s g']],
+mx:[['Tacos al pastor','ta-kos al pas-tor','Tacos de porc mariné et ananas','p e'],['Guacamole','gwa-ka-mo-lé','Purée d’avocat, oignon, coriandre, citron vert','g'],['Enchiladas','énn-tchi-la-dass','Galettes roulées et nappées de sauce au piment','v e'],['Pozole','po-so-lé','Soupe de maïs avec porc ou poulet','p'],['Chiles en nogada','tchi-léss','Piments farcis à la viande, sauce aux noix, grenade','v'],['Mole poblano','mo-lé','Sauce sombre au piment et chocolat, sur du poulet','v e'],['Quesadilla','ké-sa-di-ya','Galette pliée au fromage fondu','g'],['Elote','é-lo-té','Épi de maïs grillé, mayonnaise, fromage, piment','g e']],
+pe:[['Ceviche','sé-vi-tché','Poisson cru mariné au citron vert et piment','m e'],['Lomo saltado','lo-mo sal-ta-do','Bœuf sauté, oignons, tomates, frites et riz','v'],['Ají de gallina','a-hi dé ga-yi-na','Poulet effiloché, sauce crémeuse au piment jaune','v e'],['Causa limeña','kaou-sa','Purée de pomme de terre froide garnie (thon, poulet)','m v'],['Anticuchos','ann-ti-kou-tchoss','Brochettes de cœur de bœuf grillé','v'],['Cuy','kouï','Cochon d’Inde rôti (Andes)','v'],['Pollo a la brasa','po-yo','Poulet rôti à la braise, frites','v']],
+ar:[['Asado','a-sa-do','Barbecue de viandes grillées','v'],['Empanadas','émm-pa-na-dass','Chaussons farcis (viande, fromage, maïs)','v g'],['Bife de chorizo','bi-fé dé tcho-ri-so','Entrecôte épaisse (pas de chorizo !)','v'],['Milanesa','mi-la-né-sa','Escalope panée','v'],['Provoleta','pro-vo-lé-ta','Fromage provolone grillé','g'],['Choripán','tcho-ri-pann','Sandwich à la saucisse grillée','p'],['Dulce de leche','doul-sé dé lé-tché','Confiture de lait','s g'],['Alfajores','al-fa-ho-ress','Biscuits fourrés au dulce de leche','s g']],
+co:[['Bandeja paisa','bann-dé-ha paï-sa','Assiette copieuse : haricots, riz, viande hachée, porc frit, œuf, banane','p v'],['Ajiaco','a-hia-ko','Soupe de poulet aux trois pommes de terre (Bogotá)','v'],['Arepa','a-ré-pa','Galette de maïs, souvent au fromage','g'],['Empanadas','émm-pa-na-dass','Chaussons frits au maïs, viande et pomme de terre','v'],['Sancocho','sann-ko-tcho','Soupe de viande ou poisson, manioc, banane','v m'],['Patacones','pa-ta-ko-néss','Bananes plantain écrasées et frites','g']],
+gb:[['Fish and chips','fich ènd tchips','Poisson pané frit et frites','m'],['Full English breakfast','foul ing-lich brèk-feust','Œufs, bacon, saucisses, haricots, champignons, toast','p'],['Sunday roast','seun-dé rost','Rôti du dimanche, pommes de terre, Yorkshire pudding','v'],['Shepherd’s pie','ché-peurdz paï','Hachis d’agneau gratiné à la purée','v'],['Pie and mash','paï ènd mach','Tourte à la viande et purée','v'],['Scones','skonz','Petits pains avec crème et confiture','s g']],
+us:[['Burger','beur-gueur','Hamburger','v'],['BBQ ribs','bi-bi-kiou ribz','Travers de porc fumés, sauce barbecue','p'],['Mac and cheese','mak ènd tchiz','Macaronis au cheddar','g'],['Clam chowder','klam tchaou-deur','Soupe crémeuse aux palourdes','m'],['Buffalo wings','beu-fa-lo wingz','Ailes de poulet frites, sauce piquante','v e'],['Pancakes','pann-kéïks','Crêpes épaisses au sirop d’érable','s g'],['Cheesecake','tchiz-kéïk','Gâteau au fromage frais','s g']],
+ca:[['Poutine','pou-tinn','Frites, fromage en grains, sauce brune','g'],['Tourtière','tour-tièr','Tourte à la viande (Québec)','v p'],['Smoked meat','smokt mit','Bœuf fumé en sandwich (Montréal)','v'],['Pouding chômeur','pou-dinng','Gâteau au sirop d’érable','s g'],['Tarte au sucre','tarte o sukr','Tarte au sucre brun et crème','s g'],['Bagel de Montréal','bé-gueul','Bagel cuit au feu de bois','g']],
+au:[['Meat pie','mit paï','Tourte à la viande hachée','v'],['Barramundi','ba-ra-meunn-di','Poisson blanc grillé','m'],['Lamington','la-ming-teunn','Gâteau au chocolat et noix de coco','s g'],['Pavlova','pav-lo-va','Meringue, crème et fruits','s g'],['Vegemite toast','vé-dji-maït','Toast à la pâte de levure salée','g'],['Sausage sizzle','so-sidj si-zeul','Saucisse grillée dans du pain','v']],
+ie:[['Irish stew','aï-rich stiou','Ragoût d’agneau et pommes de terre','v'],['Boxty','boks-ti','Galettes de pommes de terre','g'],['Colcannon','kol-ka-neun','Purée au chou','g'],['Full Irish breakfast','foul aï-rich','Œufs, bacon, boudin noir et blanc, saucisses','p'],['Seafood chowder','si-foud tchaou-deur','Soupe crémeuse aux fruits de mer','m'],['Soda bread','so-da brèd','Pain au bicarbonate','g']],
+ph:[['Adobo','a-do-bo','Poulet ou porc mijoté au vinaigre et soja','v p'],['Sinigang','si-ni-gang','Soupe aigre au tamarin, porc ou crevettes','p m'],['Lechon','lé-tchonn','Cochon de lait rôti','p'],['Sisig','si-sig','Porc haché grillé et croustillant','p'],['Pancit','pann-sit','Nouilles sautées','v g'],['Halo-halo','ha-lo ha-lo','Glace pilée, fruits, haricots sucrés, lait','s g']],
+sg:[['Hainanese chicken rice','haï-na-niz tchi-kenn raïs','Poulet poché et riz au bouillon','v'],['Chilli crab','tchi-li krab','Crabe en sauce tomate pimentée','m e'],['Laksa','lak-sa','Soupe de nouilles au lait de coco épicé','m e'],['Char kway teow','tchar kwé tiaou','Nouilles plates sautées','p m'],['Satay','sa-téï','Brochettes, sauce cacahuète','v'],['Kaya toast','ka-ya tost','Toast à la confiture de coco','s g']],
+it:[['Pizza margherita','pit-tsa mar-gué-ri-ta','Tomate, mozzarella, basilic','g'],['Spaghetti alla carbonara','spa-guét-ti','Œuf, guanciale (joue de porc), pecorino','p'],['Risotto','ri-zot-to','Riz crémeux (champignons, safran…)','g'],['Lasagne','la-za-nié','Pâtes en couches, sauce à la viande, béchamel','v'],['Ossobuco','os-so-bou-ko','Jarret de veau mijoté','v'],['Saltimbocca','sal-timm-bok-ka','Veau, jambon cru, sauge','v p'],['Tiramisù','ti-ra-mi-sou','Dessert au mascarpone et café','s g'],['Gelato','djé-la-to','Glace italienne','s g']],
+pt:[['Bacalhau à Brás','ba-ka-lyaou a bras','Morue effilochée, œufs, pommes paille','m'],['Pastel de nata','pas-tél dé na-ta','Flan à la crème dans une pâte feuilletée','s g'],['Francesinha','fran-sé-zi-nya','Sandwich à la viande nappé de fromage et sauce (Porto)','v p'],['Sardinhas assadas','sar-di-nyach','Sardines grillées','m'],['Caldo verde','kal-dou vér-dé','Soupe au chou et chorizo','p'],['Polvo à lagareiro','pol-vou','Poulpe rôti à l’huile d’olive','m'],['Arroz de marisco','a-roch dé ma-rich-kou','Riz mouillé aux fruits de mer','m']],
+br:[['Feijoada','féï-jo-a-da','Ragoût de haricots noirs et porc','p'],['Picanha','pi-ka-nya','Pièce de bœuf grillée (churrasco)','v'],['Pão de queijo','paon dji kéï-jo','Petits pains au fromage','g'],['Moqueca','mo-ké-ka','Poisson mijoté au lait de coco','m'],['Coxinha','ko-chi-nya','Croquette de poulet en forme de goutte','v'],['Açaí','a-sa-i','Purée glacée de baies d’açaí','s g'],['Brigadeiro','bri-ga-déï-ro','Bouchée au chocolat','s g']],
+de:[['Bratwurst','brat-vourst','Saucisse grillée','p'],['Schnitzel','chni-tsel','Escalope panée','v p'],['Currywurst','keu-ri-vourst','Saucisse en tranches, sauce tomate au curry','p'],['Sauerbraten','zaou-er-bra-tenn','Rôti de bœuf mariné','v'],['Spätzle','chpèts-lé','Pâtes fraîches, souvent au fromage','g'],['Brezel','bré-tsel','Bretzel','g'],['Schwarzwälder Kirschtorte','kirch-tor-té','Forêt-noire','s g']],
+at:[['Wiener Schnitzel','vi-ner chni-tsel','Escalope de veau panée','v'],['Tafelspitz','ta-fel-chpits','Bœuf bouilli, raifort, compote de pommes','v'],['Gulasch','gou-lach','Ragoût de bœuf au paprika','v'],['Käsespätzle','kè-zé-chpèts-lé','Pâtes au fromage et oignons frits','g'],['Apfelstrudel','ap-fel-chtrou-del','Strudel aux pommes','s g'],['Sachertorte','za-kher-tor-té','Gâteau au chocolat et abricot','s g']],
+ch:[['Fondue','fonn-du','Fromage fondu au vin blanc','g'],['Raclette','ra-klèt','Fromage fondu, pommes de terre','g'],['Rösti','reus-ti','Galette de pommes de terre râpées','g'],['Zürcher Geschnetzeltes','gué-chné-tsel-tess','Émincé de veau à la crème, avec rösti','v'],['Älplermagronen','èl-pler-ma-gro-nenn','Pâtes, pommes de terre, fromage, compote','g']],
+nl:[['Stroopwafel','strop-va-fel','Gaufre fine au caramel','s g'],['Haring','ha-ring','Hareng cru, oignons','m'],['Bitterballen','bi-ter-ba-lenn','Croquettes de viande frites','v'],['Stamppot','stamm-pot','Purée de pommes de terre et légumes, saucisse','p'],['Poffertjes','po-fer-tyess','Mini-crêpes au sucre glace','s g'],['Kibbeling','ki-bé-ling','Morceaux de poisson frits','m']],
+gr:[['Moussaka','mou-sa-ka','Aubergines, viande hachée, béchamel','v'],['Souvlaki','sou-vla-ki','Brochettes de porc ou poulet','p v'],['Gyros','yi-ross','Viande à la broche dans une pita','p v'],['Horiatiki','ho-ria-ti-ki','Salade grecque, feta','g'],['Tzatziki','dza-dzi-ki','Yaourt, concombre, ail','g'],['Spanakopita','spa-na-ko-pi-ta','Feuilleté épinards et feta','g'],['Baklava','bak-la-va','Feuilleté au miel et noix','s g']],
+hr:[['Peka','pé-ka','Viande ou poulpe cuits sous une cloche','v m'],['Ćevapi','tché-va-pi','Petites saucisses grillées, pain, oignons','v'],['Crni rižot','tser-ni ri-jot','Risotto noir à l’encre de seiche','m'],['Pašticada','pach-ti-tsa-da','Bœuf mariné mijoté (Dalmatie)','v'],['Štrukli','chtrouk-li','Pâte farcie au fromage frais','g'],['Burek','bou-rék','Feuilleté à la viande ou au fromage','v g']],
+tr:[['Kebap','ké-bap','Viande grillée (döner, adana, iskender…)','v'],['Lahmacun','lah-ma-djoun','Galette fine à la viande hachée épicée','v e'],['Köfte','keuf-té','Boulettes de viande grillées','v'],['Mantı','mann-teu','Raviolis, yaourt à l’ail, beurre pimenté','v'],['Menemen','mé-né-ménn','Œufs brouillés, tomates, poivrons','g'],['Pide','pi-dé','Pain en forme de barque garni','v g'],['Baklava','bak-la-va','Feuilleté au miel et pistaches','s g'],['Lokum','lo-koum','Loukoum','s g']],
+pl:[['Pierogi','pié-ro-gui','Raviolis (pommes de terre-fromage, viande, chou)','g v'],['Żurek','jou-rèk','Soupe aigre de seigle, saucisse, œuf','p'],['Bigos','bi-goss','Choucroute mijotée avec viandes','p'],['Kotlet schabowy','kot-lèt skha-bo-vy','Côte de porc panée','p'],['Gołąbki','go-womm-pki','Feuilles de chou farcies','v'],['Barszcz','barchtch','Soupe de betterave','g'],['Pączki','pontch-ki','Beignets fourrés','s g']],
+cz:[['Svíčková','svitch-ko-va','Bœuf, sauce crème aux légumes, knedlíky','v'],['Vepřo knedlo zelo','vé-prjo knéd-lo zé-lo','Porc rôti, quenelles, chou','p'],['Guláš','gou-lach','Ragoût de bœuf au paprika','v'],['Smažený sýr','sma-jé-ni sir','Fromage pané frit','g'],['Knedlíky','knéd-li-ki','Quenelles de pain','g'],['Trdelník','tr-dél-nik','Brioche roulée au sucre (touristique)','s g']],
+se:[['Köttbullar','cheut-bou-lar','Boulettes de viande, airelles, purée','v'],['Gravlax','grav-laks','Saumon mariné à l’aneth','m'],['Räkmacka','rèk-ma-ka','Tartine aux crevettes','m'],['Sill','sill','Hareng mariné','m'],['Kanelbulle','ka-nél-bou-lé','Brioche à la cannelle','s g'],['Pyttipanna','py-ti-pa-na','Poêlée de pommes de terre et viande, œuf','v']],
+ru:[['Борщ','borchtch','Soupe de betterave, crème aigre','v g'],['Пельмени','pil-mié-ni','Raviolis à la viande','v'],['Блины','bli-ny','Crêpes (caviar, crème, confiture…)','g m'],['Бефстроганов','bif-stro-ga-naf','Émincé de bœuf à la crème','v'],['Салат Оливье','sa-lat a-li-vié','Salade russe : légumes, œufs, mayonnaise, jambon','p'],['Шашлык','chach-lyk','Brochettes grillées','v'],['Сырники','syr-ni-ki','Galettes de fromage blanc','s g']],
+ma:[['طاجين','ta-jinn','Tajine : ragoût mijoté (poulet citron, agneau pruneaux…)','v'],['كسكس','kous-kous','Couscous, légumes et viande, souvent le vendredi','v g'],['بسطيلة','pas-ti-la','Pastilla : feuilleté sucré-salé au pigeon ou poulet','v s'],['حريرة','ha-ri-ra','Soupe de tomate, pois chiches, lentilles','g'],['طنجية','tann-jiy-ya','Viande confite en jarre (Marrakech)','v'],['زعلوك','za-a-louk','Caviar d’aubergine','g'],['أتاي','a-taï','Thé à la menthe','s g']],
+eg:[['كشري','kou-cha-ri','Koshari : riz, lentilles, pâtes, sauce tomate, oignons frits','g e'],['فول مدمس','foul mou-dam-mass','Fèves mijotées','g'],['طعمية','ta-miy-ya','Falafels de fèves','g'],['ملوخية','mou-lou-khiy-ya','Soupe verte de corète','v'],['حمام محشي','ha-mam mah-chi','Pigeon farci au riz','v'],['أم علي','oumm a-li','Pudding de pâte feuilletée au lait','s g']],
+ae:[['شاورما','cha-war-ma','Viande à la broche dans un pain','v'],['مجبوس','maj-bouss','Riz épicé à la viande ou au poulet','v'],['هريس','ha-riss','Blé et viande cuits longtemps','v'],['حمص','hom-mos','Houmous','g'],['فلافل','fa-la-fil','Falafels','g'],['لقيمات','lou-qay-mat','Beignets au sirop de dattes','s g']],
+jo:[['منسف','man-saf','Agneau, sauce au yaourt séché, riz (plat national)','v'],['مقلوبة','maq-lou-ba','Riz « renversé » avec viande et légumes','v'],['فلافل','fa-la-fil','Falafels','g'],['حمص','hom-mos','Houmous','g'],['كنافة','kou-na-fa','Dessert au fromage et sirop','s g']],
+in:[['बटर चिकन','ba-tar tchi-kenn','Poulet en sauce tomate crémeuse au beurre','v'],['दाल','daal','Lentilles mijotées aux épices','g'],['बिरयानी','bir-ya-ni','Riz parfumé aux épices avec viande ou légumes','v g e'],['पनीर टिक्का','pa-nir tik-ka','Fromage frais grillé et mariné','g'],['डोसा','do-sa','Grande crêpe croustillante du Sud, pommes de terre épicées','g'],['छोले भटूरे','tchho-lé bha-tou-ré','Pois chiches épicés et pain frit','g e'],['समोसा','sa-mo-sa','Chaussons frits aux pommes de terre','g'],['लस्सी','las-si','Boisson au yaourt','s g']],
+vn:[['Phở','feu','Soupe de nouilles de riz au bœuf ou poulet','v'],['Bánh mì','bagn mi','Sandwich baguette : pâté, porc, légumes','p'],['Bún chả','boun tcha','Porc grillé, vermicelles, herbes (Hanoï)','p'],['Gỏi cuốn','goï kouonn','Rouleaux de printemps frais','m g'],['Cơm tấm','keum teum','Riz brisé, côte de porc grillée','p'],['Bún bò Huế','boun bo houé','Soupe de nouilles épicée au bœuf (Huế)','v e'],['Cà phê sữa đá','ka fé seua da','Café glacé au lait concentré','s g']],
+idn:[['Nasi goreng','na-si go-réng','Riz sauté, œuf, souvent au poulet','v'],['Mie goreng','mi go-réng','Nouilles sautées','v'],['Satay','sa-téï','Brochettes, sauce cacahuète','v'],['Rendang','renn-dang','Bœuf mijoté au lait de coco et épices','v e'],['Gado-gado','ga-do ga-do','Légumes, tofu, sauce cacahuète','g'],['Babi guling','ba-bi gou-ling','Cochon de lait rôti (Bali)','p'],['Nasi campur','na-si tcham-pour','Riz et petites portions variées','v']],
+jp:[['寿司','sou-chi','Sushi : riz vinaigré et poisson cru','m'],['ラーメン','ra-ménn','Soupe de nouilles (porc, soja, miso…)','p'],['天ぷら','ténn-pou-ra','Beignets légers de crevettes et légumes','m g'],['お好み焼き','o-ko-no-mi-ya-ki','Galette au chou, porc ou fruits de mer','p m'],['とんかつ','tonn-ka-tsou','Côtelette de porc panée','p'],['焼き鳥','ya-ki-to-ri','Brochettes de poulet grillé','v'],['うどん','ou-donn','Grosses nouilles de blé en bouillon','g'],['抹茶','mat-tcha','Thé vert en poudre (desserts, boissons)','s g']],
+cn:[['北京烤鸭','béï-tjing kao-ya','Canard laqué de Pékin','v'],['小笼包','siao-long-bao','Raviolis vapeur au bouillon','p'],['宫保鸡丁','gong-bao tji-ding','Poulet sauté aux cacahuètes et piment','v e'],['麻婆豆腐','ma-po do-fou','Tofu au porc haché, très épicé (Sichuan)','p e'],['火锅','houo-gouo','Fondue chinoise, souvent très épicée','v e'],['饺子','tiao-tse','Raviolis','p g'],['炒饭','tchao-fann','Riz sauté','v g']],
+kr:[['비빔밥','bi-bim-bap','Riz, légumes, œuf, sauce piment, à mélanger','v g e'],['불고기','poul-go-gi','Bœuf mariné grillé','v'],['김치찌개','kim-tchi-tji-gué','Ragoût au kimchi, porc, tofu','p e'],['삼겹살','sam-gyop-sal','Poitrine de porc grillée à table','p'],['떡볶이','ttok-ppo-kki','Galettes de riz en sauce pimentée','g e'],['치킨','tchi-kinn','Poulet frit coréen','v'],['냉면','nèng-myonn','Nouilles froides','v']]};
+const FTAG={v:'🥩 viande',p:'🐷 porc',m:'🦐 poisson / fruits de mer',e:'🌶 épicé',g:'🌱 végé possible',s:'🍰 sucré'};
+
+/* ===== v23 ===== */
+/* plats */
+function foodUI(){const c=ctry(),L=c?FOOD[c.id]||[]:[];$('fdHead').textContent=c?c.fl+' '+c.n+' : '+L.length+' plats':'Choisis un pays dans la Fiche pays';
+ $('fdList').innerHTML=L.map((f,i)=>`<button class="fd" data-fd="${i}"><b>${esc(f[0])}</b>${f[1]&&f[1].toLowerCase()!==f[0].toLowerCase()?`<i>${esc(f[1])}</i>`:''}<span>${esc(f[2])}</span><small>${f[3].split(' ').map(t=>FTAG[t]||'').filter(Boolean).join(' · ')}</small></button>`).join('')}
+$('fdList').onclick=e=>{const b=e.target.closest('[data-fd]');if(!b)return;const f=FOOD[ctry().id][+b.dataset.fd];bigShow('',esc(f[0]),f[2],f[0],'mid')};
+
+/* corriger une traduction */
+{const _it=item;item=function(k){const r=_it(k),f=S.fix&&S.fix[S.lang]&&S.fix[S.lang][k];return r&&f?{...r,tr:f,pr:'',lab:r.lab+' ✎'}:r}}
+$('fFix').onclick=()=>{if(!cur||!cur.key||cur.key[0]==='m'){alert('Pour tes propres phrases, modifie-les dans « Mes phrases ».');return}
+ const v=prompt('Traduction corrigée (laisse vide pour revenir à l’originale) :',cur.tr);if(v===null)return;
+ S.fix=S.fix||{};const F=S.fix[S.lang]=S.fix[S.lang]||{};if(v.trim())F[cur.key]=v.trim();else delete F[cur.key];save();
+ const it=item(cur.key);if(it){cur={...it,key:cur.key};$('tMsg').textContent=it.tr;$('fT').textContent=it.tr;$('fP').textContent=it.pr||''}render()};
+
+/* profils */
+function profs(){S.profiles=S.profiles&&S.profiles.length?S.profiles:[{id:'moi',n:'Moi'}];if(!S.profiles.some(p=>p.id===S.prof))S.prof=S.profiles[0].id;return S.profiles}
+function profSel(id){const P2=profs();$(id).innerHTML=P2.map(p=>`<option value="${p.id}" ${p.id===S.prof?'selected':''}>${esc(p.n)}</option>`).join('')+'<option value="+">＋ Ajouter un voyageur…</option>'+(P2.length>1?'<option value="-">✕ Retirer ce voyageur…</option>':'')}
+function switchProf(v,after){const P2=profs();S.cards=S.cards||{};S.cards[S.prof]=S.card;
+ if(v==='+'){const n=prompt('Prénom du voyageur :','');if(n&&n.trim()){const id='p'+Date.now();P2.push({id,n:n.trim()});S.prof=id}}
+ else if(v==='-'){const p=P2.find(x=>x.id===S.prof);if(p&&confirm('Retirer « '+p.n+' » ? Sa carte sera effacée (ses photos de papiers restent dans le coffre de « '+P2[0].n+' »).')){delete S.cards[p.id];S.profiles=P2.filter(x=>x.id!==p.id);S.prof=S.profiles[0].id}}
+ else S.prof=v;
+ S.card=S.cards[S.prof]||{};save();after()}
+$('cProf').onchange=e=>switchProf(e.target.value,()=>{profSel('cProf');cardForm()});
+$('dProf').onchange=e=>switchProf(e.target.value,()=>{profSel('dProf');docsUI()});
+{const _cf=cardForm;cardForm=function(){profSel('cProf');_cf()}}
+{const _du=docsUI;docsUI=async function(){profSel('dProf');return _du()}}
+
+/* convertisseur */
+const CV={
+ shoe:{n:'Pointure',u:'EU',f:v=>[['EU',v],['UK (homme)',(v-33.5).toFixed(1)],['US homme',(v-32.5).toFixed(1)],['US femme',(v-31).toFixed(1)],['Japon (cm)',(v/1.5-1.5).toFixed(1)]]},
+ wom:{n:'Vêtements femme',u:'FR',f:v=>[['France',v],['Royaume-Uni',v-28],['États-Unis',v-32],['Italie',v+4],['International',{34:'XS',36:'S',38:'M',40:'L',42:'XL',44:'XXL'}[v]||'—']]},
+ men:{n:'Vêtements homme (veste)',u:'FR',f:v=>[['France / Italie',v],['Royaume-Uni / États-Unis',v-10],['International',{44:'XS',46:'S',48:'M',50:'L',52:'XL',54:'XXL'}[v]||'—']]},
+ km:{n:'Distance',u:'km',f:v=>[['kilomètres',fmt(v)],['miles',fmt(v/1.609344)]]},
+ mi:{n:'Distance',u:'miles',f:v=>[['miles',fmt(v)],['kilomètres',fmt(v*1.609344)]]},
+ c:{n:'Température',u:'°C',f:v=>[['°C',fmt(v,1)],['°F',fmt(v*9/5+32,1)]]},
+ fh:{n:'Température',u:'°F',f:v=>[['°F',fmt(v,1)],['°C',fmt((v-32)*5/9,1)]]},
+ kg:{n:'Poids',u:'kg',f:v=>[['kg',fmt(v)],['livres (lb)',fmt(v*2.20462)],['onces (oz)',fmt(v*35.274,0)]]},
+ lb:{n:'Poids',u:'lb',f:v=>[['livres (lb)',fmt(v)],['kg',fmt(v/2.20462)]]},
+ l:{n:'Volume',u:'litres',f:v=>[['litres',fmt(v)],['gallons US',fmt(v/3.78541)],['onces liquides US',fmt(v*33.814,0)]]},
+ gal:{n:'Volume',u:'gallons US',f:v=>[['gallons US',fmt(v)],['litres',fmt(v*3.78541)]]}};
+function convUI(){const k=$('vType').value,v=parseFloat(String($('vN').value).replace(',','.'));const d=CV[k];$('vU').textContent=d.u;
+ $('vRes').innerHTML=isNaN(v)?'<p class="hint">Entre une valeur.</p>':d.f(v).map(([a,b])=>`<div class="em"><div><strong>${esc(a)}</strong></div><b class="vr">${esc(String(b))}</b></div>`).join('')+(['shoe','wom','men'].includes(k)?'<p class="hint">Correspondances approximatives : essaie toujours avant d’acheter.</p>':'')}
+$('vType').innerHTML=Object.entries(CV).map(([k,d])=>`<option value="${k}">${d.n} (${d.u})</option>`).join('');
+$('vType').onchange=()=>{$('vN').value='';convUI()};$('vN').oninput=convUI;
+
+/* chiffres locaux */
+const DIG={ar:'٠١٢٣٤٥٦٧٨٩',hi:'०१२३४५६७८९',th:'๐๑๒๓๔๕๖๗๘๙'};
+const toLoc=(n,l)=>String(n).replace(/\d/g,d=>DIG[l][d]);
+function cjk(n){const D='〇一二三四五六七八九';if(n===0)return D[0];if(n>=1e8)return '';const w=Math.floor(n/1e4),r=n%1e4;const four=x=>{let s='';const u=[[1000,'千'],[100,'百'],[10,'十']];for(const [k,c] of u){const q=Math.floor(x/k);if(q){s+=(q===1&&k!==1000?'':D[q])+c;x%=k}else if(s&&x)s+=s.endsWith('〇')?'':'〇'}if(x)s+=D[x];return s.replace(/〇+$/,'')};return(w?four(w)+'万':'')+(r?four(r):'')}
+function locDigits(){const v=pv(),l=S.lang==='ja'||S.lang==='zh'?'cjk':DIG[S.lang]?S.lang:null;
+ if(!l){$('pLoc').hidden=true;return}$('pLoc').hidden=false;
+ $('pLocN').textContent=isNaN(v)?'':l==='cjk'?cjk(v):toLoc(v,l);
+ $('pLocT').textContent=l==='cjk'?'〇0 一1 二2 三3 四4 五5 六6 七7 八8 九9 · 十10 百100 千1000 万10 000':[...DIG[l]].map((c,i)=>c+i).join('  ')}
+{const _p=priceUI;priceUI=function(){_p();locDigits()}}
+$('pN').addEventListener('input',locDigits);
+$('pDec').oninput=()=>{const s=$('pDec').value;let t='';for(const ch of s){let f=-1;for(const k in DIG){const i=DIG[k].indexOf(ch);if(i>=0)f=i}t+=f>=0?f:/\d/.test(ch)?ch:''}$('pDecR').textContent=t?'= '+(+t).toLocaleString('fr-FR'):''};
+
+/* apprendre */
+function learnPool(){const k=keysOf(-1).filter(x=>x[0]!=='m');const pref=k.filter(x=>{const it=item(x);return it&&it.tr.length<38});return pref.length>20?pref:k}
+function dayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function learnState(){S.learn=S.learn||{};const st=S.learn[S.lang]=S.learn[S.lang]||{day:'',today:[],known:[]};
+ if(st.day!==dayKey()){const pool=learnPool().filter(k=>!st.known.includes(k));const pick=[];const src=pool.length>=5?pool:learnPool();
+  let seed=[...dayKey()+S.lang].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);while(pick.length<5&&pick.length<src.length){seed=(seed*1103515245+12345)>>>0;const k=src[seed%src.length];if(!pick.includes(k))pick.push(k)}
+  st.day=dayKey();st.today=pick;save()}return st}
+let qz=null;
+function learnUI(){const st=learnState();$('lHead').textContent=L(S.lang)[1]+' · '+st.known.length+' phrase'+(st.known.length>1?'s':'')+' apprise'+(st.known.length>1?'s':'');
+ $('lList').innerHTML=rows(st.today);$('lQuiz').hidden=true;$('lStart').hidden=false}
+$('lList').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const it=item(b.dataset.k);if(it)say(it.tr,true)};
+$('lStart').onclick=()=>{const st=learnState();qz={q:st.today.slice().sort(()=>Math.random()-.5),i:0,ok:0};$('lStart').hidden=true;$('lQuiz').hidden=false;qShow()};
+function qShow(){const k=qz.q[qz.i],it=item(k);const pool=learnPool().filter(x=>x!==k);const opts=[k];while(opts.length<4&&opts.length<pool.length+1){const o=pool[Math.floor(Math.random()*pool.length)];if(!opts.includes(o))opts.push(o)}opts.sort(()=>Math.random()-.5);
+ $('lQ').textContent='('+(qz.i+1)+'/'+qz.q.length+') Comment dit-on : « '+it.fr+' » ?';$('lMsg').textContent='';
+ $('lOpts').innerHTML=opts.map(o=>{const x=item(o);return`<button class="qo" data-qo="${o}"><b>${esc(x.tr)}</b>${x.pr?`<i>${esc(x.pr)}</i>`:''}</button>`}).join('')}
+$('lOpts').onclick=e=>{const b=e.target.closest('[data-qo]');if(!b||$('lOpts').dataset.lock)return;const k=qz.q[qz.i],good=b.dataset.qo===k;$('lOpts').dataset.lock=1;
+ b.classList.add(good?'ok':'ko');if(!good)$('lOpts').querySelector(`[data-qo="${k}"]`).classList.add('ok');const it=item(k);say(it.tr,true);
+ if(good){qz.ok++;const st=learnState();if(!st.known.includes(k))st.known.push(k);save()}
+ $('lMsg').textContent=good?'Bravo !':'La bonne réponse est en vert.';
+ setTimeout(()=>{delete $('lOpts').dataset.lock;qz.i++;if(qz.i<qz.q.length)qShow();else{$('lQ').textContent='Terminé : '+qz.ok+' / '+qz.q.length+' 🎉';$('lOpts').innerHTML='';$('lMsg').textContent='Reviens demain pour 5 nouvelles phrases.';learnUI();$('lQuiz').hidden=false;$('lStart').hidden=false;$('lStart').textContent='Refaire le quiz'}},1600)};
+
+/* taille du texte */
+function zoomApply(){const z=S.zoom||1;document.documentElement.style.setProperty('--z',z);for(const b of $('zSeg').children)b.setAttribute('aria-pressed',+b.dataset.z===z)}
+$('zSeg').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;S.zoom=+b.dataset.z;save();zoomApply()};
+
+/* carnet */
+function jrnUI(){const J=S.journal||[];$('jList').innerHTML=J.length?J.map((x,i)=>`<div class="jr"><small>${new Date(x.t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${x.c?' · '+esc(x.c):''}</small><p>${esc(x.x)}</p><button data-jd="${i}" aria-label="Supprimer">✕</button></div>`).join(''):'<p class="hint">Aucune note pour l’instant.</p>'}
+$('jAdd').onclick=()=>{const x=$('jTxt').value.trim();if(!x)return;const c=ctry();(S.journal=S.journal||[]).unshift({t:Date.now(),c:c?c.fl+' '+c.n:'',x});save();$('jTxt').value='';jrnUI()};
+$('jList').onclick=e=>{const b=e.target.closest('[data-jd]');if(!b||!confirm('Supprimer cette note ?'))return;S.journal.splice(+b.dataset.jd,1);save();jrnUI()};
+$('jShare').onclick=async()=>{const J=S.journal||[];if(!J.length)return;const t='Mon carnet de voyage\n\n'+J.slice().reverse().map(x=>new Date(x.t).toLocaleDateString('fr-FR')+(x.c?' · '+x.c:'')+'\n'+x.x).join('\n\n');
+ try{if(navigator.share){await navigator.share({text:t});return}}catch(e){return}try{await navigator.clipboard.writeText(t);$('jShare').textContent='Copié ✓';setTimeout(()=>$('jShare').textContent='Partager',1500)}catch(e){}};
+
+{const _o2=openOv;openOv=function(id){_o2(id);if(id==='food')foodUI();if(id==='conv2')convUI();if(id==='learn')learnUI();if(id==='jrn')jrnUI();if(id==='set')zoomApply()}}
+profs();zoomApply();
 }
 </script>
 </body>
