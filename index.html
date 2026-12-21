@@ -227,6 +227,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Face à face<small>Texte du haut retourné vers ton interlocuteur</small></div><button class="tg" id="flip"></button></div>
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
+ <p class="hint" style="margin-top:14px"><b>Version 20</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Traduire n'importe quelle phrase</h2>
  <p class="hint" id="helpTr"></p>
  <p class="hint" id="helpVoice"></p>
@@ -2736,7 +2737,7 @@ $('cX').onclick=exitConv;$('cHome').onclick=exitConv;
 $('cBf').onclick=()=>{if(sess&&sess.who==='me')finish()};$('cTf').onclick=()=>{if(sess&&sess.who==='them')finish()};
 
 head();netUI();render();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})}
 /* v15 : le texte traduit ne passe plus sous les boutons, taille auto */
 (function(){function fit(el){if(el.__f)return;el.__f=1;const txt=el.textContent;el.textContent='';const sp=document.createElement('span');sp.textContent=txt;el.appendChild(sp);
  let fs=parseFloat(getComputedStyle(document.documentElement).fontSize);let size=Math.min(38,Math.max(22,innerWidth*.065));el.style.fontSize=size+'px';
