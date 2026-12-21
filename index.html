@@ -223,6 +223,17 @@ textarea.in{min-height:80px;resize:vertical}
 .pdfr{text-align:center;font-size:18px;font-weight:800;color:#0f5e63;padding:8px 14px;background:#fff;min-height:1.4em}
 .tile.sc{width:100%;text-align:left;margin-bottom:8px}.tile.sc b{font-size:22px}
 .sca{display:grid;gap:8px;margin-top:10px}
+#helpBtn,#setBtn{padding:0 11px}
+.hd2{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden}
+.hd2 summary{list-style:none;cursor:pointer;padding:14px;font-weight:900;font-size:17px;display:flex;gap:10px;align-items:center}
+.hd2 summary::-webkit-details-marker{display:none}.hd2 summary::after{content:'›';margin-left:auto;transition:transform .2s;font-size:22px;color:var(--mute)}.hd2[open] summary::after{transform:rotate(90deg)}
+.hd2 summary span{font-size:22px}.hd2>div{padding:0 16px 14px;line-height:1.5}.hd2 ol,.hd2 ul{padding-left:20px;margin:0}.hd2 li{margin-bottom:6px}.hd2 dt{font-weight:900;margin-top:8px}.hd2 dd{margin:2px 0 0}
+.tour{position:fixed;inset:0;z-index:20;background:rgba(10,30,32,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px 12px calc(16px + env(safe-area-inset-bottom))}
+.tcard{width:100%;max-width:460px;background:var(--bg);border-radius:26px;padding:22px 18px 16px;box-shadow:0 10px 40px rgba(0,0,0,.3);text-align:center}
+.tcard .te{font-size:54px}.tcard h3{margin:6px 0;font-size:22px}.tcard p{color:var(--ink);line-height:1.45;margin:6px 0 12px}
+.tdots{display:flex;gap:6px;justify-content:center;margin:12px 0}.tdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.tdots i.on{background:var(--a);width:22px;border-radius:99px}
+.tnav{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tnav button{min-height:52px;border-radius:16px;font-weight:900;background:var(--soft)}.tnav #tNext{background:var(--a);color:#fff}
+#tSkip{background:none;color:var(--mute);font-weight:800;margin-top:8px;min-height:40px}
 </style>
 </head>
 <body>
@@ -238,6 +249,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="bar">
   <select id="lang" aria-label="Langue"></select>
   <button class="ib" id="netBtn"></button>
+  <button class="ib" id="helpBtn" aria-label="Aide">❓</button>
   <button class="ib" id="setBtn" aria-label="Réglages">⚙</button>
   <button class="ib sos" id="sosBtn">SOS</button>
  </div>
@@ -260,7 +272,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Taille du texte<small>Phrases et menus</small></div><div class="seg" id="zSeg"><button data-z="0.9">A-</button><button data-z="1">A</button><button data-z="1.15">A+</button><button data-z="1.3">A++</button></div></div>
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 25</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 26</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -462,6 +474,14 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="pdfr" id="pdFr"></div>
  <div class="fn"><button id="pdX" style="grid-column:1/-1">Fermer</button></div>
 </div>
+<div class="ov" id="help" hidden>
+ <button class="x" data-close="help" aria-label="Fermer">✕</button>
+ <h2>Aide</h2>
+ <p class="hint">Touche un thème pour l'ouvrir.</p>
+ <div id="hList"></div>
+ <button class="save" id="hTour">▶ Revoir la visite guidée</button>
+</div>
+<div class="tour" id="tour" hidden><div class="tcard"><div id="tBody"></div><div class="tdots" id="tDots"></div><div class="tnav"><button id="tPrev">‹ Retour</button><button id="tNext">Suivant ›</button></div><button id="tSkip">Passer la visite</button></div></div>
 <script>
 {
 let S={sex:'m'};
@@ -3368,6 +3388,40 @@ function homeHTML(){const g=S.grp||'parler';const F=favs().slice(0,3);
  `<div class="quick">${TOOLS.filter(t=>t[0]===g).map(t=>t[4][0]==='v'&&/^v-\d/.test(t[4])?`<button class="${t[1]}" data-v="${t[4].slice(1)}"><b>${t[2]}</b>${t[3]}</button>`:`<button class="${t[1]}" data-open="${t[4]}"><b>${t[2]}</b>${t[3]}</button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(!b)return;S.grp=b.dataset.grp;save();render()});
 {const _o3=openOv;openOv=function(id){if(id==='answ'){openAns();return}if(id==='padW'){openPad('price');return}_o3(id);if(id==='scen'){scn=null;scnList()}}}
+
+/* ===== v26 : aide + visite guidée ===== */
+const AIDE=[
+['🚀','Premiers pas',`<ol><li><b>Installe l’appli</b> sur l’écran d’accueil (iPhone : Safari → Partager → Sur l’écran d’accueil ; Android : Chrome → ⋮ → Installer l’application). Elle marchera alors sans réseau.</li><li><b>Choisis la langue</b> en haut à gauche, ou le pays dans 🧭 Pratique → Fiche pays (la langue suit).</li><li>Dans ⚙ Réglages, indique <b>homme ou femme</b> : certaines langues (thaï, espagnol…) changent la politesse.</li><li>Ouvre l’appli <b>une fois avec internet</b> après chaque mise à jour.</li></ol>`,'Bienvenue'],
+['🗣','Montrer une phrase',`<ul><li>Cherche en français dans la barre « Écris ou cherche », ou ouvre une rubrique en bas de l’accueil.</li><li>Touche une phrase : elle s’affiche <b>en haut, à l’envers</b>, tournée vers ton interlocuteur, et elle est lue à voix haute.</li><li><b>⤢</b> l’affiche en plein écran, <b>▶</b> la relit, <b>☆</b> l’ajoute aux favoris.</li><li>En plein écran, <b>✎ Corriger</b> te permet de modifier une traduction si un local te dit qu’elle sonne mal.</li><li>🧩 <b>Scénarios</b> te guide pas à pas : taxi, restaurant, hôtel, pharmacie, marché, chemin.</li></ul>`],
+['👂','Comprendre la réponse',`<ul><li>🙋 <b>Réponses à pointer</b> : tends le téléphone, ton interlocuteur pointe sa réponse (oui/non, directions, horaires, restaurant, santé). Touche-la pour la lire en français.</li><li>🔢 <b>Écrivez ici</b> : il tape un prix, une heure ou un nombre sur le grand pavé. Les prix sont convertis en euros.</li><li>📷 <b>Photo</b> : traduit un menu ou un panneau (raccourci iPhone ou Google Traduction).</li><li>🗨 <b>Conversation en direct</b> (avec internet) : chacun parle dans sa langue, la traduction s’affiche et se lit.</li></ul>`],
+['🧭','Sur place',`<ul><li>⚖ <b>Prix</b> : tape un montant, il est écrit dans la langue, en chiffres locaux et converti en euros. Les boutons −30/−40/−50 % préparent ta contre-offre.</li><li>🚕 <b>Ramène-moi</b> : enregistre l’adresse de l’hôtel et montre-la au chauffeur.</li><li>🍜 <b>Plats</b>, 👉 <b>Pictos</b>, 📏 <b>Convertir</b>, 🌍 <b>Fiche pays</b> (heure, urgences, prises, pourboire, codes culturels, arnaques).</li><li>🆘 <b>SOS</b> en haut : numéros d’urgence du pays, phrases d’urgence, envoi de ta position par SMS.</li></ul>`],
+['🎒','Mon voyage',`<ul><li>▣ <b>Ma carte</b> : tes allergies, groupe sanguin, assurance… traduits pour les montrer.</li><li>🛂 <b>Mes papiers</b> : photos de tes documents, gardées seulement dans ce téléphone, avec un code si tu veux.</li><li>Le menu <b>Voyageur</b> permet plusieurs personnes sur un même téléphone.</li><li>✅ <b>Check-list</b>, 💰 <b>Dépenses</b>, 📔 <b>Carnet</b>, 🎓 <b>Apprendre</b> (5 phrases par jour et un quiz).</li></ul>`],
+['📴','Sans réseau et voix',`<ul><li>Le bouton <b>● En ligne / ● Hors ligne</b> en haut coupe tout usage d’internet par l’appli (pour ne pas consommer de données à l’étranger).</li><li>Hors ligne, toutes les phrases, outils, cartes et papiers marchent. Seules la conversation en direct, la traduction libre et le taux de change automatique ont besoin d’internet.</li><li><b>La voix</b> vient du téléphone : télécharge la voix de la langue avant de partir (iPhone : Réglages → Accessibilité → Contenu énoncé → Voix ; Android : Paramètres → Synthèse vocale → Langues).</li><li>Test conseillé : active le mode avion chez toi et essaie l’appli.</li></ul>`],
+['💾','Sauvegarde et partage',`<ul><li>Tout est enregistré dans ce téléphone uniquement.</li><li>⚙ Réglages → <b>Sauvegarder / partager</b> crée un fichier à garder (Fichiers, iCloud, e-mail) ou à envoyer à un compagnon de voyage.</li><li><b>Restaurer ou importer</b> : « Ajouter » fusionne le fichier d’un proche, « Tout remplacer » restaure ta propre sauvegarde.</li><li>Fais une sauvegarde juste avant le départ.</li></ul>`],
+['🛠','Problèmes fréquents',`<dl><dt>Pas de son</dt><dd>Vérifie que le téléphone n’est pas en silencieux, monte le volume, et télécharge la voix de la langue (voir « Sans réseau et voix »). Le bouton ▶ relit toujours.</dd><dt>Le micro ne s’ouvre pas</dt><dd>Autorise le micro pour Safari/Chrome dans les réglages du téléphone. La conversation en direct a besoin d’internet.</dd><dt>Je ne vois pas une nouveauté</dt><dd>Mets ● En ligne, ferme complètement l’appli et rouvre-la (deux fois si besoin). Le numéro de version est dans ⚙ Réglages.</dd><dt>Un écran est bloqué</dt><dd>Utilise « Fermer », « ‹ Accueil » ou le bouton retour d’Android.</dd><dt>J’ai oublié le code de Mes papiers</dt><dd>« J’ai oublié le code » efface les photos et retire le code : il faudra les reprendre.</dd></dl>`],
+['🔒','Confidentialité',`<ul><li>L’appli ne crée aucun compte et n’envoie aucune donnée personnelle.</li><li>Avec internet, seules les phrases que tu fais traduire en direct passent par le service de traduction, et le taux de change est demandé à un service public.</li><li>Les photos de papiers ne quittent jamais le téléphone, sauf si tu les partages toi-même.</li></ul>`]];
+function aideUI(){$('hList').innerHTML=AIDE.map((a,i)=>`<details class="hd2"${i===0&&!S.tour?' open':''}><summary><span>${a[0]}</span>${a[1]}</summary><div>${a[2]}</div></details>`).join('')}
+$('helpBtn').onclick=()=>openOv('help');
+/* visite guidée */
+const TOUR=[
+['👋','Bienvenue dans Passerelle','Ton interprète de poche pour 22 langues et 36 pays, qui marche même sans réseau. Commence par choisir la langue du pays où tu vas :','lang'],
+['🗣','Montrer une phrase','Cherche en français ou ouvre une rubrique. La phrase s’affiche en haut, à l’envers, pour la personne en face de toi, et elle est lue à voix haute.'],
+['👂','Comprendre la réponse','Dans l’onglet « 👂 Comprendre », ton interlocuteur peut pointer sa réponse ou taper un prix sur un grand pavé. Tu lis tout en français.'],
+['🎒','Avant de partir','Remplis Ma carte, prends en photo tes papiers, suis la check-list et télécharge la voix de la langue. Tout est expliqué dans le bouton ❓ en haut.','chk']];
+let tourI=0;
+function tourUI(){const t=TOUR[tourI];$('tBody').innerHTML=`<div class="te">${t[0]}</div><h3>${esc(t[1])}</h3><p>${esc(t[2])}</p>`+(t[3]==='lang'?`<select class="in1" id="tLang">${LANGS.map(l=>`<option value="${l[0]}" ${l[0]===S.lang?'selected':''}>${esc(l[1])}</option>`).join('')}</select><div class="seg" id="tSex" style="margin-top:10px;justify-content:center"><button data-ts="m" aria-pressed="${S.sex!=='f'}">Je suis un homme</button><button data-ts="f" aria-pressed="${S.sex==='f'}">Je suis une femme</button></div>`:'')+(t[3]==='chk'?`<button class="save" id="tChk" style="background:#2f8f6b">✅ Ouvrir la check-list</button>`:'');
+ $('tDots').innerHTML=TOUR.map((_,i)=>`<i class="${i===tourI?'on':''}"></i>`).join('');$('tPrev').style.visibility=tourI?'visible':'hidden';$('tNext').textContent=tourI<TOUR.length-1?'Suivant ›':'C’est parti !';
+ const tl=$('tLang');if(tl)tl.onchange=()=>{S.lang=tl.value;$('lang').value=tl.value;fixCountry();save();head();go(-1)};
+ const ts=$('tSex');if(ts)ts.onclick=e=>{const b=e.target.closest('[data-ts]');if(!b)return;S.sex=b.dataset.ts;save();head();tourUI()};
+ const tc=$('tChk');if(tc)tc.onclick=()=>{endTour();openOv('chk')}}
+function endTour(){S.tour=1;save();$('tour').hidden=true}
+function startTour(){tourI=0;$('tour').hidden=false;tourUI()}
+$('tNext').onclick=()=>{if(tourI<TOUR.length-1){tourI++;tourUI()}else endTour()};
+$('tPrev').onclick=()=>{if(tourI){tourI--;tourUI()}};
+$('tSkip').onclick=endTour;
+$('hTour').onclick=()=>{$('help').hidden=true;startTour()};
+{const _o4=openOv;openOv=function(id){_o4(id);if(id==='help')aideUI()}}
+if(!S.tour)setTimeout(startTour,400);
 head();netUI();render();
 }
 </script>
