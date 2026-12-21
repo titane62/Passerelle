@@ -272,7 +272,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Taille du texte<small>Phrases et menus</small></div><div class="seg" id="zSeg"><button data-z="0.9">A-</button><button data-z="1">A</button><button data-z="1.15">A+</button><button data-z="1.3">A++</button></div></div>
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 26</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 27</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -2820,17 +2820,21 @@ async function doTr(who,text,final){
 function srcOf(w){return w==='me'?$('cBs'):$('cTs')}
 function fullText(s){return (s.base+' '+s.cur).replace(/\s+/g,' ').trim()}
 function spawn(s){
- const r=new SR();r.lang=s.who==='me'?'fr-FR':L(S.lang)[2];r.interimResults=true;r.continuous=true;s.rec=r;s.cur='';
- r.onresult=e=>{if(sess!==s)return;let x='';for(let i=0;i<e.results.length;i++)x+=e.results[i][0].transcript+' ';s.cur=x.trim();
+ const r=new SR();r.lang=s.who==='me'?'fr-FR':L(S.lang)[2];r.interimResults=true;r.continuous=true;s.rec=r;s.cur='';s.t0=Date.now();
+ r.onresult=e=>{if(sess!==s)return;s.got=true;s.fast=0;let x='';for(let i=0;i<e.results.length;i++)x+=e.results[i][0].transcript+' ';s.cur=x.trim();
   const ft=fullText(s);srcOf(s.who).textContent=ft;srcOf(s.who).classList.add('lv');
   clearTimeout(liveT);liveT=setTimeout(()=>{if(sess===s&&ft)doTr(s.who,ft,false)},500)};
- r.onerror=e=>{if(sess!==s)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){s.denied=true}};
+ r.onerror=e=>{if(sess!==s)return;s.err=e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'||e.error==='language-not-supported'){s.denied=true}};
  r.onend=()=>{if(sess!==s)return;s.base=fullText(s);s.cur='';s.rec=null;
   if(s.stopping){finishNow(s);return}
-  if(s.denied&&!s.base){abortSess();st('Micro refusé : autorise-le dans les réglages du navigateur, ou touche ⌨');return}
+  if(!s.got&&Date.now()-s.t0<1200)s.fast=(s.fast||0)+1;
+  if((s.denied||s.fast>=3)&&!s.base){const w=s.who;abortSess();micHelp(w,s.err);return}
   try{spawn(s)}catch(err){s.paused=true;micUI();st('Pause : touche « Continuer » ou « ✓ Terminé »')}};
  try{r.start();s.paused=false}catch(err){s.paused=true;s.rec=null}
  micUI()}
+function micHelp(who,err){const kb=who==='me'?$('cBk'):$('cTk');callOn(kb);
+ const m={'not-allowed':'Micro refusé.','service-not-allowed':'La dictée est désactivée sur ce téléphone.','audio-capture':'Le micro est occupé ou indisponible.','language-not-supported':'Cette langue n’est pas reconnue par la dictée du téléphone.','network':'Pas de connexion au service de dictée.'}[err]||'Le micro n’entend rien.';
+ st(m+' Touche ⌨ puis le micro du clavier. Aide ❓ → Problèmes fréquents.')}
 function finishNow(s){if(sess===s)sess=null;clearTimeout(liveT);micUI();const t=fullText(s);srcOf(s.who).textContent=t;srcOf(s.who).classList.remove('lv');if(t)doTr(s.who,t,true);else st('Je n’ai rien entendu. Touche le micro pour réessayer')}
 function finish(){const s=sess;if(!s)return;s.stopping=true;if(s.rec){try{s.rec.stop()}catch(e){finishNow(s)}setTimeout(()=>{if(sess===s)finishNow(s)},1500)}else finishNow(s)}
 function listen(who,auto){
@@ -2841,9 +2845,10 @@ function listen(who,auto){
  const s={who,base:'',cur:'',paused:false,stopping:false};sess=s;srcOf(who).textContent='';micUI();
  const go=()=>{if(sess!==s)return;spawn(s);
   if(s.paused){abortSess();if(auto)nextTurn(other(who),true);st(auto?'À '+(who==='me'?'toi : touche « Je parle »':'ton interlocuteur : il touche son micro'):'Touche à nouveau le micro');return}
-  st(who==='me'?'Parle en français, à ton rythme… puis « ✓ Terminé »':'Écoute de ton interlocuteur… puis « ✓ »')};
+  st(who==='me'?'Parle en français, à ton rythme… puis « ✓ Terminé »':'Écoute de ton interlocuteur… puis « ✓ »');
+  setTimeout(()=>{if(sess===s&&!s.got&&!fullText(s)){callOn(who==='me'?$('cBk'):$('cTk'));st('Je n’entends rien… Parle plus près du téléphone. Sinon : touche ⌨ puis le micro du clavier (voir ❓ Aide).')}},7000)};
  if(hadRec)setTimeout(go,250);else go()}
-function callOn(btn){for(const x of ['cBm','cTm'])$(x).classList.remove('call');if(btn)btn.classList.add('call')}
+function callOn(btn){for(const x of ['cBm','cTm','cBk','cTk'])$(x).classList.remove('call');if(btn)btn.classList.add('call')}
 function nextTurn(who,silent){if($('conv').hidden)return;const nx=other(who),btn=nx==='me'?$('cBm'):$('cTm');
  if(S.chain&&SR&&ANDROID&&!silent){listen(nx,true);return}
  callOn(btn);if(!silent)st(nx==='me'?'À toi : touche « Je parle »':'À ton interlocuteur : il touche son micro')}
@@ -3398,7 +3403,7 @@ const AIDE=[
 ['🎒','Mon voyage',`<ul><li>▣ <b>Ma carte</b> : tes allergies, groupe sanguin, assurance… traduits pour les montrer.</li><li>🛂 <b>Mes papiers</b> : photos de tes documents, gardées seulement dans ce téléphone, avec un code si tu veux.</li><li>Le menu <b>Voyageur</b> permet plusieurs personnes sur un même téléphone.</li><li>✅ <b>Check-list</b>, 💰 <b>Dépenses</b>, 📔 <b>Carnet</b>, 🎓 <b>Apprendre</b> (5 phrases par jour et un quiz).</li></ul>`],
 ['📴','Sans réseau et voix',`<ul><li>Le bouton <b>● En ligne / ● Hors ligne</b> en haut coupe tout usage d’internet par l’appli (pour ne pas consommer de données à l’étranger).</li><li>Hors ligne, toutes les phrases, outils, cartes et papiers marchent. Seules la conversation en direct, la traduction libre et le taux de change automatique ont besoin d’internet.</li><li><b>La voix</b> vient du téléphone : télécharge la voix de la langue avant de partir (iPhone : Réglages → Accessibilité → Contenu énoncé → Voix ; Android : Paramètres → Synthèse vocale → Langues).</li><li>Test conseillé : active le mode avion chez toi et essaie l’appli.</li></ul>`],
 ['💾','Sauvegarde et partage',`<ul><li>Tout est enregistré dans ce téléphone uniquement.</li><li>⚙ Réglages → <b>Sauvegarder / partager</b> crée un fichier à garder (Fichiers, iCloud, e-mail) ou à envoyer à un compagnon de voyage.</li><li><b>Restaurer ou importer</b> : « Ajouter » fusionne le fichier d’un proche, « Tout remplacer » restaure ta propre sauvegarde.</li><li>Fais une sauvegarde juste avant le départ.</li></ul>`],
-['🛠','Problèmes fréquents',`<dl><dt>Pas de son</dt><dd>Vérifie que le téléphone n’est pas en silencieux, monte le volume, et télécharge la voix de la langue (voir « Sans réseau et voix »). Le bouton ▶ relit toujours.</dd><dt>Le micro ne s’ouvre pas</dt><dd>Autorise le micro pour Safari/Chrome dans les réglages du téléphone. La conversation en direct a besoin d’internet.</dd><dt>Je ne vois pas une nouveauté</dt><dd>Mets ● En ligne, ferme complètement l’appli et rouvre-la (deux fois si besoin). Le numéro de version est dans ⚙ Réglages.</dd><dt>Un écran est bloqué</dt><dd>Utilise « Fermer », « ‹ Accueil » ou le bouton retour d’Android.</dd><dt>J’ai oublié le code de Mes papiers</dt><dd>« J’ai oublié le code » efface les photos et retire le code : il faudra les reprendre.</dd></dl>`],
+['🛠','Problèmes fréquents',`<dl><dt>Pas de son</dt><dd>Vérifie que le téléphone n’est pas en silencieux, monte le volume, et télécharge la voix de la langue (voir « Sans réseau et voix »). Le bouton ▶ relit toujours.</dd><dt>Le micro ne s’ouvre pas ou n’écrit rien</dt><dd><b>iPhone</b> : Réglages → Général → Clavier → <b>Activer la dictée</b> ; et Réglages → Applis → Safari → <b>Microphone</b> → Autoriser. Si l’appli est sur l’écran d’accueil et que le micro reste muet, essaie la même page dans Safari. <b>Android</b> : autorise le micro pour Chrome et installe « Google » / « Reconnaissance vocale ». La conversation en direct a besoin d’internet.<br><b>Solution qui marche toujours</b> : touche ⌨ puis le micro du clavier pour dicter.</dd><dt>Je ne vois pas une nouveauté</dt><dd>Mets ● En ligne, ferme complètement l’appli et rouvre-la (deux fois si besoin). Le numéro de version est dans ⚙ Réglages.</dd><dt>Un écran est bloqué</dt><dd>Utilise « Fermer », « ‹ Accueil » ou le bouton retour d’Android.</dd><dt>J’ai oublié le code de Mes papiers</dt><dd>« J’ai oublié le code » efface les photos et retire le code : il faudra les reprendre.</dd></dl>`],
 ['🔒','Confidentialité',`<ul><li>L’appli ne crée aucun compte et n’envoie aucune donnée personnelle.</li><li>Avec internet, seules les phrases que tu fais traduire en direct passent par le service de traduction, et le taux de change est demandé à un service public.</li><li>Les photos de papiers ne quittent jamais le téléphone, sauf si tu les partages toi-même.</li></ul>`]];
 function aideUI(){$('hList').innerHTML=AIDE.map((a,i)=>`<details class="hd2"${i===0&&!S.tour?' open':''}><summary><span>${a[0]}</span>${a[1]}</summary><div>${a[2]}</div></details>`).join('')}
 $('helpBtn').onclick=()=>openOv('help');
