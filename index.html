@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f5e63">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
 <style>
 :root{color-scheme:light dark;--a:#0f5e63;--sun:#ffcf5a;--bg:light-dark(#fbf6ee,#141a1a);--ink:light-dark(#2a2622,#f3efe8);--soft:light-dark(#efe6d8,#243030);--mute:light-dark(#7a6f64,#a8a29a);--card:light-dark(#fff,#1d2525);--line:light-dark(#e6dccd,#2e3a3a)}
@@ -36,6 +37,9 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .ib{min-height:44px;padding:0 14px;border-radius:999px;background:var(--soft);font-weight:800;font-size:14px}
 .ib.on{background:var(--sun);color:#1e1e1e}
 .sos{background:#b93a32;color:#fff}
+#netBtn{font-size:13px;padding:0 12px}
+#netBtn.on{background:#d8f0e2;color:#1f6b45}
+#netBtn.off{background:#fde3df;color:#8a2a22}
 .sw{position:relative;margin-bottom:8px}
 .sw input{width:100%;font-size:17px;padding:12px 46px 12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);min-height:52px}
 .sw input:focus{outline:none;border-color:var(--a)}
@@ -74,6 +78,9 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .fn button{min-height:56px;border-radius:16px;background:rgba(255,255,255,.16);color:#fff;font-weight:900}
 .fn .y{background:var(--sun);color:#1e1e1e}
 .opt{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:8px;font-weight:800}
+.opt>div:first-child{flex:1 1 180px}
+.opt{flex-wrap:wrap}
+.opt .seg{flex:none}
 .opt small{display:block;font-weight:600;color:var(--mute);font-size:13px}
 .tg{min-width:64px;border-radius:999px;background:var(--soft);font-weight:800}
 .tg.on{background:var(--a);color:#fff}
@@ -108,6 +115,27 @@ textarea.in{min-height:80px;resize:vertical}
 .cardv .al{background:#fde3df;border:3px solid #b93a32;border-radius:16px;padding:14px;font-size:22px;font-weight:900;line-height:1.3;margin-bottom:14px;color:#7a1d16}
 .cardv .fl{margin-bottom:12px}.cardv .fl small{display:block;font-size:13px;font-weight:800;color:#7a6f64;text-transform:none}.cardv .fl div{font-size:20px;font-weight:800;white-space:pre-wrap;overflow-wrap:anywhere}
 .cardv .fn button{background:#efe6d8;color:#1e1e1e}.cardv .fn .y{background:#0f5e63;color:#fff}
+.golive{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;min-height:64px;border-radius:18px;padding:12px 16px;margin-bottom:10px;background:var(--a);color:#fff;font-weight:900;font-size:18px}
+.golive small{font-weight:600;font-size:13px;opacity:.85}
+.golive.off{background:var(--soft);color:var(--mute)}
+.row.lv{border:2px solid var(--a)}
+.conv{position:fixed;inset:0;z-index:11;background:var(--bg);display:flex;flex-direction:column}
+.cs{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px 16px;text-align:center;overflow:hidden}
+.cs.t{transform:rotate(180deg);background:var(--a);color:#fff;border-radius:0 0 28px 28px}
+.csrc{font-size:15px;opacity:.75;min-height:1.2em;max-width:30ch;overflow-wrap:anywhere}
+.cmsg{font-size:clamp(22px,6.5vw,38px);font-weight:900;line-height:1.2;max-width:24ch;overflow-wrap:anywhere;min-height:1.2em}
+.cmsg.lv,.csrc.lv{opacity:.55}
+.r2{display:flex;gap:10px;align-items:center}
+.cmic{min-height:64px;padding:0 24px;border-radius:999px;background:var(--sun);color:#1e1e1e;font-weight:900;font-size:17px}
+.cs.b .cmic{background:var(--a);color:#fff}
+.cmic.on{background:#e5322d!important;color:#fff!important;animation:pul 1.1s infinite}
+@keyframes pul{50%{box-shadow:0 0 0 10px rgba(229,50,45,.25)}}
+.ckb{width:56px;height:56px;border-radius:50%;background:rgba(127,127,127,.2);font-size:20px;color:inherit}
+.cmid{display:flex;gap:6px;align-items:center;padding:8px 12px;background:var(--soft)}
+.cmid span{flex:1;font-size:13px;font-weight:700;color:var(--mute)}
+.cmid button{min-height:40px;padding:0 12px;border-radius:999px;background:var(--card);font-weight:800;font-size:13px}
+.cmid button.on{background:var(--a);color:#fff}
+#cType{z-index:13}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -123,7 +151,8 @@ textarea.in{min-height:80px;resize:vertical}
 <div class="me">
  <div class="bar">
   <select id="lang" aria-label="Langue"></select>
-  <button class="ib" id="setBtn">Réglages</button>
+  <button class="ib" id="netBtn"></button>
+  <button class="ib" id="setBtn" aria-label="Réglages">⚙</button>
   <button class="ib sos" id="sosBtn">SOS</button>
  </div>
  <div class="sw"><input id="q" type="text" autocomplete="off" enterkeyhint="search" placeholder="Écris ou cherche une phrase…" aria-label="Chercher ou écrire"><button id="qx" aria-label="Effacer" hidden>✕</button></div>
@@ -138,13 +167,15 @@ textarea.in{min-height:80px;resize:vertical}
 <div class="ov" id="set" hidden>
  <button class="x" data-close="set" aria-label="Fermer">✕</button>
  <h2>Réglages</h2>
- <div id="sexOpt" class="opt"><div>Je suis<small>Accords et politesse (thaï, espagnol, italien)</small></div><div class="seg" id="sexSeg"><button data-sex="m">Homme</button><button data-sex="f">Femme</button></div></div>
+ <div id="sexOpt" class="opt"><div>Je suis<small>Accords et politesse (thaï, espagnol, italien, portugais, allemand, grec)</small></div><div class="seg" id="sexSeg"><button data-sex="m">Homme</button><button data-sex="f">Femme</button></div></div>
  <div class="opt"><div>Lecture automatique<small>Lire chaque phrase quand tu la touches</small></div><button class="tg" id="sound"></button></div>
  <div class="opt"><div>Voix lente<small>Plus facile à comprendre</small></div><button class="tg" id="slow"></button></div>
  <div class="opt"><div>Face à face<small>Texte du haut retourné vers ton interlocuteur</small></div><button class="tg" id="flip"></button></div>
+ <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
  <h2 style="margin-top:20px;font-size:20px">Traduire n'importe quelle phrase</h2>
- <p class="hint">Les boutons « Traduire tout » utilisent tes raccourcis iPhone <b>Passerelle</b> (français → langue) et <b>Passerelle FR</b> (langue → français), avec les langues téléchargées dans l'appli Traduire. Ils marchent sans réseau.</p>
- <p class="hint">Sans son ? Télécharge la voix : Réglages de l'iPhone → Accessibilité → Contenu énoncé → Voix.</p>
+ <p class="hint" id="helpTr"></p>
+ <p class="hint" id="helpVoice"></p>
+ <p class="hint">Pour être sûr de ne consommer aucune donnée à l'étranger, coupe aussi les « données à l'étranger » (itinérance) dans les réglages du téléphone.</p>
 </div>
 
 <div class="ov" id="price" hidden>
@@ -183,6 +214,19 @@ textarea.in{min-height:80px;resize:vertical}
 <div class="cardv" id="cardV" hidden>
  <div class="cb" id="cvBox"></div>
  <div class="fn"><button id="cvRot">Retourner</button><button class="y" id="cvPlay">&#9654; Lire</button><button id="cvX">Fermer</button></div>
+</div>
+
+<div class="conv" id="conv" hidden>
+ <section class="cs t"><div class="csrc" id="cTs"></div><div class="cmsg" id="cT"></div><div class="r2"><button class="cmic" id="cTm"></button><button class="ckb" id="cTk" aria-label="Keyboard">⌨</button></div></section>
+ <div class="cmid"><span id="cSt">Touche un micro pour commencer</span><button id="cAuto">Enchaîner</button><button id="cX">Fermer</button></div>
+ <section class="cs b"><div class="csrc" id="cBs"></div><div class="cmsg" id="cB"></div><div class="r2"><button class="cmic" id="cBm">Je parle</button><button class="ckb" id="cBk" aria-label="Clavier">⌨</button></div></section>
+</div>
+<div class="ov" id="cType" hidden>
+ <button class="x" data-close="cType" aria-label="Close">✕</button>
+ <h2 id="cTyH"></h2>
+ <textarea class="in" id="cTyIn" rows="3" enterkeyhint="send"></textarea>
+ <button class="save" id="cTyGo">→</button>
+ <p class="hint" id="cTyHint"></p>
 </div>
 
 <div class="ov" id="sos" hidden>
@@ -1334,11 +1378,13 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-S=Object.assign({sex:'m',lang:'th',sound:true,slow:false,flip:true,fav:{},rec:{},mine:{},rates:{},card:{}},load('pho-state')||{});
+S=Object.assign({net:true,chain:true,sex:'m',lang:'th',sound:true,slow:false,flip:true,fav:{},rec:{},mine:{},rates:{},card:{}},load('pho-state')||{});
 for(const k of ['fav','rec','mine','rates','card'])if(!S[k]||typeof S[k]!=='object')S[k]={};
 const save=()=>store('pho-state',S);
 const LANGS=[['th','Thaï','th-TH'],['es','Espagnol','es-ES'],['en','Anglais','en-GB'],['it','Italien','it-IT'],['pt','Portugais','pt-PT'],['pt-BR','Portugais (Brésil)','pt-BR'],['de','Allemand','de-DE'],['nl','Néerlandais','nl-NL'],['el','Grec','el-GR'],['hr','Croate','hr-HR'],['tr','Turc','tr-TR'],['pl','Polonais','pl-PL'],['cs','Tchèque','cs-CZ'],['sv','Suédois','sv-SE'],['ru','Russe','ru-RU'],['ar','Arabe','ar-SA'],['hi','Hindi','hi-IN'],['vi','Vietnamien','vi-VN'],['id','Indonésien','id-ID'],['ja','Japonais','ja-JP'],['zh','Chinois (mandarin)','zh-CN'],['ko','Coréen','ko-KR']];
 const L=c=>LANGS.find(l=>l[0]===c)||LANGS[0];
+const ANDROID=/android/i.test(navigator.userAgent);
+const GL=c=>({zh:'zh-CN','pt-BR':'pt','en-US':'en'}[c]||c);
 const CUR={th:['bahts (THB)','บาท'],en:['livres (GBP)','pounds'],'pt-BR':['reais (BRL)','reais'],tr:['livres turques (TRY)','lira'],pl:['zlotys (PLN)','złotych'],cs:['couronnes (CZK)','korun'],sv:['couronnes (SEK)','kronor'],ru:['roubles (RUB)','рублей'],hi:['roupies (INR)','रुपये'],vi:['dôngs (VND)','đồng'],id:['roupies (IDR)','rupiah'],ja:['yens (JPY)','円'],zh:['yuans (CNY)','元'],ko:['wons (KRW)','원']};
 const COL={es:1,en:3,it:5};
 const UI={es:['¡Hola! Hablo francés y uso un traductor. Gracias por su paciencia.','Un mensaje para usted'],en:['Hello! I speak French and I\u2019m using a translator. Thank you for your patience.','A message for you'],it:['Buongiorno! Parlo francese e uso un traduttore. Grazie per la pazienza.','Un messaggio per lei']};
@@ -1391,11 +1437,13 @@ function render(){
  const raw=$('q').value.trim(),q=norm(raw),qs=toks(q);$('qx').hidden=!raw;
  let h='';
  if(raw){
-  const sc=n=>`shortcuts://run-shortcut?name=${encodeURIComponent(n)}&input=text&text=${encodeURIComponent(raw)}`;
+  const sc=n=>ANDROID?`https://translate.google.com/?sl=${n==='Passerelle'?'fr':GL(S.lang)}&tl=${n==='Passerelle'?GL(S.lang):'fr'}&text=${encodeURIComponent(raw)}&op=translate`:`shortcuts://run-shortcut?name=${encodeURIComponent(n)}&input=text&text=${encodeURIComponent(raw)}`;
+  if(online())h+=`<button class="row lv" data-live="1"><small>Traduction en direct (internet)</small><b id="liveT">…</b><span>&#9654;</span></button>`;
   h+=`<a class="go" href="${sc('Passerelle')}">Traduire tout ce texte (hors ligne) →</a><a class="go b" href="${sc('Passerelle FR')}">Sa réponse → en français</a>`;
   const out=keysOf(-1).map(k=>[k,item(k)]).filter(x=>x[1]).map(([k,it])=>[k,(qs.length?score(it.fr+' '+it.tr,qs):0)+(norm(it.fr)===q?5:0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,40);
   h+=out.length?`<p class="sec">Phrases prêtes qui correspondent</p>`+rows(out.map(x=>x[0])):'<p class="note">Pas de phrase prête : utilise « Traduire tout ».</p>';
  }else if(view===-1){
+  h+=online()?`<button class="golive" id="goLive">Conversation en direct<small>Chacun parle dans sa langue · traduction et voix en direct</small></button>`:`<button class="golive off" disabled>Conversation en direct<small>Sans réseau : utilise les phrases prêtes et « Traduire tout »</small></button>`;
   h+=`<div class="quick"><button class="qa" data-v="-2"><b>★</b>Favoris</button><button class="qb" data-v="-3"><b>↺</b>Récents</button><button class="qc" data-open="price"><b>฿</b>Prix</button><button class="qe" data-open="card"><b>▣</b>Ma carte</button><button class="qd" data-v="-4"><b>✎</b>Mes phrases</button><button class="qf" data-open="add"><b>＋</b>Ajouter</button></div>`;
   if(!COL[S.lang]&&S.lang!=='th')h+='<p class="note">Hors ligne : 20 phrases essentielles dans cette langue, plus tes propres phrases.</p>';
   h+='<p class="sec">Rubriques</p><div class="grid">'+cats().map(([v,n,c],i)=>`<button class="tile" style="--c:${TINT[i%TINT.length]}" data-v="${v}">${esc(n)}<small>${c} phrase${c>1?'s':''}</small></button>`).join('')+'</div>';
@@ -1406,6 +1454,7 @@ function render(){
   if(view===-4)h+=`<button class="save" data-open="add">+ Ajouter une phrase</button>`;
  }
  $('list').innerHTML=h;
+ if(raw&&online())liveSearch(raw);
 }
 function go(v){view=v;$('q').value='';render();$('list').scrollTop=0}
 $('lang').innerHTML=LANGS.map(l=>`<option value="${l[0]}">${esc(l[1])}</option>`).join('');
@@ -1413,7 +1462,9 @@ $('lang').value=L(S.lang)[0];
 $('lang').onchange=e=>{S.lang=e.target.value;save();head();go(-1)};
 $('q').oninput=render;
 $('qx').onclick=()=>{$('q').value='';render();$('q').focus()};
-$('list').onclick=e=>{
+ $('list').onclick=e=>{
+ if(e.target.closest('#goLive')){openConv();return}
+ const lv=e.target.closest('[data-live]');if(lv){const t=$('liveT').textContent;if(t&&t!=='…')show({tr:t,pr:'',fr:$('q').value.trim()},null,true);return}
  const o=e.target.closest('[data-open]');if(o){openOv(o.dataset.open);return}
  const v=e.target.closest('[data-v]');if(v){go(+v.dataset.v);return}
  const b=e.target.closest('.row');if(!b)return;const it=item(b.dataset.k);if(it)show(it,b.dataset.k,!!e.target.closest('span'))};
@@ -1433,9 +1484,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-close]');i
 $('setBtn').onclick=()=>openOv('set');
 $('sosBtn').onclick=()=>openOv('sos');
 function setUI(){$('sexOpt').hidden=!['th','es','it','pt','de','el'].includes(S.lang);for(const b of $('sexSeg').children)b.setAttribute('aria-pressed',b.dataset.sex===(S.sex==='f'?'f':'m'));
- for(const [id,k] of [['sound','sound'],['slow','slow'],['flip','flip']]){$(id).classList.toggle('on',!!S[k]);$(id).textContent=S[k]?'Oui':'Non'}}
+ for(const [id,k] of [['sound','sound'],['slow','slow'],['flip','flip'],['net','net']]){$(id).classList.toggle('on',!!S[k]);$(id).textContent=S[k]?'Oui':'Non'}}
 $('sexSeg').onclick=e=>{const b=e.target.closest('[data-sex]');if(!b)return;S.sex=b.dataset.sex;save();setUI();head();render()};
-for(const id of ['sound','slow','flip'])$(id).onclick=()=>{S[id]=!S[id];if(id==='sound'&&!S.sound&&SS)SS.cancel();save();setUI();topUI()};
+for(const id of ['sound','slow','flip','net'])$(id).onclick=()=>{S[id]=!S[id];if(id==='net'){netUI();render()}if(id==='sound'&&!S.sound&&SS)SS.cancel();save();setUI();topUI()};
 
 /* prix */
 const TD=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'],TP=['soun','neung','song','sam','si','ha','hok','tchèt','pèt','kao'],TU=['','สิบ','ร้อย','พัน','หมื่น','แสน'],TUP=['','sip','roï','phan','meun','sèn'];
@@ -1493,7 +1544,65 @@ const EM=[['Union européenne','112','Police, pompiers, ambulance'],['Thaïlande
 $('ems').innerHTML=EM.map(([c,n,d])=>`<div class="em"><div><strong>${c}</strong><span>${d}</span></div><a href="tel:${n.split(' ')[0]}">${n}</a></div>`).join('');
 $('sosPh').onclick=()=>{$('sos').hidden=true;go(VWC[S.lang]?200+UCAT.indexOf('Urgences graves'):S.lang==='th'?100+VC.indexOf('Urgences graves'):C.findIndex(c=>c[0]==='Santé & urgences'))};
 
-head();render();
+/* ===== mode en ligne ===== */
+function online(){return navigator.onLine&&S.net!==false}
+function netUI(){const b=$('netBtn');b.textContent=S.net===false?'● Hors ligne':'● En ligne';b.className='ib '+(S.net===false?'off':'on');
+ try{caches.open('passerelle-pref').then(c=>S.net===false?c.put('./__offline',new Response('1')):c.delete('./__offline'))}catch(e){}}
+$('netBtn').onclick=()=>{S.net=S.net===false;save();netUI();render();if(typeof setUI==='function'&&!$('set').hidden)setUI()};
+$('helpTr').innerHTML=ANDROID?'Sur Android, « Traduire tout » ouvre <b>Google Traduction</b>. Pour qu\u2019il marche sans réseau, télécharge la langue dans l\u2019appli Google Traduction (icône de téléchargement à côté de la langue).':'Sur iPhone, « Traduire tout » utilise tes raccourcis <b>Passerelle</b> et <b>Passerelle FR</b>, avec les langues téléchargées dans l\u2019appli Traduire. Ils marchent sans réseau.';
+$('helpVoice').textContent=ANDROID?'Sans son ? Paramètres Android → Accessibilité → Synthèse vocale → moteur Google → installer les données vocales de la langue.':'Sans son ? Réglages de l\u2019iPhone → Accessibilité → Contenu énoncé → Voix, puis télécharge la voix de la langue.';
+addEventListener('online',()=>render());addEventListener('offline',()=>render());
+const MMC=c=>({zh:'zh-CN','pt-BR':'pt-BR','en-US':'en'}[c]||c);
+const dec=s=>{const d=new DOMParser().parseFromString('<!doctype html><body>'+s,'text/html');return d.body.textContent||''};
+async function trOnline(text,from,to,signal){
+ const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,480))+'&langpair='+MMC(from)+'|'+MMC(to),{signal});
+ const j=await r.json();const t=j&&j.responseData&&j.responseData.translatedText;
+ if(!t||(j.responseStatus&&+j.responseStatus!==200))throw new Error('tr');return dec(t)}
+let lsT=null,lsA=null;
+function liveSearch(raw){clearTimeout(lsT);lsT=setTimeout(async()=>{if(lsA)lsA.abort();lsA=new AbortController();
+ try{const t=await trOnline(raw,'fr',S.lang,lsA.signal);const el=$('liveT');if(el&&$('q').value.trim()===raw)el.textContent=t}catch(e){const el=$('liveT');if(el&&e.name!=='AbortError')el.textContent='Traduction en ligne indisponible'}},450)}
+/* conversation en direct */
+const TAP={th:'แตะเพื่อพูด',es:'Toca para hablar',en:'Tap to speak','en-US':'Tap to speak',it:'Tocca per parlare',pt:'Toque para falar','pt-BR':'Toque para falar',de:'Zum Sprechen tippen',nl:'Tik om te spreken',el:'Πατήστε για να μιλήσετε',hr:'Dodirnite za govor',tr:'Konuşmak için dokunun',pl:'Dotknij, aby mówić',cs:'Klepněte a mluvte',sv:'Tryck för att tala',ru:'Нажмите, чтобы говорить',ar:'اضغط للتحدث',hi:'बोलने के लिए टैप करें',vi:'Chạm để nói',id:'Ketuk untuk berbicara',ja:'タップして話す',zh:'点击说话',ko:'눌러서 말하기'};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,recWho=null,trA=null,liveT=null;
+const other=w=>w==='me'?'them':'me';
+function st(t){$('cSt').textContent=t}
+function micUI(){$('cBm').classList.toggle('on',recWho==='me');$('cTm').classList.toggle('on',recWho==='them');$('cBm').textContent=recWho==='me'?'■ Stop':'Je parle';$('cTm').textContent=recWho==='them'?'■':(TAP[S.lang]||'Tap to speak');$('cAuto').classList.toggle('on',S.chain);$('cAuto').textContent=S.chain?'Enchaîner : oui':'Enchaîner : non'}
+function openConv(){$('conv').hidden=false;$('cT').textContent=P.hello;$('cTs').textContent='';$('cB').textContent='';$('cBs').textContent='';micUI();st(SR?'Touche « Je parle » pour commencer':'Micro direct indisponible : touche ⌨ puis le micro du clavier')}
+function stopRec(){if(rec){const r=rec;rec=null;try{r.abort()}catch(e){}}recWho=null;micUI()}
+function speakThen(t,code,cb){if(!SS||!t){cb&&cb();return}try{SS.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=code;const v=voice(code);if(v)u.voice=v;u.rate=S.slow?.72:.95;let done=false;const f=()=>{if(!done){done=true;cb&&cb()}};u.onend=f;u.onerror=f;SS.speak(u)}catch(e){cb&&cb()}}
+async function doTr(who,text,final){
+ const to=who==='me'?S.lang:'fr',from=who==='me'?'fr':S.lang,tgt=who==='me'?$('cT'):$('cB');
+ if(trA)trA.abort();const a=new AbortController();trA=a;
+ tgt.classList.toggle('lv',!final);if(final)st('Traduction…');
+ try{const t=await trOnline(text,from,to,a.signal);if(a!==trA)return;tgt.textContent=t;tgt.classList.toggle('lv',!final);
+  if(final){const k=who==='me'?L(S.lang)[2]:'fr-FR';st(who==='me'?'Lecture pour ton interlocuteur…':'Lecture en français…');
+   speakThen(t,k,()=>{if(!$('conv').hidden&&S.chain&&SR){listen(other(who),true)}else st('À '+(who==='me'?'ton interlocuteur':'toi')+' de parler')})}}
+ catch(e){if(e.name!=='AbortError'&&final)st(navigator.onLine?'Traduction indisponible, réessaie':'Plus de réseau : passe par les phrases prêtes')}}
+function listen(who,auto){
+ if(!online()){st('Pas de réseau : la conversation en direct est indisponible');return}
+ if(!SR){openType(who);return}
+ if(recWho===who&&rec){try{rec.stop()}catch(e){}return}
+ stopRec();if(SS)SS.cancel();
+ const r=new SR();r.lang=who==='me'?'fr-FR':L(S.lang)[2];r.interimResults=true;r.continuous=false;
+ let fin='';const srcEl=who==='me'?$('cBs'):$('cTs');
+ r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;const f=e.results[e.results.length-1].isFinal;srcEl.textContent=t;srcEl.classList.toggle('lv',!f);
+  if(f)fin=t;else{clearTimeout(liveT);liveT=setTimeout(()=>doTr(who,t,false),650)}};
+ r.onerror=e=>{if(auto&&(e.error==='not-allowed'||e.error==='service-not-allowed'))st(who==='me'?'À toi : touche « Je parle »':'À ton interlocuteur : il touche son micro');else if(e.error==='not-allowed'||e.error==='service-not-allowed')st('Micro refusé : autorise-le dans Réglages → Safari → Micro, ou touche ⌨');else if(e.error==='no-speech')st('Je n’ai rien entendu, touche le micro pour réessayer')};
+ r.onend=()=>{if(rec!==r)return;rec=null;recWho=null;micUI();clearTimeout(liveT);if(fin.trim())doTr(who,fin,true)};
+ rec=r;recWho=who;micUI();st(who==='me'?'Je t’écoute : parle en français…':'Écoute de ton interlocuteur…');
+ try{r.start()}catch(e){rec=null;recWho=null;micUI();st('Touche le micro pour parler')}
+}
+let tyWho='me';
+function openType(who){tyWho=who;stopRec();$('cTyH').textContent=who==='me'?'Ta phrase en français':(TAP[S.lang]||'');$('cTyIn').value='';$('cTyIn').lang=who==='me'?'fr':L(S.lang)[2];$('cTyGo').textContent=who==='me'?'Traduire':'→';$('cTyHint').textContent=who==='me'?'Astuce : le micro du clavier permet aussi de dicter.':'';$('cType').hidden=false;$('cTyIn').focus()}
+$('cTyGo').onclick=()=>{const t=$('cTyIn').value.trim();if(!t)return;$('cType').hidden=true;(tyWho==='me'?$('cBs'):$('cTs')).textContent=t;doTr(tyWho,t,true)};
+$('cTyIn').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('cTyGo').click()}};
+$('cBm').onclick=()=>listen('me');$('cTm').onclick=()=>listen('them');
+$('cBk').onclick=()=>openType('me');$('cTk').onclick=()=>openType('them');
+$('cAuto').onclick=()=>{S.chain=!S.chain;save();micUI()};
+$('cX').onclick=()=>{stopRec();if(SS)SS.cancel();$('conv').hidden=true};
+
+head();netUI();render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
