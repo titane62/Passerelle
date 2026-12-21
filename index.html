@@ -201,6 +201,26 @@ textarea.in{min-height:80px;resize:vertical}
 .jr{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 44px 12px 14px;margin-bottom:8px}.jr small{color:var(--mute);font-weight:800}.jr p{margin:6px 0 0;white-space:pre-wrap}
 .jr button{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;background:var(--soft)}
 .prof{display:flex;align-items:center;gap:8px;margin:0 0 10px}.prof span{font-weight:800;color:var(--mute);font-size:13px}.prof select{flex:1}
+.gtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 10px}
+.gtabs button{min-height:52px;border-radius:14px;background:var(--soft);font-weight:900;font-size:12.5px;line-height:1.15;padding:4px}
+.gtabs button[aria-pressed=true]{background:var(--a);color:#fff}
+.full2{position:fixed;inset:0;z-index:12;background:#fff;color:#1e1e1e;display:flex;flex-direction:column}
+.full2 .bx{flex:1;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 14px 14px}
+.full2 .bx.rot{transform:rotate(180deg)}
+.full2 .hd{font-size:22px;font-weight:900;text-align:center;color:#0f5e63;margin:4px 0 2px}.full2 .hf{text-align:center;color:#7a6f64;font-size:13px;margin-bottom:10px}
+.atabs{display:flex;gap:6px;overflow-x:auto;padding:12px 14px 0;background:#fff}.atabs button{flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:999px;background:#efe6d8;font-weight:800;color:#1e1e1e}.atabs button[aria-pressed=true]{background:#0f5e63;color:#fff}
+.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.an{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:16px;background:#f6f1e9;border:2px solid #e6dccd;min-height:112px;color:#1e1e1e}
+.an .e{font-size:30px}.an b{font-size:19px;line-height:1.2;text-align:center;overflow-wrap:anywhere}.an small{font-size:12px;color:#7a6f64}
+.apick{position:absolute;inset:0;z-index:2;background:#0f5e63;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center}
+.apick .e{font-size:80px}.apick b{font-size:clamp(30px,9vw,54px);line-height:1.15}.apick small{font-size:18px;opacity:.8}
+.full2 .fn button{background:#efe6d8;color:#1e1e1e}
+.pdv{font-size:clamp(48px,16vw,96px);font-weight:900;text-align:center;letter-spacing:2px;margin:6px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pdk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pdk button{min-height:64px;border-radius:16px;background:#f6f1e9;border:2px solid #e6dccd;font-size:28px;font-weight:900;color:#1e1e1e}
+.pdm{display:flex;justify-content:center;gap:8px;margin:6px 0}.pdm button{min-width:64px;min-height:44px;border-radius:999px;background:#efe6d8;font-size:20px}.pdm button[aria-pressed=true]{background:#0f5e63;color:#fff}
+.pdfr{text-align:center;font-size:18px;font-weight:800;color:#0f5e63;padding:8px 14px;background:#fff;min-height:1.4em}
+.tile.sc{width:100%;text-align:left;margin-bottom:8px}.tile.sc b{font-size:22px}
+.sca{display:grid;gap:8px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -238,7 +258,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Taille du texte<small>Phrases et menus</small></div><div class="seg" id="zSeg"><button data-z="0.9">A-</button><button data-z="1">A</button><button data-z="1.15">A+</button><button data-z="1.3">A++</button></div></div>
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 23</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 24</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -419,6 +439,26 @@ textarea.in{min-height:80px;resize:vertical}
  <button class="save" id="jAdd">Ajouter la note du jour</button>
  <div id="jList" style="margin-top:12px"></div>
  <button class="save" id="jShare" style="background:#2f8f6b">Partager</button>
+</div>
+<div class="ov" id="scen" hidden>
+ <button class="x" data-close="scen" aria-label="Fermer">✕</button>
+ <h2>Scénarios guidés</h2>
+ <div id="sBody"></div>
+</div>
+<div class="full2" id="answ" hidden>
+ <div class="atabs" id="aTabs"></div>
+ <div class="bx" id="aBox" style="position:relative"><div class="hd" id="aHdr"></div><div class="hf" id="aHdrF"></div><div class="agrid" id="aGrid"></div></div>
+ <div class="apick" id="aPick" hidden></div>
+ <div class="fn"><button id="aX" style="grid-column:1/-1">Fermer</button></div>
+</div>
+<div class="full2" id="padW" hidden>
+ <div class="bx" id="pdBox"><div class="hd" id="pdHdr"></div>
+  <div class="pdm" id="pdMode"><button data-pm="price">💰</button><button data-pm="time">🕐</button><button data-pm="num">#</button></div>
+  <div class="pdv" id="pdV">0</div>
+  <div class="pdk" id="pdKeys"><button data-pk="1">1</button><button data-pk="2">2</button><button data-pk="3">3</button><button data-pk="4">4</button><button data-pk="5">5</button><button data-pk="6">6</button><button data-pk="7">7</button><button data-pk="8">8</button><button data-pk="9">9</button><button data-pk=":">:</button><button data-pk="0">0</button><button data-pk="⌫">⌫</button><button data-pk=".">.</button><button data-pk="C" style="grid-column:span 2">C</button></div>
+ </div>
+ <div class="pdfr" id="pdFr"></div>
+ <div class="fn"><button id="pdX" style="grid-column:1/-1">Fermer</button></div>
 </div>
 <script>
 {
@@ -2598,8 +2638,8 @@ function render(){
   h+=out.length?`<p class="sec">Phrases prêtes qui correspondent</p>`+rows(out.map(x=>x[0])):'<p class="note">Pas de phrase prête : utilise « Traduire tout ».</p>';
  }else if(view===-1){
   h+=online()?`<button class="golive" id="goLive">Conversation en direct<small>Chacun parle dans sa langue · traduction et voix en direct</small></button>`:`<button class="golive off" disabled>Conversation en direct<small>Sans réseau : utilise les phrases prêtes et « Traduire tout »</small></button>`;
-  h+=`<div class="quick"><button class="qa" data-v="-2"><b>★</b>Favoris</button><button class="qb" data-v="-3"><b>↺</b>Récents</button><button class="qc" data-open="price"><b>฿</b>Prix</button><button class="qe" data-open="card"><b>▣</b>Ma carte</button><button class="qd" data-v="-4"><b>✎</b>Mes phrases</button><button class="qf" data-open="add"><b>＋</b>Ajouter</button></div><p class="sec">Outils de voyage</p><div class="quick q2"><button class="qg" data-open="taxi"><b>🚕</b>Ramène-moi</button><button class="qh" data-open="pict"><b>👉</b>Pictos</button><button class="qi" data-open="pays"><b>🌍</b>Fiche pays</button><button class="qj" data-open="exp"><b>💰</b>Dépenses</button><button class="qc" data-open="price"><b>⚖</b>Marchander</button><button class="qe" data-open="sos"><b>🆘</b>Urgences</button><button class="qb" data-open="photo"><b>📷</b>Photo</button><button class="qg" data-open="chk"><b>✅</b>Check-list</button><button class="qi" data-open="docs"><b>🛂</b>Mes papiers</button><button class="qh" data-open="food"><b>🍜</b>Plats</button><button class="qe" data-open="conv2"><b>📏</b>Convertir</button><button class="qj" data-open="learn"><b>🎓</b>Apprendre</button><button class="qd" data-open="jrn"><b>📔</b>Carnet</button></div>`;
-  if(!COL[S.lang]&&S.lang!=='th')h+='<p class="note">Hors ligne : 20 phrases essentielles dans cette langue, plus tes propres phrases.</p>';
+  h+=homeHTML();
+  if(!COL[S.lang]&&!VWC[S.lang]&&S.lang!=='th')h+='<p class="note">Hors ligne : 20 phrases essentielles dans cette langue, plus tes propres phrases.</p>';
   h+='<p class="sec">Rubriques</p><div class="grid">'+cats().map(([v,n,c],i)=>`<button class="tile" style="--c:${TINT[i%TINT.length]}" data-v="${v}">${esc(n)}<small>${c} phrase${c>1?'s':''}</small></button>`).join('')+'</div>';
  }else{
   h+=`<button class="back" data-v="-1">‹ Toutes les rubriques</button><div class="ttl">${esc(name(view))}</div>`;
@@ -2796,7 +2836,6 @@ $('cAuto').onclick=()=>{S.chain=!S.chain;save();micUI()};
 $('cX').onclick=exitConv;$('cHome').onclick=exitConv;
 $('cBf').onclick=()=>{if(sess&&sess.who==='me')finish()};$('cTf').onclick=()=>{if(sess&&sess.who==='them')finish()};
 
-head();netUI();render();
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})}
 /* v15 : le texte traduit ne passe plus sous les boutons, taille auto */
 (function(){function fit(el){if(el.__f)return;el.__f=1;const txt=el.textContent;el.textContent='';const sp=document.createElement('span');sp.textContent=txt;el.appendChild(sp);
@@ -3213,6 +3252,121 @@ $('jShare').onclick=async()=>{const J=S.journal||[];if(!J.length)return;const t=
 
 {const _o2=openOv;openOv=function(id){_o2(id);if(id==='food')foodUI();if(id==='conv2')convUI();if(id==='learn')learnUI();if(id==='jrn')jrnUI();if(id==='set')zoomApply()}}
 profs();zoomApply();
+
+/* ===== v24 : comprendre la réponse ===== */
+const HDR={ans:'กรุณาชี้คำตอบ|Señale su respuesta, por favor|Please point to your answer|Indichi la sua risposta, per favore|Aponte a sua resposta, por favor|Aponte sua resposta, por favor|Bitte zeigen Sie auf Ihre Antwort|Wijs uw antwoord aan, alstublieft|Δείξτε την απάντησή σας, παρακαλώ|Pokažite svoj odgovor, molim|Lütfen cevabınızı gösterin|Proszę wskazać odpowiedź|Ukažte prosím svou odpověď|Peka på ditt svar, tack|Покажите ваш ответ, пожалуйста|أشر إلى إجابتك من فضلك|कृपया अपना जवाब उँगली से दिखाइए|Vui lòng chỉ vào câu trả lời|Tolong tunjuk jawaban Anda|答えを指さしてください|请指出您的回答|답을 손가락으로 가리켜 주세요',
+pad:'กรุณาพิมพ์ตัวเลขที่นี่|Escriba el número aquí, por favor|Please type the number here|Scriva il numero qui, per favore|Escreva o número aqui, por favor|Digite o número aqui, por favor|Bitte tippen Sie die Zahl hier ein|Typ het getal hier, alstublieft|Γράψτε τον αριθμό εδώ, παρακαλώ|Upišite broj ovdje, molim|Lütfen sayıyı buraya yazın|Proszę wpisać liczbę tutaj|Napište prosím číslo sem|Skriv siffran här, tack|Напишите число здесь, пожалуйста|اكتب الرقم هنا من فضلك|कृपया संख्या यहाँ लिखिए|Vui lòng nhập số vào đây|Tolong ketik angkanya di sini|ここに数字を入力してください|请在这里输入数字|여기에 숫자를 입력해 주세요'};
+const ANS={
+yn:['Oui / non',[
+['✅','Oui','ใช่|Sí|Yes|Sì|Sim|Sim|Ja|Ja|Ναι|Da|Evet|Tak|Ano|Ja|Да|نعم|हाँ|Có|Ya|はい|是|네'],
+['❌','Non','ไม่|No|No|No|Não|Não|Nein|Nee|Όχι|Ne|Hayır|Nie|Ne|Nej|Нет|لا|नहीं|Không|Tidak|いいえ|不是|아니요'],
+['🤔','Peut-être','อาจจะ|Quizás|Maybe|Forse|Talvez|Talvez|Vielleicht|Misschien|Ίσως|Možda|Belki|Może|Možná|Kanske|Может быть|ربما|शायद|Có thể|Mungkin|たぶん|也许|아마도'],
+['🤷','Je ne sais pas','ไม่รู้|No sé|I don’t know|Non lo so|Não sei|Não sei|Ich weiß nicht|Ik weet het niet|Δεν ξέρω|Ne znam|Bilmiyorum|Nie wiem|Nevím|Jag vet inte|Не знаю|لا أعرف|पता नहीं|Tôi không biết|Saya tidak tahu|わかりません|不知道|모르겠어요'],
+['👍','D’accord, c’est possible','ได้|Vale, se puede|OK, that’s possible|Va bene, si può|Está bem, é possível|Tá bom, dá pra fazer|In Ordnung, das geht|Oké, dat kan|Εντάξει, γίνεται|U redu, može|Tamam, olur|Dobrze, można|Dobře, jde to|Okej, det går|Хорошо, можно|حسناً، ممكن|ठीक है, हो सकता है|Được|Bisa|大丈夫です、できます|好的，可以|네, 돼요'],
+['🚫','Ce n’est pas possible','ไม่ได้|No es posible|That’s not possible|Non è possibile|Não é possível|Não dá|Das geht nicht|Dat kan niet|Δεν γίνεται|Nije moguće|Mümkün değil|Nie można|To nejde|Det går inte|Нельзя|غير ممكن|नहीं हो सकता|Không được|Tidak bisa|できません|不可以|안 돼요'],
+['📦','Il n’y en a plus / complet','หมดแล้ว|No queda / completo|Sold out / full|Esaurito / completo|Esgotado / cheio|Acabou / lotado|Ausverkauft / voll|Uitverkocht / vol|Τελείωσε / γεμάτο|Nema više / puno|Kalmadı / dolu|Nie ma już / pełne|Došlo / plno|Slut / fullt|Закончилось / мест нет|نفد / ممتلئ|ख़त्म / भरा हुआ|Hết rồi / hết chỗ|Habis / penuh|売り切れ / 満席|卖完了 / 满了|다 떨어졌어요 / 꽉 찼어요'],
+['⏳','Attendez un instant','รอสักครู่|Espere un momento|Wait a moment|Aspetti un attimo|Espere um momento|Espera um pouco|Warten Sie kurz|Wacht even|Περιμένετε λίγο|Pričekajte malo|Biraz bekleyin|Proszę chwilę poczekać|Počkejte chvilku|Vänta lite|Подождите минутку|انتظر لحظة|थोड़ा रुकिए|Chờ một chút|Tunggu sebentar|少々お待ちください|请稍等|잠깐만 기다리세요']]],
+dir:['Directions',[
+['⬆️','Tout droit','ตรงไป|Todo recto|Straight ahead|Sempre dritto|Sempre em frente|Sempre reto|Geradeaus|Rechtdoor|Ευθεία|Ravno|Düz|Prosto|Rovně|Rakt fram|Прямо|على طول|सीधे|Đi thẳng|Lurus|まっすぐ|一直走|쭉 가세요'],
+['⬅️','À gauche','เลี้ยวซ้าย|A la izquierda|Turn left|A sinistra|À esquerda|À esquerda|Links|Links|Αριστερά|Lijevo|Sola|W lewo|Doleva|Till vänster|Налево|يسار|बाएँ|Rẽ trái|Belok kiri|左です|左转|왼쪽이에요'],
+['➡️','À droite','เลี้ยวขวา|A la derecha|Turn right|A destra|À direita|À direita|Rechts|Rechts|Δεξιά|Desno|Sağa|W prawo|Doprava|Till höger|Направо|يمين|दाएँ|Rẽ phải|Belok kanan|右です|右转|오른쪽이에요'],
+['↩️','Faites demi-tour','กลับหลัง|Hacia atrás|Go back|Torni indietro|Volte para trás|Volta pra trás|Zurück|Terug|Γυρίστε πίσω|Natrag|Geri dönün|Z powrotem|Zpátky|Tillbaka|Назад|ارجع|पीछे जाइए|Quay lại|Putar balik|戻ってください|往回走|뒤로 가세요'],
+['📍','C’est ici','ที่นี่|Es aquí|It’s here|È qui|É aqui|É aqui|Hier ist es|Het is hier|Είναι εδώ|Ovdje je|Burası|To tutaj|Je to tady|Det är här|Здесь|هنا|यहीं है|Ở đây|Di sini|ここです|就在这里|여기예요'],
+['👉','Là-bas','ตรงนั้น|Allí|Over there|Laggiù|Ali|Ali|Dort|Daar|Εκεί|Tamo|Orada|Tam|Tamhle|Där borta|Там|هناك|वहाँ|Đằng kia|Di sana|あそこです|在那边|저기예요'],
+['🚶','Près, à pied','ใกล้ เดินไปได้|Cerca, a pie|Close, you can walk|Vicino, a piedi|Perto, a pé|Perto, dá pra ir a pé|Nah, zu Fuß|Dichtbij, lopend|Κοντά, με τα πόδια|Blizu, pješice|Yakın, yürüyerek|Blisko, pieszo|Blízko, pěšky|Nära, gå dit|Близко, пешком|قريب، مشياً|पास है, पैदल|Gần, đi bộ được|Dekat, jalan kaki|近いです、歩けます|很近，走路就行|가까워요, 걸어가세요'],
+['🚕','Loin, prenez un taxi','ไกล นั่งแท็กซี่ดีกว่า|Lejos, tome un taxi|Far, take a taxi|Lontano, prenda un taxi|Longe, apanhe um táxi|Longe, pegue um táxi|Weit, nehmen Sie ein Taxi|Ver, neem een taxi|Μακριά, πάρτε ταξί|Daleko, uzmite taksi|Uzak, taksiye binin|Daleko, proszę wziąć taksówkę|Daleko, vezměte si taxi|Långt, ta en taxi|Далеко, возьмите такси|بعيد، خذ تاكسي|दूर है, टैक्सी लीजिए|Xa, đi taxi đi|Jauh, naik taksi|遠いです、タクシーで|很远，打车吧|멀어요, 택시 타세요'],
+['🚌','Prenez le bus / métro','นั่งรถเมล์ / รถไฟฟ้า|Tome el autobús / metro|Take the bus / metro|Prenda l’autobus / la metro|Apanhe o autocarro / metro|Pegue o ônibus / metrô|Nehmen Sie den Bus / die U-Bahn|Neem de bus / metro|Πάρτε το λεωφορείο / μετρό|Uzmite autobus / tramvaj|Otobüse / metroya binin|Proszę jechać autobusem / metrem|Jeďte autobusem / metrem|Ta bussen / tunnelbanan|Езжайте на автобусе / метро|خذ الحافلة / المترو|बस / मेट्रो लीजिए|Đi xe buýt|Naik bus / kereta|バス / 地下鉄で|坐公交 / 地铁|버스 / 지하철 타세요']]],
+time:['Quand ? Ouvert ?',[
+['⚡','Maintenant','ตอนนี้|Ahora|Now|Adesso|Agora|Agora|Jetzt|Nu|Τώρα|Sada|Şimdi|Teraz|Teď|Nu|Сейчас|الآن|अभी|Bây giờ|Sekarang|今|现在|지금'],
+['🔜','Bientôt','เร็วๆ นี้|Pronto|Soon|Presto|Em breve|Já já|Bald|Zo meteen|Σε λίγο|Uskoro|Birazdan|Zaraz|Brzy|Snart|Скоро|قريباً|जल्दी|Sắp|Sebentar lagi|もうすぐ|马上|곧'],
+['📅','Aujourd’hui','วันนี้|Hoy|Today|Oggi|Hoje|Hoje|Heute|Vandaag|Σήμερα|Danas|Bugün|Dzisiaj|Dnes|I dag|Сегодня|اليوم|आज|Hôm nay|Hari ini|今日|今天|오늘'],
+['🌅','Demain','พรุ่งนี้|Mañana|Tomorrow|Domani|Amanhã|Amanhã|Morgen|Morgen|Αύριο|Sutra|Yarın|Jutro|Zítra|I morgon|Завтра|غداً|कल|Ngày mai|Besok|明日|明天|내일'],
+['🟢','C’est ouvert','เปิด|Está abierto|It’s open|È aperto|Está aberto|Está aberto|Es ist geöffnet|Het is open|Είναι ανοιχτό|Otvoreno je|Açık|Otwarte|Je otevřeno|Det är öppet|Открыто|مفتوح|खुला है|Mở cửa|Buka|開いています|开着|열었어요'],
+['🔴','C’est fermé','ปิด|Está cerrado|It’s closed|È chiuso|Está fechado|Está fechado|Es ist geschlossen|Het is dicht|Είναι κλειστό|Zatvoreno je|Kapalı|Zamknięte|Je zavřeno|Det är stängt|Закрыто|مغلق|बंद है|Đóng cửa|Tutup|閉まっています|关了|닫았어요'],
+['🕐','Écrire l’heure','เขียนเวลาที่นี่|Escriba la hora aquí|Type the time here|Scriva l’ora qui|Escreva a hora aqui|Escreva a hora aqui|Schreiben Sie die Uhrzeit hier|Typ de tijd hier|Γράψτε την ώρα εδώ|Upišite vrijeme ovdje|Saati buraya yazın|Proszę wpisać godzinę tutaj|Napište čas sem|Skriv tiden här|Напишите время здесь|اكتب الوقت هنا|समय यहाँ लिखिए|Viết giờ vào đây|Tulis jamnya di sini|時間をここに書いてください|请在这里写时间|여기에 시간을 써 주세요','time']]],
+shop:['Restaurant / boutique',[
+['🌶️','C’est épicé','เผ็ด|Pica|It’s spicy|È piccante|É picante|É apimentado|Es ist scharf|Het is pittig|Είναι καυτερό|Ljuto je|Acı|Ostre|Je to pálivé|Det är starkt|Остро|حار|तीखा है|Cay|Pedas|辛いです|辣|매워요'],
+['😌','Pas épicé','ไม่เผ็ด|No pica|Not spicy|Non è piccante|Não é picante|Não é apimentado|Nicht scharf|Niet pittig|Δεν είναι καυτερό|Nije ljuto|Acı değil|Nieostre|Není pálivé|Inte starkt|Не остро|غير حار|तीखा नहीं|Không cay|Tidak pedas|辛くないです|不辣|안 매워요'],
+['🥩','Il y a de la viande','มีเนื้อสัตว์|Lleva carne|It has meat|C’è carne|Tem carne|Tem carne|Mit Fleisch|Er zit vlees in|Έχει κρέας|Ima mesa|Et var|Jest mięso|Je tam maso|Det är kött i|Там есть мясо|فيه لحم|इसमें मांस है|Có thịt|Ada daging|肉が入っています|有肉|고기가 들어 있어요'],
+['🥦','Sans viande','ไม่มีเนื้อสัตว์|Sin carne|No meat|Senza carne|Sem carne|Sem carne|Ohne Fleisch|Zonder vlees|Χωρίς κρέας|Bez mesa|Etsiz|Bez mięsa|Bez masa|Utan kött|Без мяса|بدون لحم|बिना मांस|Không có thịt|Tanpa daging|肉なしです|没有肉|고기 없어요'],
+['🧾','Payez à la caisse','จ่ายที่แคชเชียร์|Pague en caja|Pay at the counter|Paghi alla cassa|Pague na caixa|Pague no caixa|Zahlen Sie an der Kasse|Betaal bij de kassa|Πληρώστε στο ταμείο|Platite na blagajni|Kasada ödeyin|Proszę zapłacić przy kasie|Zaplaťte u pokladny|Betala i kassan|Оплата на кассе|ادفع عند الصندوق|काउंटर पर पैसे दीजिए|Trả tiền ở quầy|Bayar di kasir|レジでお支払いください|去收银台付款|계산대에서 계산하세요'],
+['💵','Espèces seulement','เงินสดเท่านั้น|Solo efectivo|Cash only|Solo contanti|Só dinheiro|Só dinheiro|Nur Bargeld|Alleen contant|Μόνο μετρητά|Samo gotovina|Sadece nakit|Tylko gotówka|Jen hotově|Endast kontanter|Только наличные|نقداً فقط|सिर्फ़ नक़द|Chỉ tiền mặt|Hanya tunai|現金のみです|只收现金|현금만 돼요'],
+['💳','Carte acceptée','รับบัตร|Aceptamos tarjeta|Card accepted|Accettiamo carte|Aceitamos cartão|Aceitamos cartão|Karte geht|Pinnen kan|Δεχόμαστε κάρτα|Kartice primamo|Kart geçer|Można płacić kartą|Kartou lze platit|Kort går bra|Можно картой|نقبل البطاقة|कार्ड चलेगा|Nhận thẻ|Bisa pakai kartu|カード使えます|可以刷卡|카드 돼요'],
+['🔒','C’est le prix fixe','ราคานี้ลดไม่ได้|Es precio fijo|Fixed price|Prezzo fisso|Preço fixo|Preço fixo|Festpreis|Vaste prijs|Σταθερή τιμή|Fiksna cijena|Sabit fiyat|Cena stała|Pevná cena|Fast pris|Цена фиксированная|السعر ثابت|दाम तय है|Giá cố định|Harga pas|定価です|不讲价|정가예요'],
+['💰','Écrire le prix','เขียนราคาที่นี่|Escriba el precio aquí|Type the price here|Scriva il prezzo qui|Escreva o preço aqui|Escreva o preço aqui|Schreiben Sie den Preis hier|Typ de prijs hier|Γράψτε την τιμή εδώ|Upišite cijenu ovdje|Fiyatı buraya yazın|Proszę wpisać cenę tutaj|Napište cenu sem|Skriv priset här|Напишите цену здесь|اكتب السعر هنا|दाम यहाँ लिखिए|Viết giá vào đây|Tulis harganya di sini|値段をここに書いてください|请在这里写价格|여기에 가격을 써 주세요','price']]],
+health:['Santé',[
+['👇','Où avez-vous mal ? Montrez-moi','เจ็บตรงไหน ชี้ให้ดูหน่อย|¿Dónde le duele? Enséñemelo|Where does it hurt? Show me|Dove le fa male? Me lo indichi|Onde dói? Mostre-me|Onde dói? Me mostra|Wo tut es weh? Zeigen Sie es mir|Waar doet het pijn? Wijs het aan|Πού πονάτε; Δείξτε μου|Gdje vas boli? Pokažite mi|Neresi ağrıyor? Gösterin|Gdzie boli? Proszę pokazać|Kde vás to bolí? Ukažte mi to|Var gör det ont? Visa mig|Где болит? Покажите|أين الألم؟ أرني|कहाँ दर्द है? दिखाइए|Đau ở đâu? Chỉ cho tôi|Sakit di mana? Tunjukkan|どこが痛いですか？見せてください|哪里疼？指给我看|어디가 아파요? 보여 주세요'],
+['🙂','Ce n’est pas grave','ไม่เป็นไรมาก|No es grave|It’s not serious|Non è grave|Não é grave|Não é grave|Nicht schlimm|Niet ernstig|Δεν είναι σοβαρό|Nije ozbiljno|Ciddi değil|Nic poważnego|Není to vážné|Det är inte allvarligt|Ничего серьёзного|ليس خطيراً|गंभीर नहीं है|Không nghiêm trọng|Tidak parah|大したことないです|不严重|심하지 않아요'],
+['🏥','Allez à l’hôpital','ไปโรงพยาบาล|Vaya al hospital|Go to the hospital|Vada in ospedale|Vá ao hospital|Vá ao hospital|Gehen Sie ins Krankenhaus|Ga naar het ziekenhuis|Πηγαίνετε στο νοσοκομείο|Idite u bolnicu|Hastaneye gidin|Proszę iść do szpitala|Jděte do nemocnice|Åk till sjukhuset|Езжайте в больницу|اذهب إلى المستشفى|अस्पताल जाइए|Đi bệnh viện|Pergi ke rumah sakit|病院に行ってください|去医院|병원에 가세요'],
+['1️⃣','1 fois par jour','วันละครั้ง|Una vez al día|Once a day|Una volta al giorno|Uma vez por dia|Uma vez por dia|Einmal täglich|Eén keer per dag|Μία φορά την ημέρα|Jednom dnevno|Günde bir kez|Raz dziennie|Jednou denně|En gång om dagen|Раз в день|مرة في اليوم|दिन में एक बार|Ngày một lần|Sehari sekali|1日1回|一天一次|하루 한 번'],
+['3️⃣','3 fois par jour','วันละสามครั้ง|Tres veces al día|Three times a day|Tre volte al giorno|Três vezes por dia|Três vezes por dia|Dreimal täglich|Drie keer per dag|Τρεις φορές την ημέρα|Tri puta dnevno|Günde üç kez|Trzy razy dziennie|Třikrát denně|Tre gånger om dagen|Три раза в день|ثلاث مرات في اليوم|दिन में तीन बार|Ngày ba lần|Sehari tiga kali|1日3回|一天三次|하루 세 번'],
+['🍽️','Après le repas','หลังอาหาร|Después de comer|After meals|Dopo i pasti|Depois das refeições|Depois das refeições|Nach dem Essen|Na het eten|Μετά το φαγητό|Nakon jela|Yemekten sonra|Po jedzeniu|Po jídle|Efter maten|После еды|بعد الأكل|खाने के बाद|Sau khi ăn|Sesudah makan|食後|饭后|식후에']]]};
+const SCN=[
+['🚕','Prendre un taxi',[['Saluer',['Bonjour'],null],['Donner la destination',['Emmenez-moi à cette adresse, s\'il vous plaît','Combien pour aller à … ?'],'shop','taxi'],['Fixer le prix',['Mettez le compteur, s\'il vous plaît','C\'est trop cher'],'yn'],['Arriver',['Arrêtez-vous ici','Gardez la monnaie','Un reçu, s\'il vous plaît'],null]]],
+['🍽️','Au restaurant',[['Avoir une table',['Une table pour deux, s\'il vous plaît'],'yn'],['Choisir',['La carte, s\'il vous plaît','Qu\'est-ce que vous me conseillez ?','C\'est épicé ?','Pas épicé, s\'il vous plaît','Sans viande'],'shop','food'],['Allergies',['Je suis allergique à …'],'yn','card'],['Payer',['L\'addition, s\'il vous plaît','Je peux payer par carte ?','C\'était délicieux'],'shop']]],
+['🏨','À l\'hôtel',[['Arriver',['J\'ai une réservation au nom de …','Avez-vous une chambre pour ce soir ?'],'yn'],['Le prix',['C\'est combien la nuit ?','Le petit-déjeuner est compris ?'],'shop'],['Les horaires',['À quelle heure est le petit-déjeuner ?','À quelle heure faut-il libérer la chambre ?'],'time'],['Pratique',['Quel est le mot de passe du wifi ?','Je peux laisser mes bagages ?','La climatisation ne marche pas'],'yn']]],
+['💊','À la pharmacie',[['Trouver',['Où est la pharmacie ?'],'dir'],['Expliquer',['J\'ai mal à la tête','J\'ai de la fièvre','J\'ai mal au ventre','J\'ai la diarrhée','J\'ai mal à la gorge'],'health'],['Prévenir',['Je suis allergique à …','Je suis diabétique'],'yn','card'],['Payer',['Combien ça coûte ?'],'shop']]],
+['🛍️','Au marché',[['Demander le prix',['Combien ça coûte ?'],'shop'],['Négocier',['C\'est trop cher','Vous pouvez faire moins cher ?'],'shop','price'],['Conclure',['Je le prends','J\'en prends deux','Un sac, s\'il vous plaît','Je regarde seulement, merci'],null]]],
+['🧭','Demander son chemin',[['Aborder',['Excusez-moi','Vous parlez anglais ?'],'yn'],['Demander',['Où est … ?','Je cherche cette adresse','C\'est loin à pied ?'],'dir','taxi'],['Préciser',['Pouvez-vous me montrer sur la carte ?','Merci beaucoup'],'dir']]]];
+
+/* recherche d'une phrase par son texte français */
+let frIdx=null,frIdxL='';
+function keyFr(fr){if(frIdxL!==S.lang){frIdx={};for(const k of keysOf(-1)){const it=item(k);if(it){const n=norm(it.fr);if(!frIdx[n])frIdx[n]=k}}frIdxL=S.lang}
+ const n=norm(fr);if(frIdx[n])return frIdx[n];const q=toks(n);if(q.length<2)return null;let best=null,bs=0;for(const m in frIdx){const s=score(m,q);if(s>bs){bs=s;best=frIdx[m]}}return bs>=Math.max(2,q.length-1)?best:null}
+
+/* réponses à pointer */
+let ansSet='yn';
+function ansUI(){$('aHdr').textContent=tw(HDR.ans);$('aHdrF').textContent='« Pointez votre réponse, s’il vous plaît »';
+ $('aTabs').innerHTML=Object.entries(ANS).map(([k,v])=>`<button data-as="${k}" aria-pressed="${k===ansSet}">${esc(v[0])}</button>`).join('');
+ $('aGrid').innerHTML=ANS[ansSet][1].map((a,i)=>`<button class="an" data-an="${i}"><span class="e">${a[0]}</span><b>${esc(tw(a[2]))}</b><small>${esc(a[1])}</small></button>`).join('');
+ $('aBox').classList.toggle('rot',S.flip)}
+$('aTabs').onclick=e=>{const b=e.target.closest('[data-as]');if(b){ansSet=b.dataset.as;ansUI()}};
+$('aGrid').onclick=e=>{const b=e.target.closest('[data-an]');if(!b)return;const a=ANS[ansSet][1][+b.dataset.an];
+ if(a[3]){openPad(a[3]);return}$('aPick').innerHTML=`<span class="e">${a[0]}</span><b>${esc(a[1])}</b><small>${esc(tw(a[2]))}</small>`;$('aPick').hidden=false;try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}};
+$('aPick').onclick=()=>{$('aPick').hidden=true};
+function openAns(set){ansSet=set||ansSet;$('aPick').hidden=true;$('answ').hidden=false;ansUI()}
+
+/* pavé écrivez ici */
+let padMode='price',padV='';
+function openPad(m){padMode=m||padMode;padV='';$('padW').hidden=false;padUI()}
+function padUI(){$('pdHdr').textContent=tw(HDR.pad);for(const b of $('pdMode').children)b.setAttribute('aria-pressed',b.dataset.pm===padMode);
+ $('pdV').textContent=padV||(padMode==='time'?'--:--':'0');
+ const c=curOf();let fr='';if(padV){if(padMode==='price'){const v=parseFloat(padV.replace(',','.'));const r=c?rateOf(c[2]):NaN;fr='Prix : '+padV+' '+(S.lang==='th'?'bahts':c?c[0].split(' (')[0]:'€')+(r>0&&!isNaN(v)?' ≈ '+fmt(v/r)+' €':'')}
+  else if(padMode==='time')fr='Heure : '+padV.replace('.',':');else fr='Nombre : '+padV}
+ $('pdFr').textContent=fr;$('pdBox').classList.toggle('rot',S.flip)}
+$('pdKeys').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;const k=b.dataset.pk;if(k==='C')padV='';else if(k==='⌫')padV=padV.slice(0,-1);else if(padV.length<12)padV+=k;try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}padUI()};
+$('pdMode').onclick=e=>{const b=e.target.closest('[data-pm]');if(b){padMode=b.dataset.pm;padV='';padUI()}};
+$('pdX').onclick=()=>{$('padW').hidden=true};$('aX').onclick=()=>{$('answ').hidden=true};
+
+/* scénarios */
+let scn=null,scs=0;
+function scnList(){$('sBody').innerHTML='<p class="hint">Choisis une situation : à chaque étape, la phrase à montrer et les réponses possibles de ton interlocuteur.</p>'+SCN.map((s,i)=>`<button class="tile sc" data-sc="${i}"><b>${s[0]}</b> ${esc(s[1])}<small>${s[2].length} étapes</small></button>`).join('')}
+function scnStep(){const s=SCN[scn],st=s[2][scs];const ks=st[1].map(f=>keyFr(f)).filter(Boolean);
+ $('sBody').innerHTML=`<button class="back" data-scb="1">‹ Toutes les situations</button><div class="ttl">${s[0]} ${esc(s[1])}</div>
+ <p class="sec">Étape ${scs+1} / ${s[2].length} · ${esc(st[0])}</p>${rows(ks)||'<p class="hint">Phrases pas encore disponibles dans cette langue.</p>'}
+ <div class="sca">${st[2]?`<button class="save" data-sa="${st[2]}" style="background:#5b4a8a">👉 Réponses à pointer : ${esc(ANS[st[2]][0])}</button>`:''}${st[3]?`<button class="save" data-so="${st[3]}" style="background:#2f8f6b">${{taxi:'🚕 Ramène-moi',food:'🍜 Plats',card:'▣ Ma carte (allergies)',price:'⚖ Marchander'}[st[3]]}</button>`:''}</div>
+ <div class="row2" style="margin-top:10px"><button class="save" data-sp="-1" ${scs?'':'disabled'} style="background:#8a8079">‹ Précédent</button><button class="save" data-sp="1">${scs<s[2].length-1?'Suivant ›':'Terminé ✓'}</button></div>`}
+$('sBody').onclick=e=>{let b;
+ if(b=e.target.closest('[data-sc]')){scn=+b.dataset.sc;scs=0;scnStep();return}
+ if(e.target.closest('[data-scb]')){scn=null;scnList();return}
+ if(b=e.target.closest('[data-sp]')){const n=scs+ +b.dataset.sp;if(n>=SCN[scn][2].length){scn=null;scnList();return}scs=Math.max(0,n);scnStep();$('scen').scrollTop=0;return}
+ if(b=e.target.closest('[data-sa]')){openAns(b.dataset.sa);return}
+ if(b=e.target.closest('[data-so]')){openOv(b.dataset.so);return}
+ if(b=e.target.closest('.row[data-k]')){const k=b.dataset.k,it=item(k);if(it){show(it,k,true);openFull()}}};
+
+/* accueil en 4 groupes */
+const TOOLS=[
+['parler','qa','★','Favoris','v-2'],['parler','qb','↺','Récents','v-3'],['parler','qd','✎','Mes phrases','v-4'],['parler','qf','＋','Ajouter','add'],['parler','qg','🧩','Scénarios','scen'],['parler','qh','👉','Pictos','pict'],
+['comp','qi','🙋','Réponses à pointer','answ'],['comp','qc','🔢','Écrivez ici','padW'],['comp','qb','📷','Photo','photo'],['comp','qj','🎓','Apprendre','learn'],
+['prat','qc','⚖','Prix & marchander','price'],['prat','qe','📏','Convertir','conv2'],['prat','qg','🚕','Ramène-moi','taxi'],['prat','qh','🍜','Plats','food'],['prat','qe','🆘','Urgences','sos'],['prat','qi','🌍','Fiche pays','pays'],
+['voy','qe','▣','Ma carte','card'],['voy','qi','🛂','Mes papiers','docs'],['voy','qg','✅','Check-list','chk'],['voy','qj','💰','Dépenses','exp'],['voy','qd','📔','Carnet','jrn']];
+const GRP=[['parler','🗣 Parler'],['comp','👂 Comprendre'],['prat','🧭 Pratique'],['voy','🎒 Mon voyage']];
+function homeHTML(){const g=S.grp||'parler';const F=favs().slice(0,3);
+ return(F.length?`<p class="sec">Mes favoris</p>${rows(F)}`:'')+`<div class="gtabs">${GRP.map(([k,n])=>`<button data-grp="${k}" aria-pressed="${k===g}">${n}</button>`).join('')}</div>`+
+ `<div class="quick">${TOOLS.filter(t=>t[0]===g).map(t=>t[4][0]==='v'&&/^v-\d/.test(t[4])?`<button class="${t[1]}" data-v="${t[4].slice(1)}"><b>${t[2]}</b>${t[3]}</button>`:`<button class="${t[1]}" data-open="${t[4]}"><b>${t[2]}</b>${t[3]}</button>`).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(!b)return;S.grp=b.dataset.grp;save();render()});
+{const _o3=openOv;openOv=function(id){if(id==='answ'){openAns();return}if(id==='padW'){openPad('price');return}_o3(id);if(id==='scen'){scn=null;scnList()}}}
+head();netUI();render();
 }
 </script>
 </body>
