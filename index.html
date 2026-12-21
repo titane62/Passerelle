@@ -227,7 +227,16 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Face à face<small>Texte du haut retourné vers ton interlocuteur</small></div><button class="tg" id="flip"></button></div>
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 20</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 22</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
+ <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
+ <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
+ <button class="save" id="bSave">💾 Sauvegarder / partager</button>
+ <label class="dadd" style="background:#2f8f6b">📂 Restaurer ou importer un fichier<input type="file" id="bFile" accept=".json,application/json" hidden></label>
+ <div id="bChoice" hidden style="margin-top:10px"><p class="hint" id="bWhat"></p>
+  <button class="save" id="bMerge">➕ Ajouter à mes données (fichier d'un proche)</button>
+  <button class="save" id="bReplace" style="background:#b93a32">↺ Tout remplacer (ma propre sauvegarde)</button>
+  <button class="save" id="bCancel" style="background:#8a8079">Annuler</button></div>
  <h2 style="margin-top:20px;font-size:20px">Traduire n'importe quelle phrase</h2>
  <p class="hint" id="helpTr"></p>
  <p class="hint" id="helpVoice"></p>
@@ -299,7 +308,7 @@ textarea.in{min-height:80px;resize:vertical}
  <button class="x" data-close="taxi" aria-label="Fermer">✕</button>
  <h2>Ramène-moi ici</h2>
  <p class="hint">Copie l'adresse de ton hôtel depuis ta réservation, si possible en écriture locale. Le chauffeur verra la phrase « Emmenez-moi à cette adresse » dans sa langue.</p>
- <label class="lab" for="xName">Nom (pour toi)</label><input class="in1" id="xName" placeholder="Hôtel à Bangkok">
+ <label class="lab" for="xName">Nom (pour toi)</label><input class="in1" id="xName" placeholder="Mon hôtel">
  <label class="lab" for="xAddr">Adresse</label><textarea class="in" id="xAddr" placeholder="Colle l'adresse ici"></textarea>
  <button class="save" id="xSave">Enregistrer l'adresse</button>
  <p class="sec" style="margin-top:16px">Mes adresses</p><div id="xList"></div>
@@ -326,7 +335,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="etot"><span>Total</span><span id="eTot">0 €</span></div>
  <div id="eList"></div>
  <div class="row2" style="margin-top:10px"><button class="save" id="eShare">Partager</button><button class="save" id="eClr" style="background:#8a8079">Tout effacer</button></div>
- <p class="hint">« Partager » envoie la liste par message, par exemple à ta conjointe.</p>
+ <p class="hint">« Partager » envoie la liste par message, par exemple à un compagnon de voyage.</p>
 </div>
 <div class="ov" id="photo" hidden>
  <button class="x" data-close="photo" aria-label="Fermer">✕</button>
@@ -349,11 +358,19 @@ textarea.in{min-height:80px;resize:vertical}
  <button class="x" data-close="docs" aria-label="Fermer">✕</button>
  <h2>Mes papiers</h2>
  <p class="hint">Photographie tes papiers : ils restent <b>seulement dans ce téléphone</b>, consultables sans réseau. Rien n'est envoyé sur internet. Utilise l'appli installée sur l'écran d'accueil pour qu'ils restent gardés.</p>
+ <div id="dLock" hidden><p class="hint" style="font-size:16px">🔒 Entre ton code pour ouvrir tes papiers.</p>
+  <input class="big" id="dPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Code">
+  <p class="hint" id="dPinMsg" style="color:#b93a32;font-weight:800"></p>
+  <button class="save" id="dPinGo">Ouvrir</button>
+  <button class="save" id="dForgot" style="background:#8a8079">J'ai oublié le code</button></div>
+ <div id="dBody">
  <label class="lab" for="dLab">Type de document</label>
  <select class="in1" id="dLab"><option>Passeport</option><option>Carte d'identité</option><option>Visa</option><option>Permis de conduire</option><option>Assurance voyage</option><option>Billet d'avion</option><option>Réservation d'hôtel</option><option>Carnet de vaccination</option><option>Ordonnance</option><option>Carte bancaire (verso masqué)</option><option>Autre</option></select>
  <label class="dadd" id="dAddL">📷 Ajouter une photo<input type="file" id="dFile" accept="image/*" hidden></label>
  <div class="dgrid" id="dList"></div>
- <p class="hint" style="margin-top:12px">Conseil : garde aussi une copie dans ta messagerie ou ton cloud, au cas où tu perdrais ce téléphone.</p>
+ <button class="save" id="dPinBtn" style="background:#5b4a8a"></button>
+ <p class="hint" style="margin-top:12px">Le code se redemande à chaque fois que tu quittes l'appli. Conseil : garde aussi une sauvegarde (⚙ Réglages), au cas où tu perdrais ce téléphone.</p>
+ </div>
 </div>
 <div class="docv" id="docV" hidden>
  <h3 id="dvT"></h3>
@@ -2969,6 +2986,58 @@ $('dvShare').onclick=async()=>{if(!dCur)return;const f=new File([dCur.b],dCur.l.
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:dCur.l});return}}catch(e){return}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()};
 {const _q=openOv;openOv=function(id){_q(id);if(id==='chk')chkUI();if(id==='docs')docsUI()}}
+
+/* ===== v21 : code pour Mes papiers + sauvegarde / partage ===== */
+let docsOpen=false;
+async function hashPin(p){const salt=S.pinSalt||(S.pinSalt=Math.random().toString(36).slice(2));const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function lockUI(){const locked=!!S.pin&&!docsOpen;$('dLock').hidden=!locked;$('dBody').hidden=locked;$('dPinBtn').textContent=S.pin?'🔒 Changer ou retirer le code':'🔒 Protéger par un code';if(locked){$('dPin').value='';$('dPinMsg').textContent='';setTimeout(()=>$('dPin').focus(),100)}}
+async function tryPin(){const v=$('dPin').value.trim();if(v.length<4)return;if(await hashPin(v)===S.pin){docsOpen=true;lockUI();docsUI()}else{$('dPinMsg').textContent='Code incorrect';$('dPin').value=''}}
+$('dPin').oninput=()=>{if($('dPin').value.length>=4)tryPin()};
+$('dPinGo').onclick=tryPin;
+$('dPinBtn').onclick=async()=>{
+ if(S.pin){const a=prompt('Nouveau code (4 à 8 chiffres), ou laisse vide pour retirer le code :','');if(a===null)return;
+  if(!a.trim()){if(confirm('Retirer le code de Mes papiers ?')){delete S.pin;save();lockUI()}return}if(!/^\d{4,8}$/.test(a.trim())){alert('Le code doit faire 4 à 8 chiffres.');return}
+  S.pin=await hashPin(a.trim());save();alert('Code changé.');return}
+ const a=prompt('Choisis un code de 4 à 8 chiffres pour ouvrir Mes papiers :','');if(a===null)return;if(!/^\d{4,8}$/.test(a.trim())){alert('Le code doit faire 4 à 8 chiffres.');return}
+ const b=prompt('Retape le code pour confirmer :','');if(b===null)return;if(a.trim()!==b.trim()){alert('Les deux codes ne sont pas pareils.');return}
+ S.pin=await hashPin(a.trim());save();docsOpen=true;lockUI();alert('Code enregistré. Note-le bien : sans lui, il faudra effacer tes papiers pour les rouvrir.')};
+$('dForgot').onclick=async()=>{if(!confirm('Code oublié : tes photos de papiers seront effacées de ce téléphone (ce n’est pas réversible). Continuer ?'))return;
+ try{await dTx('readwrite',s=>s.clear())}catch(e){}delete S.pin;save();docsOpen=false;lockUI();docsUI()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.pin){docsOpen=false;$('docV').hidden=true;if(!$('docs').hidden)lockUI()}});
+{const _d=docsUI;docsUI=async function(){if(S.pin&&!docsOpen){lockUI();$('dList').innerHTML='';return}lockUI();return _d()}}
+{const _c=$('docs').querySelector('[data-close]');_c.addEventListener('click',()=>{if(S.pin)docsOpen=false})}
+
+/* sauvegarde */
+const b64=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
+const unb64=u=>fetch(u).then(r=>r.blob());
+$('bSave').onclick=async()=>{const withDocs=$('bDocs').checked;let docs=[];
+ if(withDocs){if(S.pin&&!docsOpen){const v=prompt('Code de Mes papiers :','');if(v===null)return;if(await hashPin(v.trim())!==S.pin){alert('Code incorrect.');return}docsOpen=true}
+  try{docs=await Promise.all((await dAll()).map(async x=>({id:x.id,t:x.t,l:x.l,d:await b64(x.b)})))}catch(e){}}
+ const st=JSON.parse(JSON.stringify(S));delete st.pin;delete st.pinSalt;
+ const data={app:'passerelle',v:1,date:Date.now(),s:st,docs};
+ const d=new Date(),name='Passerelle sauvegarde '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';
+ const f=new File([JSON.stringify(data)],name,{type:'application/json'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Sauvegarde Passerelle'});return}}catch(e){return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove()};
+let pend=null;
+$('bFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const j=JSON.parse(await f.text());if(j.app!=='passerelle'||!j.s)throw 0;pend=j}catch(err){alert('Ce fichier n’est pas une sauvegarde Passerelle.');return}
+ $('bWhat').textContent='Fichier du '+new Date(pend.date).toLocaleDateString('fr-FR')+(pend.docs&&pend.docs.length?' · '+pend.docs.length+' photo(s) de papiers':'')+'. Que veux-tu faire ?';$('bChoice').hidden=false};
+async function putDocs(list,skip){for(const x of list||[]){if(skip&&skip.has(x.id))continue;try{const b=await unb64(x.d);await dTx('readwrite',s=>s.put({id:x.id,t:x.t,l:x.l,b}))}catch(e){}}}
+$('bReplace').onclick=async()=>{if(!pend||!confirm('Remplacer toutes tes données par celles du fichier ?'))return;
+ const keep={pin:S.pin,pinSalt:S.pinSalt};Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,pend.s,keep);if(!keep.pin){delete S.pin;delete S.pinSalt}
+ save();await putDocs(pend.docs);alert('Données restaurées.');location.reload()};
+$('bMerge').onclick=async()=>{if(!pend)return;const o=pend.s;
+ const mergeMap=(k,key)=>{S[k]=S[k]||{};for(const L in (o[k]||{})){const a=S[k][L]=S[k][L]||[];for(const x of o[k][L]){const id=JSON.stringify(key?key(x):x);if(!a.some(y=>JSON.stringify(key?key(y):y)===id))a.push(x)}}};
+ mergeMap('fav');mergeMap('mine',x=>x[0]+'|'+x[1]);
+ S.addr=S.addr||[];for(const a of o.addr||[])if(!S.addr.some(b=>b.a===a.a))S.addr.push(a);
+ S.exp=S.exp||[];for(const x of o.exp||[])if(!S.exp.some(y=>y.t===x.t&&y.a===x.a))S.exp.push(x);S.exp.sort((a,b)=>b.t-a.t);
+ S.chk=S.chk||{};for(const c in o.chk||{}){const m=S.chk[c]=S.chk[c]||{d:[],m:[]};for(const t of o.chk[c].m||[])if(!m.m.includes(t))m.m.push(t)}
+ S.emb=S.emb||{};for(const c in o.emb||{})if(!S.emb[c])S.emb[c]=o.emb[c];
+ for(const k in o.rates||{})if(!S.rates[k])S.rates[k]=o.rates[k];
+ save();let have=new Set();try{have=new Set((await dAll()).map(x=>x.id))}catch(e){}await putDocs(pend.docs,have);
+ const nd=(pend.docs||[]).length;$('bChoice').hidden=true;pend=null;render();alert('Ajouté à tes données : phrases, favoris, adresses, dépenses et check-lists'+(nd?', et '+nd+' photo(s) de papiers':'')+'.')};
+$('bCancel').onclick=()=>{pend=null;$('bChoice').hidden=true};
 }
 </script>
 </body>
