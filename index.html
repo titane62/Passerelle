@@ -136,6 +136,8 @@ textarea.in{min-height:80px;resize:vertical}
 .cmid button{min-height:40px;padding:0 12px;border-radius:999px;background:var(--card);font-weight:800;font-size:13px}
 .cmid button.on{background:var(--a);color:#fff}
 #cType{z-index:13}
+.ckb.cp{background:#fff;color:#0f5e63;font-size:22px}
+.cs.b .ckb.cp{background:var(--a);color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -217,9 +219,9 @@ textarea.in{min-height:80px;resize:vertical}
 </div>
 
 <div class="conv" id="conv" hidden>
- <section class="cs t"><div class="csrc" id="cTs"></div><div class="cmsg" id="cT"></div><div class="r2"><button class="cmic" id="cTm"></button><button class="ckb" id="cTk" aria-label="Keyboard">⌨</button></div></section>
+ <section class="cs t"><div class="csrc" id="cTs"></div><div class="cmsg" id="cT"></div><div class="r2"><button class="cmic" id="cTm"></button><button class="ckb" id="cTk" aria-label="Keyboard">⌨</button><button class="ckb cp" id="cTp" aria-label="Play">&#9654;</button></div></section>
  <div class="cmid"><span id="cSt">Touche un micro pour commencer</span><button id="cAuto">Enchaîner</button><button id="cX">Fermer</button></div>
- <section class="cs b"><div class="csrc" id="cBs"></div><div class="cmsg" id="cB"></div><div class="r2"><button class="cmic" id="cBm">Je parle</button><button class="ckb" id="cBk" aria-label="Clavier">⌨</button></div></section>
+ <section class="cs b"><div class="csrc" id="cBs"></div><div class="cmsg" id="cB"></div><div class="r2"><button class="cmic" id="cBm">Je parle</button><button class="ckb" id="cBk" aria-label="Clavier">⌨</button><button class="ckb cp" id="cBp" aria-label="Réécouter">&#9654;</button></div></section>
 </div>
 <div class="ov" id="cType" hidden>
  <button class="x" data-close="cType" aria-label="Close">✕</button>
@@ -1570,14 +1572,18 @@ function st(t){$('cSt').textContent=t}
 function micUI(){$('cBm').classList.toggle('on',recWho==='me');$('cTm').classList.toggle('on',recWho==='them');$('cBm').textContent=recWho==='me'?'■ Stop':'Je parle';$('cTm').textContent=recWho==='them'?'■':(TAP[S.lang]||'Tap to speak');$('cAuto').classList.toggle('on',S.chain);$('cAuto').textContent=S.chain?'Enchaîner : oui':'Enchaîner : non'}
 function openConv(){$('conv').hidden=false;$('cT').textContent=P.hello;$('cTs').textContent='';$('cB').textContent='';$('cBs').textContent='';micUI();st(SR?'Touche « Je parle » pour commencer':'Micro direct indisponible : touche ⌨ puis le micro du clavier')}
 function stopRec(){if(rec){const r=rec;rec=null;try{r.abort()}catch(e){}}recWho=null;micUI()}
-function speakThen(t,code,cb){if(!SS||!t){cb&&cb();return}try{SS.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=code;const v=voice(code);if(v)u.voice=v;u.rate=S.slow?.72:.95;let done=false;const f=()=>{if(!done){done=true;cb&&cb()}};u.onend=f;u.onerror=f;SS.speak(u)}catch(e){cb&&cb()}}
+let lastT={t:'',c:''},lastB={t:'',c:''};
+let unl=false;function unlockVoice(){if(unl||!SS)return;unl=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}catch(e){}}
+document.addEventListener('pointerdown',unlockVoice,{capture:true});document.addEventListener('touchend',unlockVoice,{capture:true});
+function speakThen(t,code,cb){if(!SS||!t){cb&&cb();return}try{SS.cancel();try{SS.resume()}catch(e){}const u=new SpeechSynthesisUtterance(t);u.lang=code;const v=voice(code);if(v)u.voice=v;u.rate=S.slow?.72:.95;let done=false;const f=()=>{if(!done){done=true;cb&&cb()}};u.onend=f;u.onerror=f;SS.speak(u)}catch(e){cb&&cb()}}
 async function doTr(who,text,final){
  const to=who==='me'?S.lang:'fr',from=who==='me'?'fr':S.lang,tgt=who==='me'?$('cT'):$('cB');
  if(trA)trA.abort();const a=new AbortController();trA=a;
  tgt.classList.toggle('lv',!final);if(final)st('Traduction…');
  try{const t=await trOnline(text,from,to,a.signal);if(a!==trA)return;tgt.textContent=t;tgt.classList.toggle('lv',!final);
   if(final){const k=who==='me'?L(S.lang)[2]:'fr-FR';st(who==='me'?'Lecture pour ton interlocuteur…':'Lecture en français…');
-   speakThen(t,k,()=>{if(!$('conv').hidden&&S.chain&&SR){listen(other(who),true)}else st('À '+(who==='me'?'ton interlocuteur':'toi')+' de parler')})}}
+   if(who==='me')lastT={t,c:k};else lastB={t,c:k};
+   setTimeout(()=>speakThen(t,k,()=>{if(!$('conv').hidden&&S.chain&&SR){listen(other(who),true)}else st('À '+(who==='me'?'ton interlocuteur':'toi')+' de parler · ▶ pour réécouter')}),450)}}
  catch(e){if(e.name!=='AbortError'&&final)st(navigator.onLine?'Traduction indisponible, réessaie':'Plus de réseau : passe par les phrases prêtes')}}
 function listen(who,auto){
  if(!online()){st('Pas de réseau : la conversation en direct est indisponible');return}
@@ -1597,7 +1603,8 @@ let tyWho='me';
 function openType(who){tyWho=who;stopRec();$('cTyH').textContent=who==='me'?'Ta phrase en français':(TAP[S.lang]||'');$('cTyIn').value='';$('cTyIn').lang=who==='me'?'fr':L(S.lang)[2];$('cTyGo').textContent=who==='me'?'Traduire':'→';$('cTyHint').textContent=who==='me'?'Astuce : le micro du clavier permet aussi de dicter.':'';$('cType').hidden=false;$('cTyIn').focus()}
 $('cTyGo').onclick=()=>{const t=$('cTyIn').value.trim();if(!t)return;$('cType').hidden=true;(tyWho==='me'?$('cBs'):$('cTs')).textContent=t;doTr(tyWho,t,true)};
 $('cTyIn').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('cTyGo').click()}};
-$('cBm').onclick=()=>listen('me');$('cTm').onclick=()=>listen('them');
+$('cTp').onclick=()=>{if(lastT.t)speakThen(lastT.t,lastT.c)};$('cBp').onclick=()=>{if(lastB.t)speakThen(lastB.t,lastB.c)};
+$('cBm').onclick=()=>{unlockVoice();listen('me')};$('cTm').onclick=()=>{unlockVoice();listen('them')};
 $('cBk').onclick=()=>openType('me');$('cTk').onclick=()=>openType('them');
 $('cAuto').onclick=()=>{S.chain=!S.chain;save();micUI()};
 $('cX').onclick=()=>{stopRec();if(SS)SS.cancel();$('conv').hidden=true};
