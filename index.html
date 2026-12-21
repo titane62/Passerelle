@@ -144,6 +144,11 @@ textarea.in{min-height:80px;resize:vertical}
 .ckb.cp{background:#fff;color:#0f5e63;font-size:22px}
 .cs.b .ckb.cp{background:var(--a);color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.cs{justify-content:flex-start}
+.cs.b{padding-top:58px}
+.csrc,.r2{flex-shrink:0}
+.cmsg{flex:1 1 auto;min-height:0;width:100%;max-width:none;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.cmsg>span{max-width:24ch;display:block}
 </style>
 </head>
 <body>
@@ -1649,7 +1654,14 @@ $('cBf').onclick=()=>{if(sess&&sess.who==='me')finish()};$('cTf').onclick=()=>{i
 
 head();netUI();render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* v15 : le texte traduit ne passe plus sous les boutons, taille auto */
+(function(){function fit(el){if(el.__f)return;el.__f=1;const txt=el.textContent;el.textContent='';const sp=document.createElement('span');sp.textContent=txt;el.appendChild(sp);
+ let fs=parseFloat(getComputedStyle(document.documentElement).fontSize);let size=Math.min(38,Math.max(22,innerWidth*.065));el.style.fontSize=size+'px';
+ while(size>15&&(el.scrollHeight>el.clientHeight+1||sp.scrollWidth>el.clientWidth+1)){size-=1;el.style.fontSize=size+'px'}el.__f=0}
+ ['cT','cB'].forEach(id=>{const el=$(id);new MutationObserver(()=>{if(!el.__f)requestAnimationFrame(()=>fit(el))}).observe(el,{childList:true,characterData:true,subtree:true})});
+ addEventListener('resize',()=>['cT','cB'].forEach(id=>fit($(id))))})();
 }
 </script>
 </body>
 </html>
+
