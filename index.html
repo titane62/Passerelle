@@ -149,6 +149,36 @@ textarea.in{min-height:80px;resize:vertical}
 .csrc,.r2{flex-shrink:0}
 .cmsg{flex:1 1 auto;min-height:0;width:100%;max-width:none;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .cmsg>span{max-width:24ch;display:block}
+.quick.q2 button{min-height:64px}
+.qg{background:#2f8f6b;color:#fff}.qh{background:#c4553c;color:#fff}.qi{background:#7a5bd6;color:#fff}.qj{background:light-dark(#fbe7b5,#4a3d1c);color:var(--ink)}
+.cardv .bigt{font-size:clamp(30px,9vw,64px);font-weight:900;line-height:1.15;text-align:center;margin:16px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.cardv .bigt.mid{font-size:clamp(28px,8vw,52px)}
+.cardv .emo{display:block;font-size:90px;line-height:1.1;margin-bottom:8px}
+.cardv .bigt+.fl div{text-align:center;font-size:18px;color:#5a5048}
+.act3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.act3 button{min-height:54px;border-radius:16px;background:#f28b5b;color:#1e1e1e;font-weight:900}
+#pDisc{width:100%;margin-top:8px;min-height:50px;border-radius:16px;background:var(--sun);color:#1e1e1e;font-weight:900}
+.in1{width:100%;font-size:16px;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);min-height:48px;color:var(--ink)}
+.ad{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.ad small{display:block;color:var(--mute);margin:3px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.adb{display:flex;gap:6px;flex-wrap:wrap}.adb button{min-height:42px;padding:0 12px;border-radius:12px;background:var(--soft);font-weight:800}.adb .pr{background:var(--a);color:#fff}
+.posb{width:100%;min-height:52px;border-radius:16px;background:#2f8f6b;color:#fff;font-weight:900;margin-top:10px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:16px;background:var(--card);border:1px solid var(--line);min-height:110px}
+.pc b{font-size:38px;line-height:1.1}.pc span{font-weight:800;font-size:14px;overflow-wrap:anywhere;text-align:center}.pc small{font-size:11px;color:var(--mute)}
+.clk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.clk div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}.clk small{display:block;font-size:12px;color:var(--mute);font-weight:800}.clk b{font-size:22px}
+.pt{display:grid;gap:6px}.pt div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-weight:700}.pt small{display:block;font-size:12px;color:var(--mute);font-weight:800}
+.tl{margin:0;padding-left:20px;line-height:1.45}.tl li{margin-bottom:6px}.tl.sc li::marker{content:'⚠ '}
+.lnk{display:block;margin:6px 0 4px;font-weight:800;color:var(--a)}
+.em.o{opacity:.8}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:6px}
+.ex small{display:block;color:var(--mute);font-size:12px}.ex button{width:36px;height:36px;border-radius:50%;background:var(--soft)}
+.etot{display:flex;justify-content:space-between;align-items:center;background:var(--a);color:#fff;border-radius:16px;padding:12px 16px;margin:12px 0;font-weight:900;font-size:20px}
+.steps{margin:8px 0;padding-left:22px;line-height:1.5}.steps li{margin-bottom:6px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+:root.sunny{color-scheme:light;--bg:#fff;--ink:#000;--mute:#222;--card:#fff;--line:#000;--soft:#e8e8e8;--a:#003d40}
+:root.sunny body{font-weight:600}:root.sunny .cmsg,:root.sunny .tile{font-weight:900}
 </style>
 </head>
 <body>
@@ -183,6 +213,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Lecture automatique<small>Lire chaque phrase quand tu la touches</small></div><button class="tg" id="sound"></button></div>
  <div class="opt"><div>Voix lente<small>Plus facile à comprendre</small></div><button class="tg" id="slow"></button></div>
  <div class="opt"><div>Face à face<small>Texte du haut retourné vers ton interlocuteur</small></div><button class="tg" id="flip"></button></div>
+ <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
  <h2 style="margin-top:20px;font-size:20px">Traduire n'importe quelle phrase</h2>
  <p class="hint" id="helpTr"></p>
@@ -196,7 +227,8 @@ textarea.in{min-height:80px;resize:vertical}
  <input class="big" id="pN" inputmode="numeric" placeholder="350" aria-label="Nombre">
  <div class="th" id="pTh"></div><div class="thp" id="pThP"></div>
  <div class="act"><button id="pShow">Montrer en grand</button><button class="y" id="pSay">&#9654; Écouter</button></div>
- <div id="pConv"><span class="lab" id="pRateL">Taux</span><div class="cv"><input class="in" id="pRate" inputmode="decimal"><div class="res" id="pRes">—</div></div><p class="hint">Entre le taux du jour une fois (bureau de change) : l'appli le retient.</p></div>
+ <div id="pConv"><span class="lab" id="pRateL">Taux</span><div class="cv"><input class="in" id="pRate" inputmode="decimal"><div class="res" id="pRes">—</div></div><p class="hint" id="pHint">Le taux se met à jour tout seul quand tu as internet. Tu peux aussi entrer celui de ton bureau de change.</p></div>
+ <span class="lab">Marchander : propose un prix</span><div class="act3"><button data-off=".5">−50 %</button><button data-off=".6">−40 %</button><button data-off=".7">−30 %</button></div><button id="pDisc">&#9654; « Vous pouvez baisser ? »</button>
 </div>
 
 <div class="ov" id="add" hidden>
@@ -246,6 +278,49 @@ textarea.in{min-height:80px;resize:vertical}
  <h2>Urgences</h2>
  <div id="ems"></div>
  <button class="save" id="sosPh" style="background:#b93a32">Phrases d'urgence</button>
+ <button class="posb" id="sPos">📍 Envoyer ma position par SMS</button>
+ <button class="save" data-open="pays">🌍 Fiche du pays</button>
+</div>
+
+<div class="ov" id="taxi" hidden>
+ <button class="x" data-close="taxi" aria-label="Fermer">✕</button>
+ <h2>Ramène-moi ici</h2>
+ <p class="hint">Copie l'adresse de ton hôtel depuis ta réservation, si possible en écriture locale. Le chauffeur verra la phrase « Emmenez-moi à cette adresse » dans sa langue.</p>
+ <label class="lab" for="xName">Nom (pour toi)</label><input class="in1" id="xName" placeholder="Hôtel à Bangkok">
+ <label class="lab" for="xAddr">Adresse</label><textarea class="in" id="xAddr" placeholder="Colle l'adresse ici"></textarea>
+ <button class="save" id="xSave">Enregistrer l'adresse</button>
+ <p class="sec" style="margin-top:16px">Mes adresses</p><div id="xList"></div>
+ <button class="posb" id="xPos">📍 Envoyer ma position par SMS</button>
+</div>
+<div class="ov" id="pict" hidden>
+ <button class="x" data-close="pict" aria-label="Fermer">✕</button>
+ <h2>Pointer du doigt</h2>
+ <p class="hint">Touche une image pour l'afficher en grand et l'entendre.</p>
+ <div class="pgrid" id="gList"></div>
+</div>
+<div class="ov" id="pays" hidden>
+ <button class="x" data-close="pays" aria-label="Fermer">✕</button>
+ <h2>Fiche du pays</h2>
+ <select class="in1" id="yCtry" aria-label="Pays"></select>
+ <div id="yBody"></div>
+</div>
+<div class="ov" id="exp" hidden>
+ <button class="x" data-close="exp" aria-label="Fermer">✕</button>
+ <h2>Dépenses</h2>
+ <label class="lab" for="eL">Quoi</label><input class="in1" id="eL" placeholder="Repas, tuk-tuk, massage…">
+ <div class="row2"><div><label class="lab" for="eA">Montant</label><input class="in1" id="eA" inputmode="decimal" placeholder="250"></div><div><label class="lab" for="eCur">Monnaie</label><select class="in1" id="eCur"></select></div></div>
+ <button class="save" id="eAdd">Ajouter</button>
+ <div class="etot"><span>Total</span><span id="eTot">0 €</span></div>
+ <div id="eList"></div>
+ <div class="row2" style="margin-top:10px"><button class="save" id="eShare">Partager</button><button class="save" id="eClr" style="background:#8a8079">Tout effacer</button></div>
+ <p class="hint">« Partager » envoie la liste par message, par exemple à ta conjointe.</p>
+</div>
+<div class="ov" id="photo" hidden>
+ <button class="x" data-close="photo" aria-label="Fermer">✕</button>
+ <h2>Traduire une photo</h2>
+ <p class="hint">Menu, panneau, étiquette, notice : photographie le texte et lis-le en français.</p>
+ <button class="save" id="phGo">📷 Prendre la photo</button>
+ <div id="phHelp"></div>
 </div>
 <script>
 {
@@ -1381,6 +1456,482 @@ Object.assign(ALC,{pt:5,de:6,el:7});
 CARD.pt={head:f=>'Sou '+(f?'francesa':'francês')+'. Pode ajudar-me, por favor?',alg:(f,x)=>'Sou '+(f?'alérgica':'alérgico')+' a: '+x+'. Por favor, nada de '+x+' na minha comida: é perigoso para mim.',hotel:'O meu hotel',blood:'Grupo sanguíneo',meds:'Medicação',contact:'Contacto de emergência',ins:'Seguro de viagem',name:'Nome'};
 CARD.de={head:f=>'Ich bin '+(f?'Französin':'Franzose')+'. Können Sie mir bitte helfen?',alg:(f,x)=>'Ich bin allergisch gegen: '+x+'. Bitte nichts davon in mein Essen – das ist gefährlich für mich.',hotel:'Mein Hotel',blood:'Blutgruppe',meds:'Medikamente',contact:'Notfallkontakt',ins:'Reiseversicherung',name:'Name'};
 CARD.el={head:f=>'Είμαι '+(f?'Γαλλίδα':'Γάλλος')+'. Μπορείτε να με βοηθήσετε, παρακαλώ;',alg:(f,x)=>'Είμαι '+(f?'αλλεργική':'αλλεργικός')+' σε: '+x+'. Παρακαλώ, καθόλου '+x+' στο φαγητό μου: είναι επικίνδυνο για μένα.',hotel:'Το ξενοδοχείο μου',blood:'Ομάδα αίματος',meds:'Φάρμακα',contact:'Επαφή έκτακτης ανάγκης',ins:'Ταξιδιωτική ασφάλεια',name:'Όνομα'};
+
+/* Lot 3 : [rubrique, japonais, pron, chinois, pron, coréen, pron, vietnamien, pron], même ordre que U */
+const L3=[
+[0,"おはようございます","o-ha-yo go-za-i-mass","你好","ni-hao","안녕하세요","an-nyong-ha-sé-yo","Xin chào","sinn tchao"],
+[0,"こんばんは","kon-ban-wa","晚上好","wann-chang hao","안녕하세요","an-nyong-ha-sé-yo","Chào buổi tối","tchao bouoï toï"],
+[0,"やあ！","ya !","嗨！","haï !","안녕!","an-nyong !","Chào!","tchao !"],
+[0,"お元気ですか？","o-guénn-ki dèss-ka ?","你好吗？","ni hao ma ?","잘 지내세요?","tchal tji-nè-sé-yo ?","Bạn khỏe không?","bann khwé khom ?"],
+[0,"元気です、ありがとう。あなたは？","guénn-ki dèss, a-ri-ga-to. a-na-ta wa ?","很好，谢谢，你呢？","henn hao, sié-sié, ni ne ?","잘 지내요, 감사합니다. 당신은요?","tchal tji-nè-yo, kam-sa-ham-ni-da. tang-sin-eun-yo ?","Tôi khỏe, cảm ơn. Còn bạn?","toï khwé, kam eun. konn bann ?"],
+[0,"お名前は？","o-na-ma-é wa ?","您叫什么名字？","ninn tiao chénn-mo ming-tse ?","성함이 어떻게 되세요?","song-ha-mi o-tto-ké dwé-sé-yo ?","Bạn tên là gì?","bann tén la zi ?"],
+[0,"私は…です","wa-ta-chi wa … dèss","我叫…","wo tiao …","저는 …입니다","tcho-neun … im-ni-da","Tôi tên là …","toï tén la …"],
+[0,"はじめまして","ha-dji-mé ma-chi-té","很高兴认识你","henn kao-sing jenn-che ni","만나서 반갑습니다","mann-na-so pan-gap-seum-ni-da","Rất vui được gặp bạn","zeut vouï dueuk gap bann"],
+[0,"フランスから来ました","fou-ran-sou ka-ra ki-ma-chi-ta","我来自法国","wo laï-tse fa-gouo","프랑스에서 왔어요","peu-rang-seu-é-so wa-sso-yo","Tôi đến từ Pháp","toï dén teu fap"],
+[0,"休暇中です","kyou-ka-tchou dèss","我在度假","wo tsaï dou-tia","휴가 중이에요","hyou-ga tjoung-i-é-yo","Tôi đang đi nghỉ","toï dang di nghi"],
+[0,"日本語はあまり話せません","ni-hon-go wa a-ma-ri ha-na-sé-ma-sén","我中文说得不好","wo tchong-wenn chouo-de bou hao","한국어를 잘 못해요","hann-gou-geo-reul tchal mo-tè-yo","Tôi nói tiếng Việt không giỏi","toï noï tiéng viét khom zoï"],
+[0,"少し","sou-ko-chi","一点点","yi-diénn-diénn","조금","tcho-geum","Một chút","mot tchout"],
+[0,"さようなら","sa-yo-na-ra","再见","tsaï-tiénn","안녕히 계세요","an-nyong-hi kyé-sé-yo","Tạm biệt","tam biét"],
+[0,"またね","ma-ta né","回头见","houeï-to tiénn","또 봐요","tto bwa-yo","Hẹn gặp lại","hén gap laï"],
+[0,"また明日","ma-ta a-chi-ta","明天见","ming-tiénn tiénn","내일 봐요","nè-il bwa-yo","Hẹn mai gặp","hén maï gap"],
+[0,"おやすみなさい","o-ya-sou-mi na-saï","晚安","wann-ann","안녕히 주무세요","an-nyong-hi tjou-mou-sé-yo","Chúc ngủ ngon","tchouk ngou ngonn"],
+[0,"良い一日を","yo-i i-tchi-ni-tchi o","祝你今天愉快","tchou ni tjinn-tiénn yu-kwaï","좋은 하루 보내세요","tcho-eun ha-rou po-nè-sé-yo","Chúc một ngày tốt lành","tchouk mot ngaï tot lagn"],
+[0,"どうもありがとうございます","do-mo a-ri-ga-to go-za-i-mass","非常感谢","féï-tchang gann-sié","정말 감사합니다","tjong-mal kam-sa-ham-ni-da","Cảm ơn rất nhiều","kam eun zeut gnéou"],
+[0,"どういたしまして","do i-ta-chi-ma-chi-té","不客气","bou ke-tchi","천만에요","tcheon-ma-né-yo","Không có gì","khom ko zi"],
+[0,"すみません","sou-mi-ma-sén","打扰一下","da-rao yi-sia","실례합니다","sil-lyé-ham-ni-da","Xin lỗi","sinn loï"],
+[0,"ごめんなさい","go-mén-na-saï","对不起","dweï-bou-tchi","죄송합니다","tjwé-song-ham-ni-da","Xin lỗi, tôi rất tiếc","sinn loï, toï zeut tiék"],
+[1,"はい","haï","是","che","네","né","Vâng","veung"],
+[1,"いいえ","i-i-é","不","bou","아니요","a-ni-yo","Không","khom"],
+[1,"わかりました","wa-ka-ri-ma-chi-ta","好的","hao-de","알겠어요","al-gé-sso-yo","Được rồi","dueuk zoï"],
+[1,"わかります","wa-ka-ri-mass","我明白","wo ming-baï","이해해요","i-hè-hè-yo","Tôi hiểu","toï hiéou"],
+[1,"わかりません","wa-ka-ri-ma-sén","我不明白","wo bou ming-baï","이해 못 해요","i-hè mo-tè-yo","Tôi không hiểu","toï khom hiéou"],
+[1,"知りません","chi-ri-ma-sén","我不知道","wo bou tche-dao","모르겠어요","mo-reu-gé-sso-yo","Tôi không biết","toï khom biét"],
+[1,"ちょっと待ってください","tchot-to mat-té kou-da-saï","请等一下","tching deung yi-sia","잠깐만요","tjam-kkan-man-yo","Chờ một chút","tcheu mot tchout"],
+[1,"ゆっくりお願いします","youk-kou-ri o-né-gaï chi-mass","请慢一点","tching mann yi-diénn","천천히 해 주세요","tcheon-tcheon-hi hè tjou-sé-yo","Chậm thôi","tcheum toï"],
+[1,"もう十分です、ありがとう","mo djou-boun dèss, a-ri-ga-to","够了，谢谢","go le, sié-sié","이제 됐어요, 감사합니다","i-tjé dwè-sso-yo, kam-sa-ham-ni-da","Đủ rồi, cảm ơn","dou zoï, kam eun"],
+[1,"いりません","i-ri-ma-sén","我不要","wo bou yao","필요 없어요","pi-ryo op-so-yo","Tôi không muốn","toï khom mouonn"],
+[1,"…をください","… o kou-da-saï","我想要…","wo siang-yao …","… 주세요","… tjou-sé-yo","Tôi muốn …","toï mouonn …"],
+[1,"…はありますか？","… wa a-ri-mass-ka ?","有…吗？","yo … ma ?","… 있어요?","… i-sso-yo ?","Có … không?","ko … khom ?"],
+[1,"ありません","a-ri-ma-sén","没有","méï-yo","없어요","op-so-yo","Không có","khom ko"],
+[1,"できますか？","dé-ki-mass-ka ?","可以吗？","ke-yi ma ?","가능해요?","ka-neung-hè-yo ?","Có được không?","ko dueuk khom ?"],
+[1,"問題ありません","monn-daï a-ri-ma-sén","没问题","méï wenn-ti","문제없어요","moun-tjé-op-so-yo","Không sao","khom sao"],
+[1,"本当？","honn-to ?","真的吗？","tchenn-de ma ?","정말요?","tjong-mal-yo ?","Thật không?","teut khom ?"],
+[1,"すごい！","sou-goï !","太棒了！","taï bang le !","최고예요!","tchwé-go-yé-yo !","Tuyệt vời!","touyét veuï !"],
+[1,"おめでとうございます","o-mé-dé-to go-za-i-mass","恭喜","gong-si","축하해요","tchou-ka-hè-yo","Chúc mừng","tchouk meung"],
+[1,"お誕生日おめでとう","o-tann-djo-bi o-mé-dé-to","生日快乐","cheng-re kwaï-le","생일 축하해요","sèng-il tchou-ka-hè-yo","Chúc mừng sinh nhật","tchouk meung signe gneut"],
+[1,"あけましておめでとう","a-ké-ma-chi-té o-mé-dé-to","新年快乐","sinn-niénn kwaï-le","새해 복 많이 받으세요","sè-hè pok ma-ni pa-deu-sé-yo","Chúc mừng năm mới","tchouk meung nam meuï"],
+[1,"いただきます","i-ta-da-ki-mass","请慢用","tching mann-yong","맛있게 드세요","ma-sit-ké deu-sé-yo","Chúc ăn ngon","tchouk an ngonn"],
+[1,"乾杯！","kann-paï !","干杯！","gann-béï !","건배!","keon-bè !","Một, hai, ba, dô!","mot, haï, ba, zo !"],
+[2,"誰？","da-ré ?","谁？","chouéï ?","누구?","nou-gou ?","Ai?","aï ?"],
+[2,"何？","na-ni ?","什么？","chénn-mo ?","뭐?","mwo ?","Cái gì?","kaï zi ?"],
+[2,"どこ？","do-ko ?","哪里？","na-li ?","어디?","o-di ?","Ở đâu?","eu deou ?"],
+[2,"いつ？","i-tsou ?","什么时候？","chénn-mo che-ho ?","언제?","onn-djé ?","Khi nào?","khi naò ?"],
+[2,"なぜ？","na-zé ?","为什么？","weï chénn-mo ?","왜?","wè ?","Tại sao?","taï sao ?"],
+[2,"どうやって？","do yat-té ?","怎么？","tsenn-mo ?","어떻게?","o-tto-ké ?","Như thế nào?","gnu té naò ?"],
+[2,"いくらですか？","i-kou-ra dèss-ka ?","多少钱？","dwo-chao tchiénn ?","얼마예요?","ol-ma-yé-yo ?","Bao nhiêu tiền?","bao gnéou tiénn ?"],
+[2,"何人ですか？","nann-ninn dèss-ka ?","几个人？","tji ge jenn ?","몇 명이에요?","myon myong-i-é-yo ?","Mấy người?","meuï ngueuï ?"],
+[2,"どれ？","do-ré ?","哪个？","na-ge ?","어느 거요?","o-neu go-yo ?","Cái nào?","kaï naò ?"],
+[2,"これは何ですか？","ko-ré wa nann dèss-ka ?","这是什么？","tche che chénn-mo ?","이게 뭐예요?","i-gé mwo-yé-yo ?","Đây là cái gì?","deï la kaï zi ?"],
+[2,"…は何と言いますか？","… wa nann to i-i-mass-ka ?","…怎么说？","… tsenn-mo chouo ?","…는 뭐라고 해요?","…-neun mwo-ra-go hè-yo ?","… nói thế nào?","… noï té naò ?"],
+[2,"どういう意味ですか？","do i-ou i-mi dèss-ka ?","这是什么意思？","tche che chénn-mo yi-se ?","무슨 뜻이에요?","mou-seun tteu-chi-é-yo ?","Nghĩa là gì?","nghia la zi ?"],
+[2,"もう一度お願いします","mo i-tchi-do o-né-gaï chi-mass","请再说一遍","tching tsaï chouo yi-biénn","다시 말해 주세요","ta-chi ma-rè tjou-sé-yo","Bạn nói lại được không?","bann noï laï dueuk khom ?"],
+[2,"書いてもらえますか？","kaï-té mo-ra-é-mass-ka ?","能写下来吗？","neng sié-sia-laï ma ?","써 주시겠어요?","sso tjou-chi-gé-sso-yo ?","Bạn viết ra được không?","bann viét za dueuk khom ?"],
+[2,"フランス語を話せますか？","fou-ran-sou-go o ha-na-sé-mass-ka ?","你会说法语吗？","ni houeï chouo fa-yu ma ?","프랑스어 하세요?","peu-rang-seu-o ha-sé-yo ?","Bạn nói tiếng Pháp không?","bann noï tiéng fap khom ?"],
+[2,"英語を話せますか？","éï-go o ha-na-sé-mass-ka ?","你会说英语吗？","ni houeï chouo ying-yu ma ?","영어 하세요?","yong-o ha-sé-yo ?","Bạn nói tiếng Anh không?","bann noï tiéng agn khom ?"],
+[3,"左","hi-da-ri","左边","tsouo-biénn","왼쪽","wènn-tjjok","Bên trái","bén tchaï"],
+[3,"右","mi-gi","右边","yo-biénn","오른쪽","o-reun-tjjok","Bên phải","bén faï"],
+[3,"まっすぐ","mas-sou-gou","直走","tche tsao","직진","tjik-tjinn","Đi thẳng","di tang"],
+[3,"…はどこですか？","… wa do-ko dèss-ka ?","…在哪里？","… tsaï na-li ?","…는 어디예요?","…-neun o-di-yé-yo ?","… ở đâu?","… eu deou ?"],
+[3,"この近くですか？","ko-no tchi-ka-kou dèss-ka ?","离这里近吗？","li tche-li tjinn ma ?","여기서 가까워요?","yo-gi-so ka-kka-wo-yo ?","Có gần đây không?","ko geunn deï khom ?"],
+[3,"歩いて遠いですか？","a-rouï-té to-i dèss-ka ?","走路远吗？","tsao-lou yuann ma ?","걸어서 멀어요?","ko-ro-so mo-ro-yo ?","Đi bộ có xa không?","di bo ko sa khom ?"],
+[3,"地図で教えてもらえますか？","tchi-zou dé o-chi-é-té mo-ra-é-mass-ka ?","能在地图上指给我看吗？","neng tsaï di-tou chang tche geï wo kann ma ?","지도에서 보여 주시겠어요?","tji-do-é-so po-yo tjou-chi-gé-sso-yo ?","Chỉ cho tôi trên bản đồ được không?","tchi tcho toï tchén bann do dueuk khom ?"],
+[3,"この住所を探しています","ko-no djou-cho o sa-ga-chi-té i-mass","我在找这个地址","wo tsaï tchao tche-ge di-tche","이 주소를 찾고 있어요","i tjou-so-reul tchat-go i-sso-yo","Tôi đang tìm địa chỉ này","toï dang tim dia tchi naï"],
+[3,"道に迷いました","mi-tchi ni ma-yo-i-ma-chi-ta","我迷路了","wo mi-lou le","길을 잃었어요","ki-reul i-ro-sso-yo","Tôi bị lạc","toï bi lak"],
+[3,"ここ","ko-ko","这里","tche-li","여기","yo-gi","Ở đây","eu deï"],
+[3,"あそこ","a-so-ko","那里","na-li","저기","tcho-gi","Ở đằng kia","eu dang kia"],
+[3,"角で","ka-do dé","在拐角","tsaï gwaï-tiao","모퉁이에서","mo-tou-ngi-é-so","Ở góc đường","eu gok dueung"],
+[3,"信号で","chinn-go dé","在红绿灯","tsaï hong-lu-deng","신호등에서","chinn-ho-deung-é-so","Ở đèn giao thông","eu dén zao tom"],
+[3,"向かい側","moukaï-ga-wa","对面","dweï-miénn","맞은편","ma-djeun-pyon","Đối diện","doï ziénn"],
+[4,"二人です","fou-ta-ri dèss","两位","liang weï","두 명이요","tou myong-i-yo","Cho tôi bàn hai người","tcho toï bann haï ngueuï"],
+[4,"メニューをください","mé-nyou o kou-da-saï","请给我菜单","tching geï wo tsaï-dann","메뉴판 주세요","mé-nyou-pann tjou-sé-yo","Cho tôi xem thực đơn","tcho toï sém teuk deunn"],
+[4,"注文お願いします","tchou-monn o-né-gaï chi-mass","我想点菜","wo siang diénn tsaï","주문할게요","tjou-moun-hal-ké-yo","Tôi muốn gọi món","toï mouonn goï monn"],
+[4,"おすすめは何ですか？","o-sou-sou-mé wa nann dèss-ka ?","你推荐什么？","ni toueï-tiénn chénn-mo ?","뭐가 맛있어요?","mwo-ga ma-si-sso-yo ?","Bạn gợi ý món gì?","bann geuï i monn zi ?"],
+[4,"同じもの","o-na-dji mo-no","一样的","yi-yang-de","같은 걸로요","ka-teun-gol-lo-yo","Giống vậy","zong veï"],
+[4,"日替わり定食","hi-ga-wa-ri téï-cho-kou","今日套餐","tjinn-re tao-tsann","오늘의 메뉴","o-neu-ré mé-nyou","Cơm phần hôm nay","keum feunn hom naï"],
+[4,"肉なしで","ni-kou na-chi dé","不要肉","bou yao jo","고기 빼고","ko-gi ppè-go","Không thịt","khom tit"],
+[4,"ベジタリアンです","bé-dji-ta-ri-ann dèss","我吃素","wo tche sou","채식주의자예요","tchè-chik-tjou-i-dja-yé-yo","Tôi ăn chay","toï an tchaï"],
+[4,"豚肉は食べません","bou-ta-ni-kou wa ta-bé-ma-sén","我不吃猪肉","wo bou tche tchou-jo","돼지고기 안 먹어요","twè-dji-go-gi ann mo-go-yo","Tôi không ăn thịt heo","toï khom an tit héo"],
+[4,"辛いですか？","ka-ra-i dèss-ka ?","辣吗？","la ma ?","매워요?","mè-wo-yo ?","Có cay không?","ko kaï khom ?"],
+[4,"辛くしないでください","ka-ra-kou chi-na-i-dé kou-da-saï","请不要辣","tching bou yao la","안 맵게 해 주세요","ann mèp-ké hè tjou-sé-yo","Đừng cho cay","deung tcho kaï"],
+[4,"店内で","ténn-naï dé","在这里吃","tsaï tche-li tche","여기서 먹을게요","yo-gi-so mo-geul-ké-yo","Ăn tại chỗ","an taï tcho"],
+[4,"持ち帰りで","mo-tchi-ka-é-ri dé","打包","da-bao","포장해 주세요","po-djang-hè tjou-sé-yo","Mang về","mang vé"],
+[4,"これは頼んでいません","ko-ré wa ta-noun-dé i-ma-sén","我没点这个","wo méï diénn tche-ge","이거 안 시켰어요","i-go ann chi-kyo-sso-yo","Tôi không gọi món này","toï khom goï monn naï"],
+[4,"とてもおいしかったです","to-té-mo o-i-chi-kat-ta dèss","非常好吃","féï-tchang hao-tche","정말 맛있었어요","tjong-mal ma-si-sso-sso-yo","Ngon lắm","ngonn lam"],
+[4,"お会計お願いします","o-kaï-kéï o-né-gaï chi-mass","买单","maï-dann","계산서 주세요","kyé-sann-so tjou-sé-yo","Tính tiền","tinn tiénn"],
+[4,"カードで払えますか？","ka-do dé ha-ra-é-mass-ka ?","可以刷卡吗？","ke-yi choua-ka ma ?","카드 돼요?","ka-deu dwè-yo ?","Trả bằng thẻ được không?","tcha bang té dueuk khom ?"],
+[4,"サービス料込みですか？","sa-bi-sou-ryo ko-mi dèss-ka ?","含服务费吗？","hann fou-wou-féï ma ?","봉사료 포함이에요?","pong-sa-ryo po-ham-i-é-yo ?","Đã gồm phí phục vụ chưa?","da gom fi fouk vou tcheua ?"],
+[4,"フォークとナイフをください","fo-kou to naï-fou o kou-da-saï","请给我餐具","tching geï wo tsann-tju","수저 주세요","sou-djo tjou-sé-yo","Cho tôi xin muỗng nĩa","tcho toï sinn mouong nia"],
+[4,"ナプキンをください","na-pou-kinn o kou-da-saï","请给我餐巾纸","tching geï wo tsann-tjinn-tche","냅킨 주세요","nèp-kinn tjou-sé-yo","Cho tôi xin khăn giấy","tcho toï sinn khann zeï"],
+[5,"甘い","a-maï","甜","tiénn","달아요","ta-ra-yo","Ngọt","ngot"],
+[5,"しょっぱい","chop-paï","咸","siénn","짜요","tjja-yo","Mặn","mann"],
+[5,"酸っぱい","soup-paï","酸","souann","셔요","chyo-yo","Chua","tchoua"],
+[5,"辛い","ka-raï","辣","la","매워요","mè-wo-yo","Cay","kaï"],
+[5,"砂糖なしで","sa-to na-chi dé","不加糖","bou tia tang","설탕 없이","sol-tang op-chi","Không đường","khom dueung"],
+[5,"鶏肉","to-ri-ni-kou","鸡肉","tji-jo","닭고기","tak-ko-gi","Thịt gà","tit ga"],
+[5,"牛肉","gyou-ni-kou","牛肉","nio-jo","소고기","so-go-gi","Thịt bò","tit bo"],
+[5,"豚肉","bou-ta-ni-kou","猪肉","tchou-jo","돼지고기","twè-dji-go-gi","Thịt heo","tit héo"],
+[5,"魚","sa-ka-na","鱼","yu","생선","sèng-sonn","Cá","ka"],
+[5,"シーフード","chi-fou-do","海鲜","haï-siénn","해산물","hè-sann-moul","Hải sản","haï sann"],
+[5,"エビ","é-bi","虾","sia","새우","sè-ou","Tôm","tom"],
+[5,"卵","ta-ma-go","鸡蛋","tji-dann","계란","kyé-rann","Trứng","tcheung"],
+[5,"ご飯","go-hann","米饭","mi-fann","밥","pap","Cơm","keum"],
+[5,"パスタ","pa-sou-ta","意大利面","yi-da-li-miénn","파스타","pa-seu-ta","Mì Ý","mi i"],
+[5,"パン","pann","面包","miénn-bao","빵","ppang","Bánh mì","bagn mi"],
+[5,"チーズ","tchi-zou","奶酪","naï-lao","치즈","tchi-djeu","Phô mai","fo maï"],
+[5,"野菜","ya-saï","蔬菜","sou-tsaï","채소","tchè-so","Rau","zaou"],
+[5,"塩・胡椒","chi-o / ko-cho","盐 / 胡椒","yénn / hou-tiao","소금 / 후추","so-geum / hou-tchou","Muối / tiêu","mouoï / tiéou"],
+[5,"ピーナッツ抜きで","pi-nat-tsou nou-ki dé","不要花生","bou yao houa-cheng","땅콩 빼고","ttang-kong ppè-go","Không đậu phộng","khom deou fong"],
+[5,"グルテンフリー","gou-rou-ténn fou-ri","无麸质","wou fou-tche","글루텐 없이","keul-lou-ténn op-chi","Không gluten","khom glou-ténn"],
+[6,"お水をください","o-mi-zou o kou-da-saï","请给我水","tching geï wo chouéï","물 주세요","moul tjou-sé-yo","Cho tôi nước","tcho toï nueuk"],
+[6,"水 / 炭酸水","mi-zou / tann-sann-souï","矿泉水 / 气泡水","kwang-tchuann-chouéï / tchi-pao-chouéï","생수 / 탄산수","sèng-sou / tann-sann-sou","Nước suối / nước có ga","nueuk souoï / nueuk ko ga"],
+[6,"氷入りで","ko-ri i-ri dé","加冰","tia bing","얼음 넣어서","o-reum no-o-so","Có đá","ko da"],
+[6,"氷なしで","ko-ri na-chi dé","不加冰","bou tia bing","얼음 빼고","o-reum ppè-go","Không đá","khom da"],
+[6,"コーヒー","ko-hi","一杯咖啡","yi béï ka-féï","커피","ko-pi","Một ly cà phê","mot li ka fé"],
+[6,"カフェオレ","ka-fé o-ré","拿铁","na-tié","카페라테","ka-pé-ra-té","Cà phê sữa","ka fé seua"],
+[6,"お茶","o-tcha","一杯茶","yi béï tcha","차","tcha","Trà","tcha"],
+[6,"オレンジジュース","o-rénn-dji djou-sou","橙汁","tcheng-tche","오렌지 주스","o-rénn-dji tjou-seu","Nước cam","nueuk kam"],
+[6,"ビール","bi-rou","啤酒","pi-tjo","맥주","mèk-tjou","Một chai bia","mot tchaï bia"],
+[6,"赤ワイン / 白ワイン","a-ka waï-nn / chi-ro waï-nn","一杯红酒 / 白葡萄酒","yi béï hong-tjo / baï pou-tao-tjo","레드 와인 / 화이트 와인","ré-deu wa-inn / hwa-i-teu wa-inn","Một ly rượu vang đỏ / trắng","mot li zieou vang do / tchang"],
+[6,"ボトル","bo-to-rou","一瓶","yi ping","한 병","hann byong","Một chai","mot tchaï"],
+[6,"ノンアルコール","nonn a-rou-ko-rou","无酒精","wou tjo-tjing","무알코올","mou-al-ko-ol","Không cồn","khom konn"],
+[7,"りんご","rinn-go","苹果","ping-gouo","사과","sa-gwa","Táo","tao"],
+[7,"バナナ","ba-na-na","香蕉","siang-tiao","바나나","ba-na-na","Chuối","tchouoï"],
+[7,"オレンジ","o-rénn-dji","橙子","tcheng-tse","오렌지","o-rénn-dji","Cam","kam"],
+[7,"マンゴー","mann-go","芒果","mang-gouo","망고","mang-go","Xoài","swaï"],
+[7,"パイナップル","paï-nap-pou-rou","菠萝","bo-louo","파인애플","pa-inn-è-peul","Dứa","zeua"],
+[7,"スイカ","souï-ka","西瓜","si-goua","수박","sou-bak","Dưa hấu","zeua heou"],
+[7,"トマト","to-ma-to","西红柿","si-hong-che","토마토","to-ma-to","Cà chua","ka tchoua"],
+[7,"じゃがいも","dja-ga-i-mo","土豆","tou-do","감자","kam-dja","Khoai tây","khwaï teï"],
+[7,"サラダ","sa-ra-da","沙拉","cha-la","샐러드","sèl-lo-deu","Rau trộn","zaou tchonn"],
+[7,"玉ねぎ","ta-ma-né-gi","洋葱","yang-tsong","양파","yang-pa","Hành tây","hagn teï"],
+
+[8,"…の名前で予約しています","… no na-ma-é dé yo-ya-kou chi-té i-mass","我用…的名字预订了","wo yong … de ming-tse yu-ding le","… 이름으로 예약했어요","… i-reu-meu-ro yé-ya-kè-sso-yo","Tôi đã đặt phòng tên …","toï da dat fong tén …"],
+[8,"今晩、部屋はありますか？","komm-bann, hé-ya wa a-ri-mass-ka ?","今晚有房间吗？","tjinn-wann yo fang-tjiénn ma ?","오늘 밤 방 있어요?","o-neul pam pang i-sso-yo ?","Tối nay còn phòng không?","toï naï konn fong khom ?"],
+[8,"一泊いくらですか？","i-p-pa-kou i-kou-ra dèss-ka ?","一晚多少钱？","yi wann dwo-chao tchiénn ?","1박에 얼마예요?","il-ba-gé ol-ma-yé-yo ?","Một đêm bao nhiêu?","mot dém bao gnéou ?"],
+[8,"部屋を見てもいいですか？","hé-ya o mi-té mo i-i dèss-ka ?","可以看看房间吗？","ke-yi kann-kann fang-tjiénn ma ?","방 좀 볼 수 있어요?","pang tjom pol sou i-sso-yo ?","Tôi xem phòng được không?","toï sém fong dueuk khom ?"],
+[8,"二泊です","ni-ha-kou dèss","住两晚","tchou liang wann","2박이요","i-ba-gi-yo","Hai đêm","haï dém"],
+[8,"朝食付きですか？","tcho-cho-kou tsou-ki dèss-ka ?","含早餐吗？","hann tsao-tsann ma ?","조식 포함이에요?","tjo-chik po-ham-i-é-yo ?","Có kèm bữa sáng không?","ko kém beua sang khom ?"],
+[8,"朝食は何時ですか？","tcho-cho-kou wa nann-dji dèss-ka ?","早餐几点？","tsao-tsann tji diénn ?","조식은 몇 시예요?","tjo-chi-geun myot chi-yé-yo ?","Bữa sáng mấy giờ?","beua sang meuï zeu ?"],
+[8,"チェックアウトは何時ですか？","tchék-kou a-ou-to wa nann-dji dèss-ka ?","几点退房？","tji diénn toueï-fang ?","체크아웃은 몇 시예요?","tché-keu-a-ou-seun myot chi-yé-yo ?","Mấy giờ trả phòng?","meuï zeu tcha fong ?"],
+[8,"Wi-Fiのパスワードは？","waï-faï no pa-sou-wa-do wa ?","Wi-Fi密码是多少？","waï-faï mi-ma che dwo-chao ?","와이파이 비밀번호가 뭐예요?","wa-i-pa-i pi-mil-bonn-ho-ga mwo-yé-yo ?","Mật khẩu wifi là gì?","meut kheou waï-faï la zi ?"],
+[8,"鍵をください","ka-gui o kou-da-saï","请给我钥匙","tching geï wo yao-che","열쇠 주세요","yol-swé tjou-sé-yo","Cho tôi chìa khóa","tcho toï tchia khwa"],
+[8,"エアコンが壊れています","é-a-konn ga ko-wa-ré-té i-mass","空调坏了","kong-tiao houaï le","에어컨이 안 돼요","é-o-kon-i ann dwè-yo","Máy lạnh không chạy","maï lagn khom tchaï"],
+[8,"お湯が出ません","o-you ga dé-ma-sén","没有热水","méï-yo je-chouéï","뜨거운 물이 안 나와요","tteu-go-oun mou-ri ann na-wa-yo","Không có nước nóng","khom ko nueuk nong"],
+[8,"タオルを替えてもらえますか？","ta-o-rou o ka-é-té mo-ra-é-mass-ka ?","能换毛巾吗？","neng houann mao-tjinn ma ?","수건 좀 바꿔 주세요","sou-gonn tjom pa-kkwo tjou-sé-yo","Đổi khăn giúp tôi được không?","doï khann zoup toï dueuk khom ?"],
+[8,"荷物を預けられますか？","ni-mo-tsou o a-zou-ké-ra-ré-mass-ka ?","可以寄存行李吗？","ke-yi tji-tsoun sing-li ma ?","짐 맡길 수 있어요?","tjim mat-kil sou i-sso-yo ?","Tôi gửi hành lý được không?","toï gueuï hagn li dueuk khom ?"],
+[8,"タクシーを呼んでもらえますか？","ta-kou-chi o yonn-dé mo-ra-é-mass-ka ?","能帮我叫出租车吗？","neng bang wo tiao tchou-tsou-tche ma ?","택시 불러 주세요","tèk-chi poul-lo tjou-sé-yo","Gọi taxi giúp tôi được không?","goï tak-si zoup toï dueuk khom ?"],
+[9,"この住所までお願いします","ko-no djou-cho ma-dé o-né-gaï chi-mass","请带我去这个地址","tching daï wo tchu tche-ge di-tche","이 주소로 가 주세요","i tjou-so-ro ka tjou-sé-yo","Chở tôi đến địa chỉ này","tcheu toï dén dia tchi naï"],
+[9,"…までいくらですか？","… ma-dé i-kou-ra dèss-ka ?","去…多少钱？","tchu … dwo-chao tchiénn ?","…까지 얼마예요?","…-kka-dji ol-ma-yé-yo ?","Đi … bao nhiêu tiền?","di … bao gnéou tiénn ?"],
+[9,"メーターを使ってください","mé-ta o tsou-kat-té kou-da-saï","请打表","tching da biao","미터기 켜 주세요","mi-to-gi kyo tjou-sé-yo","Bật đồng hồ tính tiền giúp tôi","beut dong ho tinn tiénn zoup toï"],
+[9,"ここで止めてください","ko-ko dé to-mé-té kou-da-saï","在这里停","tsaï tche-li ting","여기 세워 주세요","yo-gi sé-wo tjou-sé-yo","Dừng ở đây","zeung eu deï"],
+[9,"空港までお願いします","kou-ko ma-dé o-né-gaï chi-mass","请去机场","tching tchu tji-tchang","공항으로 가 주세요","kong-hang-eu-ro ka tjou-sé-yo","Ra sân bay","za seunn baï"],
+[9,"もっとゆっくりお願いします","mot-to youk-kou-ri o-né-gaï chi-mass","请开慢一点","tching kaï mann yi-diénn","천천히 가 주세요","tcheon-tcheon-hi ka tjou-sé-yo","Chạy chậm thôi","tchaï tcheum toï"],
+[9,"ここで待ってもらえますか？","ko-ko dé mat-té mo-ra-é-mass-ka ?","能在这里等我吗？","neng tsaï tche-li deung wo ma ?","여기서 기다려 주실래요?","yo-gi-so ki-da-ryo tjou-chil-lè-yo ?","Chờ tôi ở đây được không?","tcheu toï eu deï dueuk khom ?"],
+[9,"タクシー乗り場はどこですか？","ta-kou-chi no-ri-ba wa do-ko dèss-ka ?","出租车站在哪里？","tchou-tsou-tche tchann tsaï na-li ?","택시 승강장이 어디예요?","tèk-chi seung-gang-djang-i o-di-yé-yo ?","Bến taxi ở đâu?","bén tak-si eu deou ?"],
+[9,"おつりはいりません","o-tsou-ri wa i-ri-ma-sén","不用找了","bou-yong tchao le","잔돈은 괜찮아요","tjann-do-neun kwènn-tcha-na-yo","Không cần thối lại","khom keunn toï laï"],
+[9,"領収書をください","ryo-chou-cho o kou-da-saï","请给我收据","tching geï wo cho-tju","영수증 주세요","yong-sou-djeung tjou-sé-yo","Cho tôi hóa đơn","tcho toï hwa deunn"],
+[10,"駅はどこですか？","é-ki wa do-ko dèss-ka ?","火车站在哪里？","houo-tche-tchann tsaï na-li ?","기차역이 어디예요?","ki-tcha-yo-gi o-di-yé-yo ?","Ga tàu ở đâu?","ga taou eu deou ?"],
+[10,"バス停はどこですか？","ba-sou-téï wa do-ko dèss-ka ?","公交车站在哪里？","gong-tiao-tche-tchann tsaï na-li ?","버스 정류장이 어디예요?","bo-seu tjong-nyou-djang-i o-di-yé-yo ?","Trạm xe buýt ở đâu?","tcham sé bouït eu deou ?"],
+[10,"…までの切符を一枚ください","… ma-dé no kip-pou o i-tchi-maï kou-da-saï","一张去…的票","yi tchang tchu … de piao","… 가는 표 한 장 주세요","… ka-neun pyo hann djang tjou-sé-yo","Cho tôi một vé đi …","tcho toï mot vé di …"],
+[10,"片道","ka-ta-mi-tchi","单程","dann-tcheng","편도","pyonn-do","Vé một chiều","vé mot tchiéou"],
+[10,"往復","o-fou-kou","往返","wang-fann","왕복","wang-bok","Vé khứ hồi","vé kheu hoï"],
+[10,"次は何時に出ますか？","tsou-gui wa nann-dji ni dé-mass-ka ?","下一班几点出发？","sia yi bann tji diénn tchou-fa ?","다음 건 몇 시에 출발해요?","ta-eum gonn myot chi-é tchoul-ba-rè-yo ?","Chuyến sau mấy giờ chạy?","tchouyénn saou meuï zeu tchaï ?"],
+[10,"このバスは…に行きますか？","ko-no ba-sou wa … ni i-ki-mass-ka ?","这辆车去…吗？","tche liang tche tchu … ma ?","이 버스 …에 가요?","i bo-seu …-é ka-yo ?","Xe này đi … không?","sé naï di … khom ?"],
+[10,"何番線ですか？","nann-bann-sénn dèss-ka ?","几号站台？","tji hao tchann-taï ?","몇 번 플랫폼이에요?","myot bonn peul-lèt-pom-i-é-yo ?","Sân ga số mấy?","seunn ga so meuï ?"],
+[10,"どのくらいかかりますか？","do-no kou-raï ka-ka-ri-mass-ka ?","要多长时间？","yao dwo tchang che-tjiénn ?","얼마나 걸려요?","ol-ma-na kol-lyo-yo ?","Mất bao lâu?","meut bao leou ?"],
+[10,"着いたら教えてください","tsouï-ta-ra o-chi-é-té kou-da-saï","到了请告诉我","dao le tching gao-sou wo","도착하면 알려 주세요","to-tcha-ka-myonn al-lyo tjou-sé-yo","Đến nơi thì báo tôi nhé","dén neuï ti bao toï gné"],
+[10,"ここで降ります","ko-ko dé o-ri-mass","我在这里下车","wo tsaï tche-li sia tche","여기서 내려요","yo-gi-so nè-ryo-yo","Tôi xuống đây","toï souong deï"],
+[10,"電車は遅れていますか？","dénn-cha wa o-ku-ré-té i-mass-ka ?","火车晚点了吗？","houo-tche wann-diénn le ma ?","기차가 연착됐어요?","ki-tcha-ga yonn-tchak-dwè-sso-yo ?","Tàu có bị trễ không?","taou ko bi tché khom ?"],
+[10,"船は何時に出ますか？","fou-né wa nann-dji ni dé-mass-ka ?","船几点开？","tchouann tji diénn kaï ?","배는 몇 시에 출발해요?","pè-neun myot chi-é tchoul-ba-rè-yo ?","Tàu thủy mấy giờ chạy?","taou touï meuï zeu tchaï ?"],
+[11,"チェックインはどこですか？","tchék-kou inn wa do-ko dèss-ka ?","在哪里办登机？","tsaï na-li bann deng-tji ?","체크인은 어디서 해요?","tché-keu-i-neun o-di-so hè-yo ?","Quầy làm thủ tục ở đâu?","kweuï lam tou touk eu deou ?"],
+[11,"搭乗口","to-djo-gou-tchi","登机口","deng-tji-ko","탑승구","tap-seung-gou","Cửa lên máy bay","keua lén maï baï"],
+[11,"私の便は何時ですか？","wa-ta-chi no binn wa nann-dji dèss-ka ?","我的航班几点？","wo de hang-bann tji diénn ?","제 비행기 몇 시예요?","tjé pi-hèng-gi myot chi-yé-yo ?","Chuyến bay của tôi mấy giờ?","tchouyénn baï koua toï meuï zeu ?"],
+[11,"スーツケースがなくなりました","sou-tsou-ké-sou ga na-kou-na-ri-ma-chi-ta","我的行李丢了","wo de sing-li dio le","제 가방이 없어졌어요","tjé ka-bang-i op-so-djo-sso-yo","Vali của tôi bị mất","va-li koua toï bi meut"],
+[11,"観光客です","kann-ko-kya-kou dèss","我是游客","wo che yo-ke","관광객이에요","kwann-gwang-gè-gi-é-yo","Tôi là khách du lịch","toï la khak zou litch"],
+[11,"二週間滞在します","ni-chou-kann taï-zaï chi-mass","我待两个星期","wo daï liang ge sing-tchi","2주 동안 있어요","i-djou tong-ann i-sso-yo","Tôi ở hai tuần","toï eu haï touann"],
+[11,"パスポート","pa-sou-po-to","护照","hou-tchao","여권","yo-gwonn","Hộ chiếu","ho tchiéou"],
+[11,"税関","zéï-kann","海关","haï-gwann","세관","sé-gwann","Hải quan","haï kwann"],
+[11,"市内へのシャトルはありますか？","chi-naï é no cha-to-rou wa a-ri-mass-ka ?","有去市中心的班车吗？","yo tchu che-tchong-sinn de bann-tche ma ?","시내 가는 셔틀 있어요?","chi-nè ka-neun cho-teul i-sso-yo ?","Có xe đưa đón vào trung tâm không?","ko sé deua donn vaò tchoung teum khom ?"],
+[12,"車を借りる","kou-rou-ma o ka-ri-rou","租车","tsou tche","차를 빌리다","tcha-reul pil-li-da","Thuê xe hơi","tooé sé heuï"],
+[12,"スクーターを借りる","sou-kou-ta o ka-ri-rou","租摩托车","tsou mo-touo-tche","스쿠터를 빌리다","seu-kou-to-reul pil-li-da","Thuê xe máy","tooé sé maï"],
+[12,"一日いくらですか？","i-tchi-ni-tchi i-kou-ra dèss-ka ?","一天多少钱？","yi tiénn dwo-chao tchiénn ?","하루에 얼마예요?","ha-rou-é ol-ma-yé-yo ?","Một ngày bao nhiêu?","mot ngaï bao gnéou ?"],
+[12,"ヘルメット","hé-rou-mét-to","头盔","to-kouéï","헬멧","hél-mét","Mũ bảo hiểm","mou bao hiém"],
+[12,"ガソリンスタンド","ga-so-rinn sou-tann-do","加油站","tia-yo-tchann","주유소","tjou-you-so","Cây xăng","keï sang"],
+[12,"満タンでお願いします","mann-tann dé o-né-gaï chi-mass","请加满","tching tia mann","가득 넣어 주세요","ka-deuk no-o tjou-sé-yo","Đổ đầy bình","do deï binn"],
+[12,"パンクしました","pann-kou chi-ma-chi-ta","轮胎爆了","louenn-taï bao le","타이어가 펑크 났어요","ta-i-o-ga pong-keu na-sso-yo","Xe bị thủng lốp","sé bi toung lop"],
+[12,"車が動きません","kou-rou-ma ga ou-go-ki-ma-sén","车发动不了","tche fa-dong bou-liao","차 시동이 안 걸려요","tcha chi-dong-i ann kol-lyo-yo","Xe không nổ máy","sé khom no maï"],
+[12,"修理工場","chou-ri ko-djo","修车厂","sio tche tchang","정비소","tjong-bi-so","Tiệm sửa xe","tiém seua sé"],
+[12,"どこに駐車できますか？","do-ko ni tchou-cha dé-ki-mass-ka ?","在哪里可以停车？","tsaï na-li ke-yi ting-tche ?","어디에 주차할 수 있어요?","o-di-é tjou-tcha-hal sou i-sso-yo ?","Tôi đỗ xe ở đâu được?","toï do sé eu deou dueuk ?"],
+[12,"保証金は現金で払いたいです","ho-cho-kinn wa guénn-kinn dé ha-ra-i-taï dèss","我想付现金押金","wo siang fou siénn-tjinn ya-tjinn","보증금은 현금으로 할게요","po-djeung-geu-meun hyonn-geu-meu-ro hal-ké-yo","Tôi muốn đặt cọc bằng tiền mặt","toï mouonn dat kok bang tiénn mat"],
+[13,"いくらですか？","i-kou-ra dèss-ka ?","多少钱？","dwo-chao tchiénn ?","얼마예요?","ol-ma-yé-yo ?","Bao nhiêu tiền?","bao gnéou tiénn ?"],
+[13,"高すぎます","ta-ka-sou-gui-mass","太贵了","taï gouéï le","너무 비싸요","no-mou pi-ssa-yo","Đắt quá","dat kwa"],
+[13,"安くしてもらえますか？","ya-sou-kou chi-té mo-ra-é-mass-ka ?","能便宜一点吗？","neng piénn-yi yi-diénn ma ?","좀 깎아 주세요","tjom kka-kka tjou-sé-yo","Bớt cho tôi được không?","beut tcho toï dueuk khom ?"],
+[13,"見ているだけです","mi-té i-rou da-ké dèss","我只是看看","wo tche-che kann-kann","그냥 구경하는 거예요","keu-nyang kou-gyong-ha-neun go-yé-yo","Tôi chỉ xem thôi","toï tchi sém toï"],
+[13,"これをください","ko-ré o kou-da-saï","我要这个","wo yao tche-ge","이걸로 할게요","i-gol-lo hal-ké-yo","Tôi lấy cái này","toï leuï kaï naï"],
+[13,"二つください","fou-ta-tsou kou-da-saï","我要两个","wo yao liang ge","두 개 주세요","tou gè tjou-sé-yo","Tôi lấy hai cái","toï leuï haï kaï"],
+[13,"また後で来ます","ma-ta a-to dé ki-mass","我待会儿再来","wo daï-heur tsaï laï","나중에 다시 올게요","na-djoung-é ta-chi ol-ké-yo","Tôi sẽ quay lại sau","toï sé kwaï laï saou"],
+[13,"袋をください","fou-kou-ro o kou-da-saï","请给我一个袋子","tching geï wo yi ge daï-tse","봉투 주세요","pong-tou tjou-sé-yo","Cho tôi cái túi","tcho toï kaï touï"],
+[13,"営業中 / 閉店","éï-gyo-tchou / héï-ténn","营业 / 关门","ying-yé / gwann-menn","영업 중 / 영업 종료","yong-op tjoung / yong-op tjong-nyo","Mở cửa / đóng cửa","meu keua / dong keua"],
+[13,"何時に閉まりますか？","nann-dji ni chi-ma-ri-mass-ka ?","你们几点关门？","ni-menn tji diénn gwann-menn ?","몇 시에 닫아요?","myot chi-é ta-da-yo ?","Mấy giờ đóng cửa?","meuï zeu dong keua ?"],
+[13,"スーパー","sou-pa","超市","tchao-che","슈퍼마켓","chou-po-ma-két","Siêu thị","siéou ti"],
+[13,"市場","i-tchi-ba","市场","che-tchang","시장","chi-djang","Chợ","tcheu"],
+[14,"お土産","o-mi-ya-gué","纪念品","tji-niénn-pinn","기념품","ki-nyom-poum","Quà lưu niệm","kwa lieou niém"],
+[14,"試着できますか？","chi-tcha-kou dé-ki-mass-ka ?","可以试穿吗？","ke-yi che-tchouann ma ?","입어 봐도 돼요?","i-bo bwa-do dwè-yo ?","Tôi mặc thử được không?","toï mak teu dueuk khom ?"],
+[14,"小さすぎます","tchi-i-sa-sou-gui-mass","太小了","taï siao le","너무 작아요","no-mou tja-ga-yo","Nhỏ quá","gno kwa"],
+[14,"大きすぎます","o-ki-sou-gui-mass","太大了","taï da le","너무 커요","no-mou ko-yo","To quá","to kwa"],
+[14,"別のサイズはありますか？","bé-tsou no saï-zou wa a-ri-mass-ka ?","有别的尺码吗？","yo bié-de tche-ma ma ?","다른 사이즈 있어요?","ta-reun sa-i-djeu i-sso-yo ?","Có cỡ khác không?","ko keu khak khom ?"],
+[14,"別の色はありますか？","bé-tsou no i-ro wa a-ri-mass-ka ?","有别的颜色吗？","yo bié-de yénn-se ma ?","다른 색 있어요?","ta-reun sèk i-sso-yo ?","Có màu khác không?","ko maou khak khom ?"],
+[14,"手作りですか？","té-zou-kou-ri dèss-ka ?","是手工做的吗？","che cho-gong tsouo de ma ?","수제예요?","sou-djé-yé-yo ?","Đồ làm thủ công à?","do lam tou kom a ?"],
+[14,"Tシャツ","ti-chat-tsou","T恤","ti-sou","티셔츠","ti-cho-tcheu","Áo thun","ao toun"],
+[14,"靴","kou-tsou","鞋","sié","신발","chinn-bal","Giày","zaï"],
+[14,"サングラス","sann-gou-ra-sou","太阳镜","taï-yang-tjing","선글라스","sonn-geul-la-seu","Kính râm","kinn zeum"],
+[15,"赤","a-ka","红色","hong-se","빨간색","ppal-gann-sèk","Đỏ","do"],
+[15,"青","a-o","蓝色","lann-se","파란색","pa-rann-sèk","Xanh dương","sagn zueung"],
+[15,"緑","mi-do-ri","绿色","lu-se","초록색","tcho-rok-sèk","Xanh lá","sagn la"],
+[15,"黄色","ki-i-ro","黄色","houang-se","노란색","no-rann-sèk","Vàng","vang"],
+[15,"黒","kou-ro","黑色","héï-se","검은색","ko-meun-sèk","Đen","dén"],
+[15,"白","chi-ro","白色","baï-se","흰색","hinn-sèk","Trắng","tchang"],
+[15,"ピンク","pinn-kou","粉色","fenn-se","분홍색","pou-nong-sèk","Hồng","hong"],
+[15,"グレー","gou-ré","灰色","houeï-se","회색","hwé-sèk","Xám","sam"],
+[15,"S","é-sou","小号","siao-hao","작은 거","tja-geun go","Nhỏ","gno"],
+[15,"M","é-mou","中号","tchong-hao","중간 거","tjoung-gann go","Vừa","veua"],
+[15,"L","é-rou","大号","da-hao","큰 거","keun go","Lớn","leunn"],
+[16,"薬局はどこですか？","yak-kyo-kou wa do-ko dèss-ka ?","药店在哪里？","yao-diénn tsaï na-li ?","약국이 어디예요?","yak-kou-gi o-di-yé-yo ?","Nhà thuốc ở đâu?","gna touok eu deou ?"],
+[16,"医者が必要です","i-cha ga hi-tsou-yo dèss","我需要看医生","wo sou-yao kann yi-cheng","의사가 필요해요","eu-i-sa-ga pi-ryo-hè-yo","Tôi cần bác sĩ","toï keunn bak si"],
+[16,"熱があります","né-tsou ga a-ri-mass","我发烧了","wo fa-chao le","열이 나요","yo-ri na-yo","Tôi bị sốt","toï bi sot"],
+[16,"頭が痛いです","a-ta-ma ga i-taï dèss","我头疼","wo to téng","머리가 아파요","mo-ri-ga a-pa-yo","Tôi đau đầu","toï daou deou"],
+[16,"お腹が痛いです","o-na-ka ga i-taï dèss","我肚子疼","wo dou-tse téng","배가 아파요","pè-ga a-pa-yo","Tôi đau bụng","toï daou boung"],
+[16,"喉が痛いです","no-do ga i-taï dèss","我嗓子疼","wo sang-tse téng","목이 아파요","mo-gi a-pa-yo","Tôi đau họng","toï daou hong"],
+[16,"下痢をしています","gué-ri o chi-té i-mass","我拉肚子","wo la dou-tse","설사해요","sol-sa-hè-yo","Tôi bị tiêu chảy","toï bi tiéou tchaï"],
+[16,"吐きました","ha-ki-ma-chi-ta","我吐了","wo tou le","토했어요","to-hè-sso-yo","Tôi bị ói","toï bi oï"],
+[16,"日焼け","hi-ya-ké","晒伤","chaï-chang","햇볕 화상","hèt-byot hwa-sang","Cháy nắng","tchaï nang"],
+[16,"蚊に刺された","ka ni sa-sa-ré-ta","蚊子咬的包","wenn-tse yao de bao","모기 물린 데","mo-gi moul-linn dé","Muỗi đốt","mouoï dot"],
+[16,"絆創膏をください","bann-so-ko o kou-da-saï","请给我创可贴","tching geï wo tchouang-ke-tié","밴드 주세요","bènn-deu tjou-sé-yo","Cho tôi băng cá nhân","tcho toï bang ka gneunn"],
+[16,"病院はどこですか？","byo-inn wa do-ko dèss-ka ?","医院在哪里？","yi-yuann tsaï na-li ?","병원이 어디예요?","pyong-wonn-i o-di-yé-yo ?","Bệnh viện ở đâu?","bégn viénn eu deou ?"],
+[16,"旅行保険に入っています","ryo-ko ho-kénn ni haït-té i-mass","我有旅行保险","wo yo lu-sing bao-siénn","여행자 보험이 있어요","yo-hèng-dja po-hom-i i-sso-yo","Tôi có bảo hiểm du lịch","toï ko bao hiém zou litch"],
+[16,"糖尿病です","to-nyo-byo dèss","我有糖尿病","wo yo tang-niao-bing","당뇨병이 있어요","tang-nyo-byong-i i-sso-yo","Tôi bị tiểu đường","toï bi tiéou dueung"],
+[16,"…のアレルギーです","… no a-ré-rou-gui dèss","我对…过敏","wo dweï … gouo-minn","… 알레르기가 있어요","… al-lé-reu-gi-ga i-sso-yo","Tôi bị dị ứng với …","toï bi zi eung veuï …"],
+[17,"頭","a-ta-ma","头","to","머리","mo-ri","Đầu","deou"],
+[17,"お腹","o-na-ka","肚子","dou-tse","배","pè","Bụng","boung"],
+[17,"背中","sé-na-ka","背","béï","등","teung","Lưng","leung"],
+[17,"脚","a-chi","腿","toueï","다리","ta-ri","Chân","tcheunn"],
+[17,"腕","oudé","手臂","cho-bi","팔","pal","Tay","taï"],
+[17,"足","a-chi","脚","tiao","발","pal","Bàn chân","bann tcheunn"],
+[17,"手","té","手","cho","손","sonn","Bàn tay","bann taï"],
+[17,"目","mé","眼睛","yénn-tjing","눈","noun","Mắt","mat"],
+[17,"耳","mi-mi","耳朵","er-duo","귀","kwi","Tai","taï"],
+[17,"歯","ha","牙","ya","이","i","Răng","zang"],
+[17,"喉","no-do","喉咙","ho-long","목","mok","Họng","hong"],
+[17,"胸","mou-né","胸","siong","가슴","ka-seum","Ngực","ngeuk"],
+[17,"膝","hi-za","膝盖","si-gaï","무릎","mou-reup","Đầu gối","deou goï"],
+[17,"ここが痛いです","ko-ko ga i-taï dèss","这里疼","tche-li téng","여기가 아파요","yo-gi-ga a-pa-yo","Tôi đau chỗ này","toï daou tcho naï"],
+[17,"かゆいです","ka-yoï dèss","很痒","henn yang","가려워요","ka-ryo-wo-yo","Ngứa","ngeua"],
+[17,"めまいがします","mé-maï ga chi-mass","我头晕","wo to yunn","어지러워요","o-dji-ro-wo-yo","Tôi chóng mặt","toï tchong mat"],
+[17,"息が苦しいです","i-ki ga kou-rou-chi-i dèss","我呼吸困难","wo hou-si kounn-nann","숨쉬기가 힘들어요","soum-chwi-gi-ga him-deu-ro-yo","Tôi khó thở","toï kho teu"],
+[18,"助けて！","ta-sou-ké-té !","救命！","tjo-ming !","도와주세요!","to-wa-djou-sé-yo !","Cứu tôi với!","kieou toï veuï !"],
+[18,"緊急です！","kinn-kyou dèss !","紧急情况！","tjinn-tji tching-kwang !","응급 상황이에요!","eung-geup sang-hwang-i-é-yo !","Khẩn cấp!","kheunn keup !"],
+[18,"救急車を呼んで！","kyou-kyou-cha o yonn-dé !","叫救护车！","tiao tjo-hou-tche !","구급차 불러 주세요!","kou-geup-tcha poul-lo tjou-sé-yo !","Gọi xe cấp cứu!","goï sé keup kieou !"],
+[18,"警察を呼んで！","kéï-sa-tsou o yonn-dé !","报警！","bao-tjing !","경찰 불러 주세요!","kyong-tchal poul-lo tjou-sé-yo !","Gọi công an!","goï kom ann !"],
+[18,"息をしていません","i-ki o chi-té i-ma-sén","他 / 她没有呼吸了","ta méï-yo hou-si le","숨을 안 쉬어요","sou-meul ann chwi-o-yo","Người này không thở","ngueuï naï khom teu"],
+[18,"意識がありません","i-chi-ki ga a-ri-ma-sén","他 / 她昏倒了","ta houenn-dao le","의식을 잃었어요","eu-i-chi-geul i-ro-sso-yo","Người này bất tỉnh","ngueuï naï beut tinn"],
+[18,"ひどいアレルギー反応","hi-doï a-ré-rou-gui hann-no","严重过敏反应","yénn-tchong gouo-minn fann-ying","심한 알레르기 반응","chi-mann al-lé-reu-gi pa-neung","Dị ứng nặng","zi eung nang"],
+[18,"けが人がいます","ké-ga-ninn ga i-mass","有人受伤","yo jenn cho-chang","다친 사람이 있어요","ta-tchinn sa-ra-mi i-sso-yo","Có người bị thương","ko ngueuï bi tueung"],
+[18,"火事だ！","ka-dji da !","着火了！","tchao-houo le !","불이야!","pou-ri-ya !","Cháy!","tchaï !"],
+[18,"出血しています","chouk-két-sou chi-té i-mass","我在流血","wo tsaï lio-sué","피가 나요","pi-ga na-yo","Tôi bị chảy máu","toï bi tchaï maou"],
+[18,"病院に連れて行って","byo-inn ni tsou-ré-té it-té","送我去医院","song wo tchu yi-yuann","병원에 데려가 주세요","pyong-wo-né té-ryo-ga tjou-sé-yo","Đưa tôi đến bệnh viện","deua toï dén bégn viénn"],
+
+[19,"パスポートをなくしました","pa-sou-po-to o na-kou-chi-ma-chi-ta","我的护照丢了","wo de hou-tchao dio le","여권을 잃어버렸어요","yo-gwo-neul i-ro-bo-ryo-sso-yo","Tôi bị mất hộ chiếu","toï bi meut ho tchiéou"],
+[19,"携帯をなくしました","kéï-taï o na-kou-chi-ma-chi-ta","我的手机丢了","wo de cho-tji dio le","휴대폰을 잃어버렸어요","hyou-dè-po-neul i-ro-bo-ryo-sso-yo","Tôi bị mất điện thoại","toï bi meut diénn twaï"],
+[19,"財布を盗まれました","saï-fou o nou-sou-ma-ré-ma-chi-ta","我的钱包被偷了","wo de tchiénn-bao béï to le","지갑을 도둑맞았어요","tji-ga-beul to-doung-ma-dja-sso-yo","Tôi bị trộm ví","toï bi tchom vi"],
+[19,"バッグを盗まれました","bag-gou o nou-sou-ma-ré-ma-chi-ta","我的包被偷了","wo de bao béï to le","가방을 도둑맞았어요","ka-bang-eul to-doung-ma-dja-sso-yo","Tôi bị trộm túi","toï bi tchom touï"],
+[19,"警察署はどこですか？","kéï-sa-tsou-cho wa do-ko dèss-ka ?","派出所在哪里？","païtchou-souo tsaï na-li ?","경찰서가 어디예요?","kyong-tchal-so-ga o-di-yé-yo ?","Đồn công an ở đâu?","donn kom ann eu deou ?"],
+[19,"フランス大使館","fou-ran-sou taï-chi-kann","法国大使馆","fa-gouo da-che-gwann","프랑스 대사관","peu-rang-seu tè-sa-gwann","Đại sứ quán Pháp","daï seu kwann fap"],
+[19,"事故にあいました","dji-ko ni a-i-ma-chi-ta","我出了事故","wo tchou le che-gou","사고가 났어요","sa-go-ga na-sso-yo","Tôi bị tai nạn","toï bi taï nann"],
+[19,"放っておいて！","hot-té o-i-té !","别烦我！","bié fann wo !","저리 가세요!","tcho-ri ka-sé-yo !","Để tôi yên!","dé toï yénn !"],
+[19,"助けてもらえますか？","ta-sou-ké-té mo-ra-é-mass-ka ?","你能帮我吗？","ni neng bang wo ma ?","도와주실 수 있어요?","to-wa-djou-chil sou i-sso-yo ?","Bạn giúp tôi được không?","bann zoup toï dueuk khom ?"],
+[19,"この番号に電話してもらえますか？","ko-no bann-go ni dénn-wa chi-té mo-ra-é-mass-ka ?","能帮我打这个电话吗？","neng bang wo da tche-ge diénn-houa ma ?","이 번호로 전화해 주실래요?","i bonn-ho-ro tjonn-hwa-hè tjou-chil-lè-yo ?","Gọi số này giúp tôi được không?","goï so naï zoup toï dueuk khom ?"],
+[20,"結構です、何もいりません","kék-ko dèss, na-ni-mo i-ri-ma-sén","不用了，谢谢","bou-yong le, sié-sié","괜찮아요, 필요 없어요","kwènn-tcha-na-yo, pi-ryo op-so-yo","Không, cảm ơn, tôi không cần gì","khom, kam eun, toï khom keunn zi"],
+[20,"この値段に全部含まれていますか？","ko-no né-dann ni zénn-bou fou-kou-ma-ré-té i-mass-ka ?","这个价格全包吗？","tche-ge tia-ge tchuann bao ma ?","이 가격에 다 포함돼요?","i ka-gyo-gé ta po-ham-dwè-yo ?","Giá này đã bao gồm hết chưa?","za naï da bao gom hét tcheua ?"],
+[20,"もう払いました","mo ha-ra-i-ma-chi-ta","我已经付了","wo yi-tjing fou le","이미 냈어요","i-mi nè-sso-yo","Tôi trả rồi","toï tcha zoï"],
+[20,"約束と違います","ya-kou-so-kou to tchi-ga-i-mass","这不是我们说好的","tche bou-che wo-menn chouo hao de","약속한 거랑 달라요","yak-so-kann go-rang tal-la-yo","Không phải như đã thỏa thuận","khom faï gnu da twa touann"],
+[20,"領収書がほしいです","ryo-chou-cho ga ho-chi-i dèss","我要收据","wo yao cho-tju","영수증 주세요","yong-sou-djeung tjou-sé-yo","Tôi muốn hóa đơn","toï mouonn hwa deunn"],
+[20,"警察を呼びます","kéï-sa-tsou o yo-bi-mass","我要报警","wo yao bao-tjing","경찰 부를 거예요","kyong-tchal pou-reul go-yé-yo","Tôi sẽ gọi công an","toï sé goï kom ann"],
+[20,"正しい値段ではありません","ta-da-chi-i né-dann dé-wa a-ri-ma-sén","价格不对","tia-ge bou dweï","가격이 틀려요","ka-gyo-gi teul-lyo-yo","Giá không đúng","za khom doung"],
+[21,"Wi-Fiはありますか？","waï-faï wa a-ri-mass-ka ?","有Wi-Fi吗？","yo waï-faï ma ?","와이파이 있어요?","wa-i-pa-i i-sso-yo ?","Có wifi không?","ko waï-faï khom ?"],
+[21,"どこで充電できますか？","do-ko dé djou-dénn dé-ki-mass-ka ?","在哪里可以充电？","tsaï na-li ke-yi tchong-diénn ?","어디서 충전할 수 있어요?","o-di-so tchoung-djonn-hal sou i-sso-yo ?","Tôi sạc điện thoại ở đâu được?","toï sak diénn twaï eu deou dueuk ?"],
+[21,"SIMカードをください","chi-mou ka-do o kou-da-saï","我要一张SIM卡","wo yao yi tchang sim ka","유심 카드 주세요","you-chim ka-deu tjou-sé-yo","Cho tôi một sim điện thoại","tcho toï mot sim diénn twaï"],
+[21,"ATM","é-ti-é-mou","取款机","tchu-kouann-tji","현금인출기","hyonn-geum-inn-tchoul-gi","Cây ATM","keï a-té-mo"],
+[21,"ATMはどこですか？","é-ti-é-mou wa do-ko dèss-ka ?","取款机在哪里？","tchu-kouann-tji tsaï na-li ?","ATM이 어디예요?","é-i-ti-é-mi o-di-yé-yo ?","Cây ATM ở đâu?","keï a-té-mo eu deou ?"],
+[21,"両替所","ryo-ga-é-djo","外币兑换处","waï-bi dweï-houann tchou","환전소","hwann-djonn-so","Quầy đổi tiền","kweuï doï tiénn"],
+[21,"ユーロを両替したいです","you-ro o ryo-ga-é chi-taï dèss","我想换欧元","wo siang houann o-yuann","유로를 환전하고 싶어요","you-ro-reul hwann-djonn-ha-go chi-po-yo","Tôi muốn đổi euro","toï mouonn doï é-ou-ro"],
+[21,"おつりはありますか？","o-tsou-ri wa a-ri-mass-ka ?","有零钱吗？","yo ling-tchiénn ma ?","잔돈 있어요?","tjann-donn i-sso-yo ?","Có tiền lẻ không?","ko tiénn lé khom ?"],
+[21,"カードが使えません","ka-do ga tsou-ka-é-ma-sén","卡被拒了","ka béï tju le","카드가 안 돼요","ka-deu-ga ann dwè-yo","Thẻ bị từ chối","té bi teu tchoï"],
+[22,"ビーチはどこですか？","bi-tchi wa do-ko dèss-ka ?","海滩在哪里？","haï-tann tsaï na-li ?","해변이 어디예요?","hè-byo-ni o-di-yé-yo ?","Bãi biển ở đâu?","baï biénn eu deou ?"],
+[22,"ここで泳げますか？","ko-ko dé o-yo-gué-mass-ka ?","这里可以游泳吗？","tche-li ke-yi yo-yong ma ?","여기서 수영해도 돼요?","yo-gi-so sou-yong-hè-do dwè-yo ?","Ở đây bơi được không?","eu deï beuï dueuk khom ?"],
+[22,"海は危ないですか？","ou-mi wa a-bou-naï dèss-ka ?","海里危险吗？","haï-li weï-siénn ma ?","바다가 위험해요?","pa-da-ga wi-hom-hè-yo ?","Biển có nguy hiểm không?","biénn ko ngouï hiém khom ?"],
+[22,"クラゲはいますか？","kou-ra-gué wa i-mass-ka ?","有水母吗？","yo chouéï-mou ma ?","해파리 있어요?","hè-pa-ri i-sso-yo ?","Có sứa không?","ko seua khom ?"],
+[22,"パラソルを借りる","pa-ra-so-rou o ka-ri-rou","租遮阳伞","tsou tche-yang-sann","파라솔 빌리기","pa-ra-sol pil-li-gi","Thuê dù che nắng","tooé zou tché nang"],
+[22,"デッキチェア二つ","dék-ki tché-a fou-ta-tsou","两张躺椅","liang tchang tang-yi","선베드 두 개","sonn-bé-deu tou gè","Hai ghế nằm","haï gué nam"],
+[22,"マスクとシュノーケルを借りる","ma-sou-kou to chou-no-ké-rou o ka-ri-rou","租潜水镜和呼吸管","tsou tchiénn-chouéï-tjing hé hou-si-gwann","스노클 장비 빌리기","seu-no-keul tjang-bi pil-li-gi","Thuê kính và ống thở","tooé kinn va ong teu"],
+[22,"ダイビング","daï-binn-gou","潜水","tchiénn-chouéï","다이빙","ta-i-bing","Lặn biển","lann biénn"],
+[22,"ボートツアー","bo-to tsou-a","坐船游览","tsouo tchouann yo-lann","보트 투어","po-teu tou-o","Đi thuyền tham quan","di touyénn tam kwann"],
+[22,"夕日","you-hi","日落","re-louo","일몰","il-mol","Hoàng hôn","hwang honn"],
+[23,"入場料はいくらですか？","nyou-djo-ryo wa i-kou-ra dèss-ka ?","门票多少钱？","menn-piao dwo-chao tchiénn ?","입장료가 얼마예요?","ip-djang-nyo-ga ol-ma-yé-yo ?","Vé vào cửa bao nhiêu?","vé vaò keua bao gnéou ?"],
+[23,"何時に開きますか？","nann-dji ni a-ki-mass-ka ?","几点开门？","tji diénn kaï-menn ?","몇 시에 열어요?","myot chi-é yo-ro-yo ?","Mấy giờ mở cửa?","meuï zeu meu keua ?"],
+[23,"何時に閉まりますか？","nann-dji ni chi-ma-ri-mass-ka ?","几点关门？","tji diénn gwann-menn ?","몇 시에 닫아요?","myot chi-é ta-da-yo ?","Mấy giờ đóng cửa?","meuï zeu dong keua ?"],
+[23,"写真を撮ってもいいですか？","cha-chinn o tot-té mo i-i dèss-ka ?","可以拍照吗？","ke-yi paï-tchao ma ?","사진 찍어도 돼요?","sa-djinn tji-go-do dwè-yo ?","Chụp ảnh được không?","tchoup agn dueuk khom ?"],
+[23,"ガイドツアー","gaï-do tsou-a","导游讲解","dao-yo tjiang-tjié","가이드 투어","ka-i-deu tou-o","Tham quan có hướng dẫn","tam kwann ko hueung zeunn"],
+[23,"英語を話すガイド","éï-go o ha-na-sou gaï-do","会说英语的导游","houeï chouo ying-yu de dao-yo","영어 가이드","yong-o ka-i-deu","Hướng dẫn viên nói tiếng Anh","hueung zeunn viénn noï tiéng agn"],
+[23,"日帰りツアー","hi-ga-é-ri tsou-a","一日游","yi-re-yo","당일 여행","tang-il yo-hèng","Tour trong ngày","tour tchong ngaï"],
+[23,"何時に迎えに来ますか？","nann-dji ni mou-ka-é ni ki-mass-ka ?","几点来接我？","tji diénn laï tjié wo ?","몇 시에 데리러 와요?","myot chi-é té-ri-ro wa-yo ?","Mấy giờ đến đón tôi?","meuï zeu dén donn toï ?"],
+[23,"昼食は含まれていますか？","tchou-cho-kou wa fou-kou-ma-ré-té i-mass-ka ?","含午餐吗？","hann wou-tsann ma ?","점심 포함이에요?","tjom-chim po-ham-i-é-yo ?","Có bao gồm bữa trưa không?","ko bao gom beua tcheua khom ?"],
+[23,"博物館","ha-kou-bou-tsou-kann","博物馆","bo-wou-gwann","박물관","pang-moul-gwann","Bảo tàng","bao tang"],
+[23,"ハイキング","haï-kinn-gou","徒步","tou-bou","하이킹","ha-i-king","Đi bộ đường dài","di bo dueung zaï"],
+[23,"展望台","ténn-bo-daï","观景台","gwann-tjing-taï","전망대","tjonn-mang-dè","Điểm ngắm cảnh","diém ngam kagn"],
+[24,"よく冷えたビール","yo-kou hi-é-ta bi-rou","一瓶冰啤酒","yi ping bing pi-tjo","시원한 맥주","chi-wo-nann mèk-tjou","Một chai bia thật lạnh","mot tchaï bia teut lagn"],
+[24,"ハッピーアワーですか？","hap-pi a-wa dèss-ka ?","现在是欢乐时光吗？","siénn-tsaï che houann-le che-gwang ma ?","해피아워예요?","hè-pi-a-wo-yé-yo ?","Có giờ khuyến mãi không?","ko zeu khouyénn maï khom ?"],
+[24,"お酒は飲みません","o-sa-ké wa no-mi-ma-sén","我不喝酒","wo bou he tjo","술 안 마셔요","soul ann ma-cho-yo","Tôi không uống rượu","toï khom ouong zieou"],
+[24,"もう一杯お願いします","mo i-p-paï o-né-gaï chi-mass","再来一个","tsaï laï yi ge","하나 더 주세요","ha-na to tjou-sé-yo","Cho thêm một cái nữa","tcho tém mot kaï neua"],
+[24,"ライブ音楽","raï-bou onn-ga-kou","现场音乐","siénn-tchang yinn-yué","라이브 음악","ra-i-beu eu-mak","Nhạc sống","gnak song"],
+[24,"クラブ","kou-ra-bou","夜店","yé-diénn","클럽","keul-lop","Hộp đêm","hop dém"],
+[24,"踊りませんか？","o-do-ri-ma-sén-ka ?","一起跳舞吗？","yi-tchi tiao-wou ma ?","춤출래요?","tchoum-tchoul-lè-yo ?","Mình nhảy nhé?","minn gnaï gné ?"],
+[24,"このテーブルのお会計","ko-no té-bou-rou no o-kaï-kéï","这桌买单","tche tchouo maï-dann","이 테이블 계산이요","i té-i-beul kyé-sa-ni-yo","Tính tiền bàn này","tinn tiénn bann naï"],
+[25,"ジム","dji-mou","健身房","tjiénn-chenn-fang","헬스장","hél-seu-djang","Phòng tập gym","fong teup djim"],
+[25,"一回いくらですか？","ik-kaï i-kou-ra dèss-ka ?","练一次多少钱？","liénn yi tse dwo-chao tchiénn ?","한 번에 얼마예요?","hann bo-né ol-ma-yé-yo ?","Một buổi bao nhiêu?","mot bouoï bao gnéou ?"],
+[25,"一週間いくらですか？","is-chou-kann i-kou-ra dèss-ka ?","一周多少钱？","yi tcho dwo-chao tchiénn ?","일주일에 얼마예요?","il-tjou-i-ré ol-ma-yé-yo ?","Một tuần bao nhiêu?","mot touann bao gnéou ?"],
+[25,"初心者です","cho-chinn-cha dèss","我是初学者","wo che tchou-sué-tche","초보자예요","tcho-bo-dja-yé-yo","Tôi mới tập","toï meuï teup"],
+[25,"個人レッスン","ko-djinn rés-sonn","私教课","se-tjiao-ke","개인 레슨","kè-inn ré-seun","Học riêng","hok ziéng"],
+[25,"トレーニングは何時からですか？","to-ré-ninn-gou wa nann-dji ka-ra dèss-ka ?","训练几点开始？","sunn-liénn tji diénn kaï-che ?","훈련은 몇 시에 시작해요?","houl-lyo-neun myot chi-é chi-dja-kè-yo ?","Mấy giờ bắt đầu tập?","meuï zeu bat deou teup ?"],
+[25,"けがをしています","ké-ga o chi-té i-mass","我受伤了","wo cho-chang le","다쳤어요","ta-tcho-sso-yo","Tôi bị thương","toï bi tueung"],
+[25,"道具を借りられますか？","do-gou o ka-ri-ra-ré-mass-ka ?","可以租装备吗？","ke-yi tsou tchouang-béï ma ?","장비 빌릴 수 있어요?","tjang-bi pil-lil sou i-sso-yo ?","Tôi thuê dụng cụ được không?","toï tooé zoung kou dueuk khom ?"],
+[25,"更衣室","ko-i-chi-tsou","更衣室","geng-yi-che","탈의실","ta-ri-chil","Phòng thay đồ","fong taï do"],
+[25,"休憩","kyou-kéï","休息","sio-si","휴식","hyou-chik","Nghỉ giải lao","nghi zaï lao"],
+[26,"マッサージ","mas-sa-dji","按摩","ann-mo","마사지","ma-sa-dji","Mát-xa","mat-sa"],
+[26,"一時間いくらですか？","i-tchi-dji-kann i-kou-ra dèss-ka ?","一小时多少钱？","yi siao-che dwo-chao tchiénn ?","한 시간에 얼마예요?","hann chi-ga-né ol-ma-yé-yo ?","Một tiếng bao nhiêu?","mot tiéng bao gnéou ?"],
+[26,"もっと強く","mot-to tsou-yo-kou","重一点","tchong yi-diénn","더 세게요","to sé-gué-yo","Mạnh hơn","magn heunn"],
+[26,"もっと優しく","mot-to ya-sa-chi-kou","轻一点","tching yi-diénn","더 약하게요","to ya-ka-gué-yo","Nhẹ hơn","gné heunn"],
+[26,"痛いです","i-taï dèss","疼","téng","아파요","a-pa-yo","Đau quá","daou kwa"],
+[26,"ちょうどいいです","tcho-do i-i dèss","正好","tcheng-hao","딱 좋아요","ttak tjo-a-yo","Vừa lắm","veua lam"],
+[26,"足のマッサージ","a-chi no mas-sa-dji","足疗","dzou-liao","발 마사지","pal ma-sa-dji","Mát-xa chân","mat-sa tcheunn"],
+[26,"スパ","sou-pa","水疗","chouéï-liao","스파","seu-pa","Spa","spa"],
+[27,"コインランドリー","ko-inn rann-do-ri","洗衣店","si-yi-diénn","세탁소","sé-tak-so","Tiệm giặt ủi","tiém zat ouï"],
+[27,"一キロいくらですか？","i-tchi ki-ro i-kou-ra dèss-ka ?","一公斤多少钱？","yi gong-tjinn dwo-chao tchiénn ?","1킬로에 얼마예요?","il-kil-lo-é ol-ma-yé-yo ?","Một ký bao nhiêu?","mot ki bao gnéou ?"],
+[27,"いつできますか？","i-tsou dé-ki-mass-ka ?","什么时候好？","chénn-mo che-ho hao ?","언제 돼요?","onn-djé dwè-yo ?","Khi nào xong?","khi naò song ?"],
+[27,"美容院","bi-yo-inn","理发店","li-fa-diénn","미용실","mi-yong-chil","Tiệm cắt tóc","tiém kat tok"],
+[27,"もう少し短く","mo sou-ko-chi mi-dji-ka-kou","再短一点","tsaï douann yi-diénn","조금 더 짧게요","tjo-geum to tjjal-ké-yo","Ngắn hơn một chút","ngann heunn mot tchout"],
+[27,"郵便局","you-binn-kyo-kou","邮局","yo-tju","우체국","ou-tché-gouk","Bưu điện","bieou diénn"],
+[27,"トイレ","toï-ré","厕所","tse-souo","화장실","hwa-djang-chil","Nhà vệ sinh","gna vé sinn"],
+[27,"トイレはどこですか？","toï-ré wa do-ko dèss-ka ?","厕所在哪里？","tse-souo tsaï na-li ?","화장실이 어디예요?","hwa-djang-chi-ri o-di-yé-yo ?","Nhà vệ sinh ở đâu?","gna vé sinn eu deou ?"],
+[28,"ここに来るのは初めてです","ko-ko ni kou-rou no wa ha-dji-mé-té dèss","这是我第一次来这里","tche che wo di-yi-tse laï tche-li","여기 처음 왔어요","yo-gi tcho-eum wa-sso-yo","Đây là lần đầu tôi đến đây","deï la leunn deou toï dén deï"],
+[28,"あなたの国が大好きです","a-na-ta no kou-ni ga daï-sou-ki dèss","我很喜欢你们的国家","wo henn si-houann ni-menn de gouo-tjia","한국이 정말 좋아요","hann-gou-gi tjong-mal tjo-a-yo","Tôi rất thích đất nước của bạn","toï zeut titch deut nueuk koua bann"],
+[28,"とても親切ですね","to-té-mo chinn-sé-tsou dèss né","你人真好","ni jenn tchenn hao","정말 친절하세요","tjong-mal tchinn-djo-ra-sé-yo","Bạn tốt bụng quá","bann tot boung kwa"],
+[28,"一緒に写真を撮りませんか？","is-cho ni cha-chinn o to-ri-ma-sén-ka ?","可以一起拍张照吗？","ke-yi yi-tchi paï tchang tchao ma ?","같이 사진 찍을래요?","ka-tchi sa-djinn tji-geul-lè-yo ?","Mình chụp ảnh chung nhé?","minn tchoup agn tchoung gné ?"],
+[28,"写真を撮ってもらえますか？","cha-chinn o tot-té mo-ra-é-mass-ka ?","能帮我拍张照吗？","neng bang wo paï tchang tchao ma ?","사진 좀 찍어 주실래요?","sa-djinn tjom tji-go tjou-chil-lè-yo ?","Chụp giúp tôi một tấm được không?","tchoup zoup toï mot teum dueuk khom ?"],
+[28,"どちらの出身ですか？","do-tchi-ra no chous-chinn dèss-ka ?","你是哪里人？","ni che na-li jenn ?","어디에서 오셨어요?","o-di-é-so o-cho-sso-yo ?","Bạn từ đâu đến?","bann teu deou dén ?"],
+[28,"頑張って","gann-bat-té","祝你好运","tchou ni hao-yunn","행운을 빌어요","hèng-ou-neul pi-ro-yo","Chúc may mắn","tchouk maï mann"],
+[28,"良い旅を","yo-i ta-bi o","一路平安","yi-lou ping-ann","좋은 여행 되세요","tjo-eun yo-hèng dwé-sé-yo","Chúc thượng lộ bình an","tchouk tueung lo binn ann"],
+[28,"ここに座ってもいいですか？","ko-ko ni souat-té mo i-i dèss-ka ?","我可以坐这里吗？","wo ke-yi tsouo tche-li ma ?","여기 앉아도 돼요?","yo-gi ann-dja-do dwè-yo ?","Tôi ngồi đây được không?","toï ngoï deï dueuk khom ?"],
+[29,"夫","ot-to","丈夫","tchang-fou","남편","namm-pyonn","Chồng","tchong"],
+[29,"妻","tsou-ma","妻子","tchi-tse","아내","a-nè","Vợ","veu"],
+[29,"パートナー","pa-to-na","我的伴侣","wo de bann-lu","제 파트너","tjé pa-teu-no","Người yêu của tôi","ngueuï yéou koua toï"],
+[29,"友達","to-mo-da-tchi","朋友","peng-yo","친구","tchinn-gou","Bạn","bann"],
+[29,"子ども","ko-do-mo","孩子","haï-tse","아이","a-i","Con","konn"],
+[29,"二人です","fou-ta-ri dèss","我们两个人","wo-menn liang ge jenn","두 명이에요","tou myong-i-é-yo","Chúng tôi có hai người","tchoung toï ko haï ngueuï"],
+[29,"一人旅です","hi-to-ri ta-bi dèss","我一个人旅行","wo yi ge jenn lu-sing","혼자 여행해요","honn-dja yo-hèng-hè-yo","Tôi đi du lịch một mình","toï di zou litch mot minn"],
+[29,"結婚しています","kék-konn chi-té i-mass","我结婚了","wo tjié-houenn le","결혼했어요","kyo-ronn-hè-sso-yo","Tôi đã kết hôn","toï da két honn"],
+[29,"男性","dann-séï","男人","nann-jenn","남자","namm-dja","Đàn ông","dann om"],
+[29,"女性","djo-séï","女人","nu-jenn","여자","yo-dja","Phụ nữ","fou neu"],
+
+[30,"うれしいです","ou-ré-chi-i dèss","我很开心","wo henn kaï-sinn","기뻐요","ki-ppo-yo","Tôi vui","toï vouï"],
+[30,"疲れました","tsou-ka-ré-ma-chi-ta","我累了","wo léï le","피곤해요","pi-go-nè-yo","Tôi mệt","toï mét"],
+[30,"お腹がすきました","o-na-ka ga sou-ki-ma-chi-ta","我饿了","wo e le","배고파요","pè-go-pa-yo","Tôi đói","toï doï"],
+[30,"喉が渇きました","no-do ga ka-wa-ki-ma-chi-ta","我渴了","wo ke le","목말라요","mong-mal-la-yo","Tôi khát","toï khat"],
+[30,"暑いです","a-tsouï dèss","我很热","wo henn je","더워요","to-wo-yo","Tôi nóng","toï nong"],
+[30,"寒いです","sa-mouï dèss","我很冷","wo henn leng","추워요","tchou-wo-yo","Tôi lạnh","toï lagn"],
+[30,"怖いです","ko-waï dèss","我害怕","wo haï-pa","무서워요","mou-so-wo-yo","Tôi sợ","toï seu"],
+[30,"具合が悪いです","gou-aï ga wa-rouï dèss","我生病了","wo cheng-bing le","아파요","a-pa-yo","Tôi bị ốm","toï bi om"],
+[30,"急いでいます","i-so-i-dé i-mass","我赶时间","wo gann che-tjiénn","급해요","keu-pè-yo","Tôi đang vội","toï dang voï"],
+[30,"お腹いっぱいです","o-na-ka ip-paï dèss","我吃饱了","wo tche bao le","배불러요","pè-boul-lo-yo","Tôi no rồi","toï no zoï"],
+[31,"暑いですね","a-tsouï dèss né","天气很热","tiénn-tchi henn je","날씨가 더워요","nal-chi-ga to-wo-yo","Trời nóng","tcheuï nong"],
+[31,"寒いですね","sa-mouï dèss né","天气很冷","tiénn-tchi henn leng","날씨가 추워요","nal-chi-ga tchou-wo-yo","Trời lạnh","tcheuï lagn"],
+[31,"雨が降っています","a-mé ga fout-té i-mass","下雨了","sia yu le","비가 와요","pi-ga wa-yo","Trời mưa","tcheuï meua"],
+[31,"雨が降りますか？","a-mé ga fou-ri-mass-ka ?","会下雨吗？","houeï sia yu ma ?","비가 올까요?","pi-ga ol-kka-yo ?","Trời có mưa không?","tcheuï ko meua khom ?"],
+[31,"晴れています","ha-ré-té i-mass","出太阳了","tchou taï-yang le","해가 났어요","hè-ga na-sso-yo","Trời nắng","tcheuï nang"],
+[31,"嵐","a-ra-chi","暴风雨","bao-feng-yu","폭풍","pok-poung","Bão","bao"],
+[31,"傘","ka-sa","雨伞","yu-sann","우산","ou-sann","Ô","o"],
+[31,"日焼け止め","hi-ya-ké-do-mé","防晒霜","fang-chaï-chouang","선크림","sonn-keu-rim","Kem chống nắng","kém tchong nang"],
+[32,"今何時ですか？","i-ma nann-dji dèss-ka ?","现在几点？","siénn-tsaï tji diénn ?","지금 몇 시예요?","tji-geum myot chi-yé-yo ?","Mấy giờ rồi?","meuï zeu zoï ?"],
+[32,"今日","kyo","今天","tjinn-tiénn","오늘","o-neul","Hôm nay","hom naï"],
+[32,"明日","a-chi-ta","明天","ming-tiénn","내일","nè-il","Ngày mai","ngaï maï"],
+[32,"昨日","ki-no","昨天","tsouo-tiénn","어제","o-djé","Hôm qua","hom kwa"],
+[32,"明後日","a-sat-té","后天","ho-tiénn","모레","mo-ré","Ngày kia","ngaï kia"],
+[32,"今晩","komm-bann","今晚","tjinn-wann","오늘 밤","o-neul pam","Tối nay","toï naï"],
+[32,"朝","a-sa","早上","tsao-chang","아침에","a-tchi-mé","Buổi sáng","bouoï sang"],
+[32,"午後","go-go","下午","sia-wou","오후에","o-hou-é","Buổi chiều","bouoï tchiéou"],
+[32,"五分後","go-foun-go","五分钟后","wou fenn-tchong ho","5분 후에","o-boun hou-é","Năm phút nữa","nam fout neua"],
+[32,"一時間","i-tchi-dji-kann","一个小时","yi ge siao-che","한 시간","hann chi-gann","Một tiếng","mot tiéng"],
+[32,"月曜日","guét-sou-yo-bi","星期一","sing-tchi-yi","월요일","wo-ryo-il","Thứ hai","teu haï"],
+[32,"火曜日","ka-yo-bi","星期二","sing-tchi-er","화요일","hwa-yo-il","Thứ ba","teu ba"],
+[32,"水曜日","souï-yo-bi","星期三","sing-tchi-sann","수요일","sou-yo-il","Thứ tư","teu teu"],
+[32,"木曜日","mo-kou-yo-bi","星期四","sing-tchi-se","목요일","mo-gyo-il","Thứ năm","teu nam"],
+[32,"金曜日","kinn-yo-bi","星期五","sing-tchi-wou","금요일","keu-myo-il","Thứ sáu","teu saou"],
+[32,"土曜日","do-yo-bi","星期六","sing-tchi-lio","토요일","to-yo-il","Thứ bảy","teu baï"],
+[32,"日曜日","ni-tchi-yo-bi","星期天","sing-tchi-tiénn","일요일","i-ryo-il","Chủ nhật","tchou gneut"],
+[32,"週末","chou-ma-tsou","周末","tcho-mo","주말","tjou-mal","Cuối tuần","kouoï touann"],
+[33,"一月","i-tchi-ga-tsou","一月","yi-yué","1월","i-rwol","Tháng một","tang mot"],
+[33,"二月","ni-ga-tsou","二月","er-yué","2월","i-wol","Tháng hai","tang haï"],
+[33,"三月","sann-ga-tsou","三月","sann-yué","3월","sam-wol","Tháng ba","tang ba"],
+[33,"四月","chi-ga-tsou","四月","se-yué","4월","sa-wol","Tháng tư","tang teu"],
+[33,"五月","go-ga-tsou","五月","wou-yué","5월","o-wol","Tháng năm","tang nam"],
+[33,"六月","ro-kou-ga-tsou","六月","lio-yué","6월","you-wol","Tháng sáu","tang saou"],
+[33,"七月","chi-tchi-ga-tsou","七月","tchi-yué","7월","tchi-rwol","Tháng bảy","tang baï"],
+[33,"八月","ha-tchi-ga-tsou","八月","ba-yué","8월","pa-rwol","Tháng tám","tang tam"],
+[33,"九月","kou-ga-tsou","九月","tjo-yué","9월","kou-wol","Tháng chín","tang tchinn"],
+[33,"十月","djou-ga-tsou","十月","che-yué","10월","si-wol","Tháng mười","tang mueuï"],
+[33,"十一月","djou-i-tchi-ga-tsou","十一月","che-yi-yué","11월","si-bi-rwol","Tháng mười một","tang mueuï mot"],
+[33,"十二月","djou-ni-ga-tsou","十二月","che-er-yué","12월","si-bi-wol","Tháng mười hai","tang mueuï haï"],
+[34,"おいしい","o-i-chi-i","好吃","hao-tche","맛있어요","ma-si-sso-yo","Ngon","ngonn"],
+[34,"きれい","ki-ré-i","漂亮","piao-liang","예뻐요","yé-ppo-yo","Đẹp","dép"],
+[34,"清潔","séï-ké-tsou","干净","gann-tjing","깨끗해요","kkè-kkeu-tè-yo","Sạch","satch"],
+[34,"汚い","ki-ta-naï","脏","tsang","더러워요","to-ro-wo-yo","Bẩn","beunn"],
+[34,"熱い","a-tsouï","热","je","뜨거워요","tteu-go-wo-yo","Nóng","nong"],
+[34,"冷たい","tsou-mé-taï","冷","leng","차가워요","tcha-ga-wo-yo","Lạnh","lagn"],
+[34,"高い","ta-kaï","贵","gouéï","비싸요","pi-ssa-yo","Đắt","dat"],
+[34,"安い","ya-souï","便宜","piénn-yi","싸요","ssa-yo","Rẻ","zé"],
+[34,"簡単","kann-tann","容易","jong-yi","쉬워요","chwi-wo-yo","Dễ","zé"],
+[34,"難しい","mou-zou-ka-chi-i","难","nann","어려워요","o-ryo-wo-yo","Khó","kho"],
+[34,"速い","ha-yaï","快","kwaï","빨라요","ppal-la-yo","Nhanh","gnagn"],
+[34,"遅い","o-soï","慢","mann","느려요","neu-ryo-yo","Chậm","tcheum"],
+[34,"満員 / 満室","mann-inn / mann-chi-tsou","满了","mann le","꽉 찼어요","kkwak tcha-sso-yo","Đầy / hết chỗ","deï / hét tcho"],
+[34,"空いている","aï-té i-rou","空的","kong de","비어 있어요","pi-o i-sso-yo","Còn trống","konn tchong"],
+[35,"食べる","ta-bé-rou","吃","tche","먹다","mok-ta","Ăn","an"],
+[35,"飲む","no-mou","喝","he","마시다","ma-chi-da","Uống","ouong"],
+[35,"行く","i-kou","去","tchu","가다","ka-da","Đi","di"],
+[35,"来る","kou-rou","来","laï","오다","o-da","Đến","dén"],
+[35,"寝る","né-rou","睡觉","chouéï-tiao","자다","tja-da","Ngủ","ngou"],
+[35,"買う","ka-ou","买","maï","사다","sa-da","Mua","moua"],
+[35,"払う","ha-ra-ou","付钱","fou tchiénn","내다","nè-da","Trả tiền","tcha tiénn"],
+[35,"見る","mi-rou","看","kann","보다","po-da","Xem","sém"],
+[35,"待つ","ma-tsou","等","deung","기다리다","ki-da-ri-da","Chờ","tcheu"],
+[35,"手伝う","té-tsou-da-ou","帮助","bang-tchou","돕다","top-ta","Giúp","zoup"],
+[35,"話す","ha-na-sou","说","chouo","말하다","ma-ra-da","Nói","noï"],
+[35,"わかる","wa-ka-rou","明白","ming-baï","이해하다","i-hè-ha-da","Hiểu","hiéou"],
+[35,"好き","sou-ki","喜欢","si-houann","좋아하다","tjo-a-ha-da","Thích","titch"],
+[35,"ほしい","ho-chi-i","想要","siang-yao","원하다","wo-na-da","Muốn","mouonn"],
+[35,"予約する","yo-ya-kou sou-rou","预订","yu-ding","예약하다","yé-ya-ka-da","Đặt trước","dat tcheuk"],
+[35,"借りる","ka-ri-rou","租","tsou","빌리다","pil-li-da","Thuê","tooé"],
+[35,"開ける","a-ké-rou","打开","da-kaï","열다","yol-da","Mở","meu"],
+[35,"閉める","chi-mé-rou","关","gwann","닫다","tat-ta","Đóng","dong"],
+[36,"お会いできてうれしいです","o-aï dé-ki-té ou-ré-chi-i dèss","很高兴见到您","henn kao-sing tjiénn-dao ninn","만나서 반갑습니다","mann-na-so pan-gap-seum-ni-da","Rất hân hạnh được gặp anh chị","zeut heunn hagn dueuk gap agn tchi"],
+[36,"…さんと約束があります","… sann to ya-kou-so-kou ga a-ri-mass","我和…有约","wo hé … yo yué","…님과 약속이 있어요","…-nim-gwa yak-so-gi i-sso-yo","Tôi có hẹn với …","toï ko hén veuï …"],
+[36,"私たちのプロジェクトをご紹介します","wa-ta-chi-ta-tchi no pou-ro-djék-to o go-cho-kaï chi-mass","我来介绍一下我们的项目","wo laï tjié-chao yi-sia wo-menn de siang-mou","저희 프로젝트를 소개하겠습니다","tcho-hi peu-ro-djék-teu-reul so-gè-ha-gét-seum-ni-da","Tôi xin giới thiệu dự án của chúng tôi","toï sinn zeuï tiéou zeu ann koua tchoung toï"],
+[36,"私の名刺です","wa-ta-chi no méï-chi dèss","这是我的名片","tche che wo de ming-piénn","제 명함입니다","tjé myong-ham-im-ni-da","Đây là danh thiếp của tôi","deï la zagn tiép koua toï"],
+[36,"資料をメールで送ってもらえますか？","chi-ryo o mé-rou dé o-kout-té mo-ra-é-mass-ka ?","能把文件发到我邮箱吗？","neng ba wenn-tjiénn fa dao wo yo-siang ma ?","자료를 이메일로 보내 주시겠어요?","tja-ryo-reul i-mé-il-lo po-nè tjou-chi-gé-sso-yo ?","Gửi tài liệu qua email cho tôi được không?","gueuï taï liéou kwa i-méo tcho toï dueuk khom ?"],
+[36,"締め切りはいつですか？","chi-mé-ki-ri wa i-tsou dèss-ka ?","截止日期是什么时候？","tjié-tche re-tchi che chénn-mo che-ho ?","마감이 언제예요?","ma-ga-mi onn-djé-yé-yo ?","Hạn chót là khi nào?","hann tchot la khi naò ?"],
+[36,"会議を設定できますか？","kaï-gui o sét-téï dé-ki-mass-ka ?","我们可以约个会吗？","wo-menn ke-yi yué ge houeï ma ?","회의 일정을 잡을까요?","hwé-i il-djong-eul tja-beul-kka-yo ?","Chúng ta hẹn một cuộc họp nhé?","tchoung ta hén mot kouok hop gné ?"],
+[36,"明日また電話します","a-chi-ta ma-ta dénn-wa chi-mass","我明天给您回电话","wo ming-tiénn geï ninn houeï diénn-houa","내일 다시 전화드릴게요","nè-il ta-chi tjonn-hwa-deu-ril-ké-yo","Ngày mai tôi gọi lại","ngaï maï toï goï laï"],
+[36,"お時間をいただきありがとうございます","o-dji-kann o i-ta-da-ki a-ri-ga-to go-za-i-mass","谢谢您抽出时间","sié-sié ninn tcho-tchou che-tjiénn","시간 내 주셔서 감사합니다","chi-gann nè tjou-cho-so kam-sa-ham-ni-da","Cảm ơn anh chị đã dành thời gian","kam eun agn tchi da zagn teuï zann"],
+[36,"会議室","kaï-gui-chi-tsou","会议室","houeï-yi-che","회의실","hwé-i-chil","Phòng họp","fong hop"]
+];
+ALG[0].push('ピーナッツ','花生','땅콩','đậu phộng');ALG[1].push('魚介類','海鲜','해산물','hải sản');ALG[2].push('甲殻類','甲壳类','갑각류','giáp xác');ALG[3].push('魚','鱼','생선','cá');ALG[4].push('グルテン','麸质','글루텐','gluten');ALG[5].push('牛乳','牛奶','우유','sữa');ALG[6].push('卵','鸡蛋','달걀','trứng');
+/* Lot 3 : ajoute japonais, chinois, coréen, vietnamien (avec prononciation) */
+const VWP={};
+if(L3.length===U.length&&L3.every((r,i)=>r[0]===U[i][0])){L3.forEach((r,i)=>U[i].push(r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8]));Object.assign(VWC,{ja:8,zh:10,ko:12,vi:14});Object.assign(VWP,{ja:9,zh:11,ko:13,vi:15})}
+Object.assign(ALC,{ja:8,zh:9,ko:10,vi:11});
+CARD.ja={head:()=>'私はフランス人です。助けていただけますか？',alg:(f,x)=>'私は'+x+'のアレルギーがあります。料理に'+x+'を入れないでください。命に関わります。',hotel:'ホテル',blood:'血液型',meds:'服用中の薬',contact:'緊急連絡先',ins:'旅行保険',name:'名前'};
+CARD.zh={head:()=>'我是法国人。请问您能帮我吗？',alg:(f,x)=>'我对'+x+'过敏。请不要在我的食物里放'+x+'，这对我很危险。',hotel:'我的酒店',blood:'血型',meds:'正在服用的药',contact:'紧急联系人',ins:'旅行保险',name:'姓名'};
+CARD.ko={head:()=>'저는 프랑스 사람입니다. 도와주실 수 있나요?',alg:(f,x)=>'저는 '+x+' 알레르기가 있어요. 음식에 '+x+'을(를) 넣지 마세요. 저에게 위험해요.',hotel:'숙소',blood:'혈액형',meds:'복용 중인 약',contact:'비상 연락처',ins:'여행자 보험',name:'이름'};
+CARD.vi={head:()=>'Tôi là người Pháp. Bạn có thể giúp tôi không?',alg:(f,x)=>'Tôi bị dị ứng với: '+x+'. Xin đừng cho '+x+' vào món ăn của tôi, rất nguy hiểm cho tôi.',hotel:'Khách sạn của tôi',blood:'Nhóm máu',meds:'Thuốc đang dùng',contact:'Liên hệ khẩn cấp',ins:'Bảo hiểm du lịch',name:'Tên'};
 /* Les fiches universelles remplacent l'ancien contenu supplémentaire */
 VW.splice(0,VW.length,...U);
 VWG.splice(0,VWG.length,...UCAT.map((n,i)=>[n,U.filter(r=>r[0]===i)]));
@@ -1412,7 +1963,7 @@ const favs=()=>S.fav[S.lang]||(S.fav[S.lang]=[]);
 function item(k){const t=k[0],i=+k.slice(1);
  if(t==='p'){const r=P.ph[i];return r?{fr:FR[i][1][0],tr:r[0],pr:r[1],lab:C[FR[i][0]][0]}:null}
  if(t==='v'){if(S.lang!=='th')return null;const v=VOC[i];return v?{fr:v[1],tr:thx(v[2]),pr:thx(v[3]),lab:VC[v[0]]}:null}
- if(t==='w'){const c=VWC[S.lang],w=VW[i];return c&&w?{fr:w[1],tr:w[c],pr:'',lab:VWG[w[0]][0]}:null}
+ if(t==='w'){const c=VWC[S.lang],w=VW[i];return c&&w?{fr:w[1],tr:w[c],pr:VWP[S.lang]?w[VWP[S.lang]]:'',lab:VWG[w[0]][0]}:null}
  if(t==='m'){const m=mine()[i];return m?{fr:m[0],tr:m[1],pr:m[2]||'',lab:'Ma phrase'}:null}
  return null}
 
@@ -1456,7 +2007,7 @@ function render(){
   h+=out.length?`<p class="sec">Phrases prêtes qui correspondent</p>`+rows(out.map(x=>x[0])):'<p class="note">Pas de phrase prête : utilise « Traduire tout ».</p>';
  }else if(view===-1){
   h+=online()?`<button class="golive" id="goLive">Conversation en direct<small>Chacun parle dans sa langue · traduction et voix en direct</small></button>`:`<button class="golive off" disabled>Conversation en direct<small>Sans réseau : utilise les phrases prêtes et « Traduire tout »</small></button>`;
-  h+=`<div class="quick"><button class="qa" data-v="-2"><b>★</b>Favoris</button><button class="qb" data-v="-3"><b>↺</b>Récents</button><button class="qc" data-open="price"><b>฿</b>Prix</button><button class="qe" data-open="card"><b>▣</b>Ma carte</button><button class="qd" data-v="-4"><b>✎</b>Mes phrases</button><button class="qf" data-open="add"><b>＋</b>Ajouter</button></div>`;
+  h+=`<div class="quick"><button class="qa" data-v="-2"><b>★</b>Favoris</button><button class="qb" data-v="-3"><b>↺</b>Récents</button><button class="qc" data-open="price"><b>฿</b>Prix</button><button class="qe" data-open="card"><b>▣</b>Ma carte</button><button class="qd" data-v="-4"><b>✎</b>Mes phrases</button><button class="qf" data-open="add"><b>＋</b>Ajouter</button></div><p class="sec">Outils de voyage</p><div class="quick q2"><button class="qg" data-open="taxi"><b>🚕</b>Ramène-moi</button><button class="qh" data-open="pict"><b>👉</b>Pictos</button><button class="qi" data-open="pays"><b>🌍</b>Fiche pays</button><button class="qj" data-open="exp"><b>💰</b>Dépenses</button><button class="qc" data-open="price"><b>⚖</b>Marchander</button><button class="qe" data-open="sos"><b>🆘</b>Urgences</button><button class="qb" data-open="photo"><b>📷</b>Photo</button></div>`;
   if(!COL[S.lang]&&S.lang!=='th')h+='<p class="note">Hors ligne : 20 phrases essentielles dans cette langue, plus tes propres phrases.</p>';
   h+='<p class="sec">Rubriques</p><div class="grid">'+cats().map(([v,n,c],i)=>`<button class="tile" style="--c:${TINT[i%TINT.length]}" data-v="${v}">${esc(n)}<small>${c} phrase${c>1?'s':''}</small></button>`).join('')+'</div>';
  }else{
@@ -1471,7 +2022,7 @@ function render(){
 function go(v){view=v;$('q').value='';render();$('list').scrollTop=0}
 $('lang').innerHTML=LANGS.map(l=>`<option value="${l[0]}">${esc(l[1])}</option>`).join('');
 $('lang').value=L(S.lang)[0];
-$('lang').onchange=e=>{S.lang=e.target.value;save();head();go(-1)};
+$('lang').onchange=e=>{S.lang=e.target.value;fixCountry();save();head();go(-1)};
 $('q').oninput=render;
 $('qx').onclick=()=>{$('q').value='';render();$('q').focus()};
  $('list').onclick=e=>{
@@ -1510,17 +2061,19 @@ function thN(n){if(n===0)return[TD[0],TP[0]];let t='',p=[];const mil=Math.floor(
   else if(pos===0&&d===1&&n>=10){t+='เอ็ด';p.push('èt')}else{t+=TD[d]+TU[pos];p.push(TP[d]+(TUP[pos]?'-'+TUP[pos]:''))}}
  return[t,p.join(' ')]}
 const pv=()=>parseInt(String($('pN').value).replace(/\D/g,''),10);
-function priceText(){const v=pv();if(isNaN(v))return'';if(S.lang==='th')return thN(v)[0]+' บาท';const c=CUR[S.lang];return v+(c?' '+c[1]:'')}
-function priceUI(){const v=pv(),c=CUR[S.lang];
+function priceText(){const v=pv();if(isNaN(v))return'';if(S.lang==='th')return thN(v)[0]+' บาท';const c=curOf();return v+' '+(c?c[1]:'€')}
+function priceUI(){const v=pv(),c=curOf();
  if(isNaN(v)){$('pTh').textContent='';$('pThP').textContent=''}
  else if(S.lang==='th'){const r=thN(v);$('pTh').textContent=r[0]+' บาท';$('pThP').textContent=r[1]+' bat'}
- else{$('pTh').textContent=v.toLocaleString('fr-FR')+(c?' '+c[1]:'');$('pThP').textContent=''}
+ else{$('pTh').textContent=v.toLocaleString('fr-FR')+' '+(c?c[1]:'€');$('pThP').textContent=''}
  $('pConv').hidden=!c;if(!c)return;
- $('pRateL').textContent='1 € = combien de '+c[0]+' ?';$('pRate').placeholder=S.lang==='th'?'ex. 37':'taux du jour';
- if(document.activeElement!==$('pRate'))$('pRate').value=S.rates[S.lang]||'';
- const r=parseFloat(String($('pRate').value).replace(',','.'));$('pRes').textContent=!isNaN(v)&&r>0?'≈ '+(v/r).toLocaleString('fr-FR',{maximumFractionDigits:2})+' €':'—'}
+ const auto=S.fx&&S.fx.r&&S.fx.r[c[2]];
+ $('pRateL').textContent='1 € = combien de '+c[0]+' ?';$('pRate').placeholder=auto?'auto : '+fmt(auto,auto<10?3:0):'taux du jour';
+ $('pHint').textContent=auto?'Taux automatique du '+new Date(S.fx.t).toLocaleDateString('fr-FR')+'. Tu peux le remplacer par celui de ton bureau de change.':'Entre le taux du jour une fois : l’appli le retient. Il se mettra à jour tout seul avec internet.';
+ if(document.activeElement!==$('pRate'))$('pRate').value=S.rates[c[2]]||'';
+ const r=rateOf(c[2]);$('pRes').textContent=!isNaN(v)&&r>0?'≈ '+(v/r).toLocaleString('fr-FR',{maximumFractionDigits:2})+' €':'—'}
 $('pN').oninput=priceUI;
-$('pRate').oninput=()=>{S.rates[S.lang]=$('pRate').value;save();priceUI()};
+$('pRate').oninput=()=>{const c=curOf();if(c)S.rates[c[2]]=$('pRate').value;save();priceUI()};
 $('pSay').onclick=()=>say(priceText(),true);
 $('pShow').onclick=()=>{const t=priceText();if(!t)return;$('price').hidden=true;show({tr:t,pr:$('pThP').textContent,fr:pv()+''},null,false);openFull()};
 
@@ -1660,6 +2213,166 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
  while(size>15&&(el.scrollHeight>el.clientHeight+1||sp.scrollWidth>el.clientWidth+1)){size-=1;el.style.fontSize=size+'px'}el.__f=0}
  ['cT','cB'].forEach(id=>{const el=$(id);new MutationObserver(()=>{if(!el.__f)requestAnimationFrame(()=>fit(el))}).observe(el,{childList:true,characterData:true,subtree:true})});
  addEventListener('resize',()=>['cT','cB'].forEach(id=>fit($(id))))})();
+
+/* ===== v16 : outils de voyage, pour chaque pays ===== */
+const LI=['th','es','en','it','pt','pt-BR','de','nl','el','hr','tr','pl','cs','sv','ru','ar','hi','vi','id','ja','zh','ko'];
+const PICT=[
+['🚻','Toilettes','ห้องน้ำ|baño|toilet|bagno|casa de banho|banheiro|Toilette|wc|τουαλέτα|toalet|tuvalet|toaleta|záchod|toalett|туалет|حمّام|शौचालय|nhà vệ sinh|toilet|トイレ|厕所|화장실'],
+['💧','Eau potable','น้ำดื่ม|agua potable|drinking water|acqua potabile|água potável|água potável|Trinkwasser|drinkwater|πόσιμο νερό|pitka voda|içme suyu|woda pitna|pitná voda|dricksvatten|питьевая вода|ماء للشرب|पीने का पानी|nước uống|air minum|飲み水|饮用水|마실 물'],
+['🍽️','Restaurant','ร้านอาหาร|restaurante|restaurant|ristorante|restaurante|restaurante|Restaurant|restaurant|εστιατόριο|restoran|restoran|restauracja|restaurace|restaurang|ресторан|مطعم|रेस्टोरेंट|nhà hàng|restoran|レストラン|餐厅|식당'],
+['🌶️','Pas épicé','ไม่เผ็ด|sin picante|not spicy|non piccante|sem picante|sem pimenta|nicht scharf|niet pittig|όχι καυτερό|nije ljuto|acısız|nie ostre|nepálivé|inte starkt|не острое|بدون حار|तीखा नहीं|không cay|tidak pedas|辛くしないで|不要辣|안 맵게'],
+['🥦','Sans viande','ไม่ใส่เนื้อสัตว์|sin carne|no meat|senza carne|sem carne|sem carne|ohne Fleisch|zonder vlees|χωρίς κρέας|bez mesa|etsiz|bez mięsa|bez masa|utan kött|без мяса|بدون لحم|बिना मांस|không thịt|tanpa daging|肉なしで|不要肉|고기 빼고'],
+['🏥','Hôpital','โรงพยาบาล|hospital|hospital|ospedale|hospital|hospital|Krankenhaus|ziekenhuis|νοσοκομείο|bolnica|hastane|szpital|nemocnice|sjukhus|больница|مستشفى|अस्पताल|bệnh viện|rumah sakit|病院|医院|병원'],
+['💊','Pharmacie','ร้านขายยา|farmacia|pharmacy|farmacia|farmácia|farmácia|Apotheke|apotheek|φαρμακείο|ljekarna|eczane|apteka|lékárna|apotek|аптека|صيدلية|दवा की दुकान|nhà thuốc|apotek|薬局|药店|약국'],
+['👮','Police','ตำรวจ|policía|police|polizia|polícia|polícia|Polizei|politie|αστυνομία|policija|polis|policja|policie|polis|полиция|شرطة|पुलिस|cảnh sát|polisi|警察|警察|경찰'],
+['🆘','Aidez-moi','ช่วยหน่อย{p}|¿me puede ayudar?|can you help me?|può aiutarmi?|pode ajudar-me?|pode me ajudar?|können Sie mir helfen?|kunt u mij helpen?|μπορείτε να με βοηθήσετε;|možete li mi pomoći?|yardım eder misiniz?|proszę o pomoc|můžete mi pomoct?|kan du hjälpa mig?|помогите, пожалуйста|ممكن تساعدني؟|मेरी मदद कीजिए|giúp tôi với|bisa bantu saya?|助けてください|请帮帮我|도와주세요'],
+['🏧','Distributeur','ตู้เอทีเอ็ม|cajero automático|cash machine (ATM)|bancomat|multibanco|caixa eletrônico|Geldautomat|geldautomaat|ΑΤΜ|bankomat|bankamatik|bankomat|bankomat|uttagsautomat|банкомат|صراف آلي|एटीएम|cây ATM|ATM|ATM|取款机|현금인출기'],
+['💸','Trop cher','แพงเกินไป{p}|demasiado caro|too expensive|troppo caro|muito caro|caro demais|zu teuer|te duur|πολύ ακριβό|preskupo|çok pahalı|za drogo|moc drahé|för dyrt|слишком дорого|غالي جداً|बहुत महँगा|đắt quá|terlalu mahal|高すぎます|太贵了|너무 비싸요'],
+['❓','Combien ?','เท่าไหร่{q}|¿cuánto cuesta?|how much?|quanto costa?|quanto custa?|quanto custa?|wie viel kostet das?|hoeveel kost het?|πόσο κάνει;|koliko košta?|ne kadar?|ile kosztuje?|kolik to stojí?|vad kostar det?|сколько стоит?|بكم؟|कितने का है?|bao nhiêu tiền?|berapa harganya?|いくらですか？|多少钱？|얼마예요?'],
+['🚕','Taxi','แท็กซี่|taxi|taxi|taxi|táxi|táxi|Taxi|taxi|ταξί|taksi|taksi|taksówka|taxi|taxi|такси|تاكسي|टैक्सी|taxi|taksi|タクシー|出租车|택시'],
+['✋','Arrêtez ici','จอดตรงนี้{p}|pare aquí, por favor|stop here, please|si fermi qui, per favore|pare aqui, por favor|pare aqui, por favor|halten Sie bitte hier|stop hier, alstublieft|σταματήστε εδώ, παρακαλώ|stanite ovdje, molim|burada durun lütfen|proszę się tu zatrzymać|zastavte tady, prosím|stanna här, tack|остановите здесь, пожалуйста|قف هنا من فضلك|यहाँ रोकिए|dừng ở đây|berhenti di sini|ここで止めてください|在这里停|여기 세워 주세요'],
+['🚌','Bus','รถเมล์|autobús|bus|autobus|autocarro|ônibus|Bus|bus|λεωφορείο|autobus|otobüs|autobus|autobus|buss|автобус|حافلة|बस|xe buýt|bus|バス|公交车|버스'],
+['🚉','Gare','สถานีรถไฟ|estación de tren|train station|stazione|estação de comboios|estação de trem|Bahnhof|station|σιδηροδρομικός σταθμός|željeznički kolodvor|tren istasyonu|dworzec kolejowy|nádraží|järnvägsstation|вокзал|محطة القطار|रेलवे स्टेशन|ga tàu|stasiun kereta|駅|火车站|기차역'],
+['✈️','Aéroport','สนามบิน|aeropuerto|airport|aeroporto|aeroporto|aeroporto|Flughafen|vliegveld|αεροδρόμιο|zračna luka|havalimanı|lotnisko|letiště|flygplats|аэропорт|مطار|हवाई अड्डा|sân bay|bandara|空港|机场|공항'],
+['🏨','Hôtel','โรงแรม|hotel|hotel|albergo|hotel|hotel|Hotel|hotel|ξενοδοχείο|hotel|otel|hotel|hotel|hotell|гостиница|فندق|होटल|khách sạn|hotel|ホテル|酒店|호텔'],
+['🔌','Chargeur','ที่ชาร์จ|cargador|charger|caricabatterie|carregador|carregador|Ladegerät|oplader|φορτιστής|punjač|şarj aleti|ładowarka|nabíječka|laddare|зарядка|شاحن|चार्जर|sạc|pengisi daya|充電器|充电器|충전기'],
+['📶','Code Wi-Fi','รหัสไวไฟ|contraseña del wifi|Wi-Fi password|password del wifi|palavra-passe do wi-fi|senha do wi-fi|WLAN-Passwort|wifi-wachtwoord|κωδικός Wi-Fi|lozinka za wifi|Wi-Fi şifresi|hasło do wifi|heslo na wifi|wifi-lösenord|пароль от Wi-Fi|كلمة سر الواي فاي|वाई-फ़ाई पासवर्ड|mật khẩu wifi|kata sandi wifi|Wi-Fiのパスワード|Wi-Fi密码|와이파이 비밀번호'],
+['🙏','Merci','ขอบคุณ{p}|gracias|thank you|grazie|obrigado|obrigado|danke|dank u|ευχαριστώ|hvala|teşekkürler|dziękuję|děkuji|tack|спасибо|شكراً|धन्यवाद|cảm ơn|terima kasih|ありがとう|谢谢|감사합니다']];
+const TXP={
+taxi:'ช่วยไปส่งที่อยู่นี้หน่อย{p}|Lléveme a esta dirección, por favor.|Please take me to this address.|Mi porti a questo indirizzo, per favore.|Leve-me a esta morada, por favor.|Me leve para este endereço, por favor.|Bitte bringen Sie mich zu dieser Adresse.|Breng me naar dit adres, alstublieft.|Πηγαίνετέ με σε αυτή τη διεύθυνση, παρακαλώ.|Molim vas, odvezite me na ovu adresu.|Lütfen beni bu adrese götürün.|Proszę mnie zawieźć pod ten adres.|Odvezte mě prosím na tuto adresu.|Kan du köra mig till den här adressen, tack.|Отвезите меня, пожалуйста, по этому адресу.|من فضلك خذني إلى هذا العنوان.|कृपया मुझे इस पते पर ले चलिए।|Làm ơn chở tôi đến địa chỉ này.|Tolong antar saya ke alamat ini.|この住所までお願いします。|请带我去这个地址。|이 주소로 가 주세요.',
+offer:'X ได้ไหม{q}|Le ofrezco X.|I can pay X.|Posso pagare X.|Posso pagar X.|Posso pagar X.|Ich kann X zahlen.|Ik kan X betalen.|Μπορώ να πληρώσω X.|Mogu platiti X.|X verebilirim.|Mogę zapłacić X.|Můžu zaplatit X.|Jag kan betala X.|Я могу заплатить X.|أقدر أدفع X.|मैं X दे सकता हूँ।|Tôi trả X được không?|Saya bisa bayar X.|Xでどうですか？|X可以吗？|X 어때요?',
+disc:'ลดได้ไหม{q}|¿Me hace un descuento?|Can you give me a better price?|Mi fa uno sconto?|Faz-me um desconto?|Me faz um desconto?|Geht es etwas günstiger?|Kan het wat goedkoper?|Μπορείτε να μου κάνετε έκπτωση;|Možete li mi dati popust?|İndirim yapar mısınız?|Może być taniej?|Můžete mi dát slevu?|Kan du ge mig ett bättre pris?|Можно подешевле?|ممكن تنزل السعر؟|थोड़ा कम कीजिए।|Bớt cho tôi được không?|Boleh kurang?|少し安くなりますか？|能便宜一点吗？|좀 깎아 주세요.'};
+/* pays : id, drapeau, nom, langue, devise, nom devise, mot devise, fuseau, urgences, prise, conduite, pourboire, indicatif, codes, arnaques */
+const PAYS=[
+['th','🇹🇭','Thaïlande','th','THB','bahts','บาท','Asia/Bangkok',[['Police touristique (parle anglais)','1155'],['Police','191'],['Ambulance','1669'],['Pompiers','199']],'A, B, C, O · 220 V','à gauche','pas obligatoire : arrondis ou laisse 20 à 100 ฿','+66',['Salue avec le wai : mains jointes devant la poitrine, léger salut de la tête.','Ne touche jamais la tête de quelqu’un et ne pointe pas tes pieds vers une personne ou un bouddha.','Au temple : épaules et genoux couverts, chaussures enlevées.','Ne critique jamais la famille royale : c’est puni par la loi.','Garde ton calme : hausser le ton fait perdre la face.'],['« Le Grand Palais est fermé aujourd’hui » : c’est faux, on veut t’emmener en tuk-tuk vers des boutiques.','Taxi sans compteur : demande « meter » ou fixe le prix avant de monter.','Location de scooter ou de jet-ski : photographie l’engin avant de partir.']],
+['es','🇪🇸','Espagne','es','EUR','euros','euros','Europe/Madrid',[['Urgences','112'],['Police nationale','091']],'C, F · 230 V (comme en France)','à droite','facultatif : 5 à 10 % si le service t’a plu','+34',['On déjeune vers 14 h et on dîne tard, souvent après 21 h.','Deux bises pour se saluer entre amis.','Beaucoup de petits commerces ferment l’après-midi.'],['Pickpockets sur les Ramblas, dans le métro et les lieux touristiques.','Branche de romarin ou fausse pétition « offerte » puis argent réclamé.']],
+['mx','🇲🇽','Mexique','es','MXN','pesos','pesos','America/Mexico_City',[['Urgences','911']],'A, B · 127 V (adaptateur et vérifie ton chargeur)','à droite','10 à 15 % au restaurant','+52',['Ne bois pas l’eau du robinet.','Vouvoie (« usted ») les personnes que tu ne connais pas.','Préfère les taxis appelés ou les applis aux taxis de rue.'],['Distributeur isolé : clonage de carte, retire dans une banque.','Taxi sans prix convenu avant le départ.']],
+['pe','🇵🇪','Pérou','es','PEN','soles','soles','America/Lima',[['Police','105'],['Ambulance (SAMU)','106'],['Pompiers','116']],'A, C · 220 V','à droite','environ 10 % au restaurant','+51',['Altitude (Cusco, lac Titicaca) : monte progressivement et bois beaucoup.','Demande avant de photographier quelqu’un.','Ne bois pas l’eau du robinet.'],['Faux billets : vérifie les soles qu’on te rend.','Taxis non officiels à l’aéroport et le soir.']],
+['ar','🇦🇷','Argentine','es','ARS','pesos','pesos','America/Argentina/Buenos_Aires',[['Urgences','911'],['Ambulance (selon la province)','107'],['Pompiers','100']],'C, I · 220 V','à droite','environ 10 % au restaurant','+54',['On dîne très tard, souvent après 21 h 30.','Une seule bise, même entre hommes.','Le maté se partage : on ne dit « merci » que quand on n’en veut plus.'],['Faux billets glissés dans la monnaie rendue.','Taux de change très variables : compare avant de changer.']],
+['co','🇨🇴','Colombie','es','COP','pesos','pesos','America/Bogota',[['Urgences','123']],'A, B · 110 V (vérifie ton chargeur)','à droite','10 % souvent proposé sur l’addition (« propina voluntaria »)','+57',['« No dar papaya » : n’exhibe ni téléphone ni bijoux.','Utilise des taxis appelés ou des applis le soir.'],['Faux policiers qui veulent « vérifier » tes billets.','Boisson droguée offerte par des inconnus : ne l’accepte pas.']],
+['gb','🇬🇧','Royaume-Uni','en','GBP','livres','pounds','Europe/London',[['Urgences','999'],['Urgences (aussi)','112']],'G · 230 V (adaptateur obligatoire)','à gauche','10 à 12,5 %, souvent déjà sur l’addition','+44',['On fait la queue, toujours.','En traversant, regarde d’abord à droite.','Au pub, on commande et on paie au comptoir.'],['Bonneteau et jeux de rue à Londres : c’est truqué.','Pickpockets dans le métro et les foules.']],
+['us','🇺🇸','États-Unis','en','USD','dollars','dollars','America/New_York',[['Urgences','911']],'A, B · 120 V (adaptateur et vérifie ton chargeur)','à droite','18 à 20 % au restaurant, attendu','+1',['Les prix sont affichés hors taxes : la taxe s’ajoute à la caisse.','Alcool interdit avant 21 ans : on te demandera une pièce d’identité.','Plusieurs fuseaux horaires : l’heure indiquée est celle de New York.'],['Faux agents de stationnement ou « dons » insistants à Times Square.','Location de voiture : vérifie l’assurance déjà incluse.']],
+['ca','🇨🇦','Canada','en','CAD','dollars canadiens','dollars','America/Toronto',[['Urgences','911']],'A, B · 120 V (adaptateur et vérifie ton chargeur)','à droite','15 à 20 % au restaurant','+1',['Au Québec, on parle français : profites-en.','Les prix sont affichés hors taxes.','Plusieurs fuseaux horaires : l’heure indiquée est celle de Toronto et Montréal.'],['Faux sites de visa électronique (AVE) : passe par le site officiel du gouvernement.']],
+['au','🇦🇺','Australie','en','AUD','dollars australiens','dollars','Australia/Sydney',[['Urgences','000'],['Depuis un mobile','112']],'I · 230 V','à gauche','pas obligatoire','+61',['Soleil très fort : crème, chapeau, lunettes.','Baigne-toi entre les drapeaux rouge et jaune surveillés.','Plusieurs fuseaux horaires : l’heure indiquée est celle de Sydney.'],['Faux sites de visa électronique : passe par le site officiel.']],
+['ie','🇮🇪','Irlande','en','EUR','euros','euros','Europe/Dublin',[['Urgences','112'],['Urgences (aussi)','999']],'G · 230 V (adaptateur obligatoire)','à gauche','environ 10 % au restaurant','+353',['Au pub, chacun paie sa tournée à son tour (« round »).','En traversant, regarde d’abord à droite.'],['Pickpockets à Temple Bar et dans les foules.']],
+['ph','🇵🇭','Philippines','en','PHP','pesos','pesos','Asia/Manila',[['Urgences','911']],'A, B, C · 220 V','à droite','environ 10 % si pas inclus','+63',['Le « po » ajouté aux phrases marque le respect.','Les Philippins parlent très bien anglais.'],['Changeurs qui escamotent des billets : recompte devant eux.']],
+['sg','🇸🇬','Singapour','en','SGD','dollars de Singapour','dollars','Asia/Singapore',[['Police','999'],['Ambulance et pompiers','995']],'G · 230 V (adaptateur obligatoire)','à gauche','pas de pourboire : le service est compté','+65',['Amendes élevées : pas de chewing-gum importé, ne mange pas dans le métro, ne jette rien.','Sur la place réservée par un paquet de mouchoirs au food court, ne t’assieds pas.'],['Boutiques d’électronique qui gonflent le prix à la caisse (Sim Lim Square).']],
+['it','🇮🇹','Italie','it','EUR','euros','euros','Europe/Rome',[['Urgences','112']],'C, F, L · 230 V','à droite','facultatif : le « coperto » est déjà compté','+39',['Le cappuccino se boit le matin.','Au bar, un café au comptoir coûte moins cher qu’à table.','ZTL : zones interdites aux voitures dans les centres, amendes automatiques.'],['Bracelet « offert » noué au poignet puis argent réclamé.','Faux centurions qui font payer la photo près du Colisée.']],
+['pt','🇵🇹','Portugal','pt','EUR','euros','euros','Europe/Lisbon',[['Urgences','112']],'C, F · 230 V (comme en France)','à droite','5 à 10 % si le service t’a plu','+351',['Le pain, les olives et le fromage posés sur la table sont payants si tu y touches.','On dîne vers 20 h.'],['Vendeurs de « drogue » à Lisbonne (Baixa) : c’est du laurier, ignore-les.','Pickpockets dans le tram 28.']],
+['br','🇧🇷','Brésil','pt-BR','BRL','reais','reais','America/Sao_Paulo',[['Police','190'],['Ambulance','192'],['Pompiers','193']],'N, C · 127 ou 220 V selon la ville','à droite','10 % souvent déjà sur l’addition','+55',['N’exhibe pas ton téléphone dans la rue.','Le geste « OK » avec les doigts est vulgaire.','Plusieurs fuseaux horaires : l’heure indiquée est celle de São Paulo et Rio.'],['Carte bancaire : ne la quitte pas des yeux au paiement.','Plage : ne laisse rien sans surveillance.']],
+['de','🇩🇪','Allemagne','de','EUR','euros','euros','Europe/Berlin',[['Urgences','112'],['Police','110']],'C, F · 230 V (comme en France)','à droite','arrondis ou 5 à 10 %, en le disant au serveur','+49',['La ponctualité compte beaucoup.','Les espèces restent très utilisées.','Ne traverse pas au rouge, même sans voiture.','Le dimanche, presque tout est fermé.'],['Faux contrôleurs dans les transports : demande la carte officielle.']],
+['at','🇦🇹','Autriche','de','EUR','euros','euros','Europe/Vienna',[['Urgences','112'],['Police','133'],['Ambulance','144']],'C, F · 230 V (comme en France)','à droite','arrondis ou 5 à 10 %','+43',['On salue avec « Grüß Gott ».','Le dimanche, les magasins sont fermés.'],['Vendeurs de faux billets de concert déguisés en Mozart à Vienne.']],
+['ch','🇨🇭','Suisse','de','CHF','francs suisses','Franken','Europe/Zurich',[['Urgences','112'],['Police','117'],['Ambulance','144']],'J (et C) · 230 V','à droite','service compris : arrondis si tu veux','+41',['On parle allemand, français ou italien selon la région.','La vignette est obligatoire sur l’autoroute.'],['Change en euros aux distributeurs : refuse, paie en francs suisses.']],
+['nl','🇳🇱','Pays-Bas','nl','EUR','euros','euros','Europe/Amsterdam',[['Urgences','112']],'C, F · 230 V (comme en France)','à droite','facultatif : 5 à 10 %','+31',['Ne marche jamais sur les pistes cyclables.','Beaucoup d’endroits n’acceptent que la carte.'],['Vols de vélos : cadenasse-le toujours.','Faux policiers qui demandent à voir ton portefeuille.']],
+['gr','🇬🇷','Grèce','el','EUR','euros','euros','Europe/Athens',[['Urgences','112'],['Police touristique','1571'],['Ambulance','166']],'C, F · 230 V (comme en France)','à droite','5 à 10 %','+30',['Main ouverte paume vers quelqu’un : c’est une insulte.','Papier toilette à la poubelle, pas dans la cuvette.','Monastères : jambes et épaules couvertes.'],['Bar où une inconnue t’invite à boire : addition énorme (Athènes).']],
+['hr','🇭🇷','Croatie','hr','EUR','euros','euros','Europe/Zagreb',[['Urgences','112']],'C, F · 230 V (comme en France)','à droite','environ 10 %','+385',['Torse nu ou maillot de bain interdits en ville dans certaines villes (Split, Dubrovnik).'],['Restaurants de bord de mer qui facturent le poisson au poids : demande le prix avant.']],
+['tr','🇹🇷','Turquie','tr','TRY','livres turques','lira','Europe/Istanbul',[['Urgences','112']],'C, F · 230 V (comme en France)','à droite','5 à 10 %','+90',['Mosquée : chaussures enlevées, jambes couvertes, foulard pour les femmes.','Le thé offert se refuse poliment si tu ne veux rien acheter.'],['Inconnu sympathique qui t’emmène dans un bar : addition énorme (Istanbul).','Cireur qui « laisse tomber » sa brosse puis réclame de l’argent.']],
+['pl','🇵🇱','Pologne','pl','PLN','zlotys','złotych','Europe/Warsaw',[['Urgences','112']],'C, E · 230 V (comme en France)','à droite','environ 10 %','+48',['Dire « dziękuję » en tendant l’argent veut dire « gardez la monnaie ».'],['Taxis non officiels à l’aéroport et à la gare.','Bureaux de change à mauvais taux : compare.']],
+['cz','🇨🇿','Tchéquie','cs','CZK','couronnes','korun','Europe/Prague',[['Urgences','112'],['Ambulance','155'],['Police','158']],'E · 230 V (comme en France)','à droite','environ 10 %','+420',['Dans les tramways, valide ton billet dès la montée.'],['Bureau de change « 0 % de commission » avec un taux catastrophique.','Distributeurs qui proposent de convertir en euros : refuse, garde les couronnes.']],
+['se','🇸🇪','Suède','sv','SEK','couronnes','kronor','Europe/Stockholm',[['Urgences','112']],'C, F · 230 V (comme en France)','à droite','service compris : arrondis si tu veux','+46',['Presque tout se paie par carte, certains endroits refusent les espèces.','On enlève ses chaussures en entrant chez quelqu’un.'],['Peu d’arnaques : méfie-toi surtout des pickpockets en ville.']],
+['ru','🇷🇺','Russie','ru','RUB','roubles','рублей','Europe/Moscow',[['Urgences','112']],'C, F · 220 V (comme en France)','à droite','environ 10 %','+7',['Les cartes bancaires étrangères ne fonctionnent généralement pas : prévois des espèces.','Vérifie les conseils aux voyageurs avant tout départ.'],['Faux taxis à l’aéroport : utilise une appli.']],
+['ma','🇲🇦','Maroc','ar','MAD','dirhams','دراهم','Africa/Casablanca',[['Police (en ville)','19'],['Police depuis un mobile','112'],['Pompiers et ambulance','15'],['Gendarmerie (hors des villes)','177']],'C, E · 220 V (comme en France)','à droite','environ 10 %, et petites pièces pour les services','+212',['On parle souvent français.','Mange et donne avec la main droite.','Pendant le ramadan, évite de manger et boire en public le jour.'],['« La médina est fermée » ou « je t’emmène » : faux guides qui t’emmènent chez des commerçants.','Tannerie « gratuite » qui finit par une boutique.','Tout se négocie : commence vers la moitié du prix annoncé.']],
+['eg','🇪🇬','Égypte','ar','EGP','livres égyptiennes','جنيه','Africa/Cairo',[['Police','122'],['Ambulance','123'],['Pompiers','180'],['Police touristique','126']],'C, F · 220 V (comme en France)','à droite','le bakchich est attendu partout : garde des petites coupures','+20',['Tenue couverte (épaules, genoux) hors des plages d’hôtel.','Mange et donne avec la main droite.'],['Balade à dos de chameau aux pyramides : le prix pour redescendre est multiplié.','« Guide » qui te fait entrer gratuitement puis réclame un pourboire.']],
+['ae','🇦🇪','Émirats arabes unis','ar','AED','dirhams','درهم','Asia/Dubai',[['Police','999'],['Ambulance','998'],['Pompiers','997']],'G · 230 V (adaptateur obligatoire)','à droite','10 à 15 % si pas inclus','+971',['Tenue couverte hors de la plage et de la piscine.','Pas d’alcool ni de gestes affectueux en public.','Photographier des gens sans accord est interdit.'],['Faux sites de réservation de safari dans le désert : réserve par l’hôtel.']],
+['jo','🇯🇴','Jordanie','ar','JOD','dinars','دينار','Asia/Amman',[['Urgences','911']],'C, D, F, G, J · 230 V','à droite','environ 10 %','+962',['L’hospitalité est sacrée : accepter un thé est poli.','Tenue couverte en dehors des sites touristiques.'],['Guides non officiels à Pétra : prends ceux du centre des visiteurs.']],
+['in','🇮🇳','Inde','hi','INR','roupies','रुपये','Asia/Kolkata',[['Urgences','112'],['Ambulance','108']],'C, D, M · 230 V','à gauche','environ 10 %','+91',['Mange et donne avec la main droite.','Chaussures enlevées dans les temples et chez les gens.','Ne bois que de l’eau en bouteille scellée.'],['« Ton hôtel a fermé » ou « a brûlé » : le chauffeur veut t’emmener ailleurs.','Faux offices de tourisme près des gares (Delhi).']],
+['vn','🇻🇳','Vietnam','vi','VND','dôngs','đồng','Asia/Ho_Chi_Minh',[['Police','113'],['Pompiers','114'],['Ambulance','115']],'A, C · 220 V','à droite','pas obligatoire, apprécié','+84',['Ne garde pas les mains sur les hanches en parlant.','Retire tes chaussures en entrant chez quelqu’un.'],['Billets de 10 000 et 100 000, ou 20 000 et 500 000, se ressemblent : vérifie.','Cyclo-pousse dont le prix devient « par personne » à l’arrivée.']],
+['idn','🇮🇩','Indonésie','id','IDR','roupies','rupiah','Asia/Makassar',[['Urgences','112'],['Police','110'],['Ambulance','118']],'C, F · 230 V (comme en France)','à gauche','5 à 10 %','+62',['Temples balinais : sarong et ceinture obligatoires.','Mange et donne avec la main droite.','L’heure indiquée est celle de Bali.'],['Changeurs qui escamotent des billets : recompte devant eux et préfère les distributeurs.']],
+['jp','🇯🇵','Japon','ja','JPY','yens','円','Asia/Tokyo',[['Police','110'],['Ambulance et pompiers','119']],'A, B · 100 V (adaptateur, vérifie ton chargeur)','à gauche','pas de pourboire : ça peut gêner','+81',['Chaussures enlevées chez les gens, au ryokan et dans certains restaurants.','Pas d’appels au téléphone dans le train.','Ne plante pas tes baguettes dans le riz.','Garde des espèces sur toi.'],['Peu d’arnaques : méfie-toi des rabatteurs de bars à Kabukichō (Tokyo).']],
+['cn','🇨🇳','Chine','zh','CNY','yuans','元','Asia/Shanghai',[['Police','110'],['Ambulance','120'],['Pompiers','119']],'A, C, I · 220 V','à droite','pas de pourboire','+86',['On paie presque tout avec Alipay ou WeChat : installe-les avant de partir.','Google, WhatsApp et Instagram sont bloqués.'],['Étudiants sympathiques qui t’invitent à une « cérémonie du thé » : addition énorme.']],
+['kr','🇰🇷','Corée du Sud','ko','KRW','wons','원','Asia/Seoul',[['Police','112'],['Ambulance et pompiers','119'],['Aide aux touristes (parle français)','1330']],'C, F · 220 V (comme en France)','à droite','pas de pourboire','+82',['Donne et reçois avec les deux mains.','N’écris pas le nom de quelqu’un en rouge.','Les aînés se servent en premier à table.'],['Peu d’arnaques : méfie-toi des taxis à l’aéroport qui refusent le compteur.']]
+].map(a=>({id:a[0],fl:a[1],n:a[2],lang:a[3],cur:a[4],curN:a[5],curW:a[6],tz:a[7],em:a[8],plug:a[9],drive:a[10],tip:a[11],ind:a[12],codes:a[13],scam:a[14]}));
+
+const tw=r=>{const a=r.split('|');const t=a[LI.indexOf(S.lang)]||a[2];return S.lang==='th'?thx(t):S.lang==='hi'&&S.sex==='f'?t.replace('सकता','सकती'):t};
+function ctry(){let c=PAYS.find(p=>p.id===S.country);const ok=c&&(c.lang===S.lang||(S.lang==='pt'&&c.lang==='pt-BR')||(S.lang==='pt-BR'&&c.lang==='pt'));if(!ok)c=PAYS.find(p=>p.lang===S.lang)||null;return c}
+function fixCountry(){const c=ctry();S.country=c?c.id:''}
+function curOf(){const c=ctry();if(!c||c.cur==='EUR')return null;return[c.curN+' ('+c.cur+')',S.lang==='th'?'บาท':c.curW,c.cur]}
+function rateOf(code){const m=parseFloat(String(S.rates[code]||'').replace(',','.'));if(m>0)return m;return S.fx&&S.fx.r&&S.fx.r[code]||NaN}
+async function fxGet(force){if(!online())return;if(!force&&S.fx&&Date.now()-S.fx.t<12*3600e3)return;
+ try{const r=await fetch('https://open.er-api.com/v6/latest/EUR',{cache:'no-store'});const j=await r.json();if(j&&j.rates){S.fx={t:Date.now(),r:j.rates};save();if(!$('price').hidden)priceUI();if(!$('exp').hidden)expUI()}}catch(e){}}
+function bigShow(h,big,sub,speech,cls){$('cvBox').innerHTML=(h?`<h3>${esc(h)}</h3>`:'')+`<div class="bigt ${cls||''}">${big}</div>`+(sub?`<div class="fl"><div>${esc(sub)}</div></div>`:'');cardSpeech=speech||'';$('cvBox').classList.toggle('rot',S.flip);$('cardV').hidden=false;if(speech)say(speech,false)}
+const fmt=(n,d)=>n.toLocaleString('fr-FR',{maximumFractionDigits:d==null?2:d});
+
+/* ---- marchandage ---- */
+function nice(v){const s=Math.pow(10,Math.max(0,String(Math.round(v)).length-2));return Math.max(1,Math.round(v/s)*s)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-off]');if(!b)return;const v=pv();if(isNaN(v)){$('pN').focus();return}
+ const o=nice(v*+b.dataset.off),c=curOf(),w=S.lang==='th'?'บาท':c?c[1]:'€',x=o.toLocaleString('fr-FR')+' '+w;
+ const ph=tw(TXP.offer).replace('X',x);bigShow('',esc(o.toLocaleString('fr-FR')),ph+(c&&rateOf(c[2])>0?'\n(≈ '+fmt(o/rateOf(c[2]))+' €)':''),ph)});
+$('pDisc').onclick=()=>{const t=tw(TXP.disc);bigShow('',esc(t),'« Vous pouvez baisser le prix ? »',t,'mid')};
+
+/* ---- taxi / adresses ---- */
+function taxiUI(){const L2=S.addr||[];$('xList').innerHTML=L2.length?L2.map((a,i)=>`<div class="ad"><b>${esc(a.n||'Adresse '+(i+1))}</b><small>${esc(a.a)}</small><div class="adb"><button data-ax="${i}" class="pr">Montrer au chauffeur</button><button data-am="${i}">Carte</button><button data-ad="${i}">Suppr.</button></div></div>`).join(''):'<p class="hint">Aucune adresse enregistrée pour l’instant.</p>'}
+$('xSave').onclick=()=>{const a=$('xAddr').value.trim();if(!a){$('xAddr').focus();return}(S.addr=S.addr||[]).unshift({n:$('xName').value.trim(),a});save();$('xName').value=$('xAddr').value='';taxiUI()};
+$('xList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const L2=S.addr||[];
+ if(b.dataset.ax!=null){const a=L2[+b.dataset.ax],t=tw(TXP.taxi);bigShow(t,esc(a.a),a.n,t)}
+ else if(b.dataset.am!=null){const a=L2[+b.dataset.am];open((ANDROID?'https://maps.google.com/?q=':'https://maps.apple.com/?q=')+encodeURIComponent(a.a),'_blank')}
+ else if(b.dataset.ad!=null){if(confirm('Supprimer cette adresse ?')){L2.splice(+b.dataset.ad,1);save();taxiUI()}}};
+function sendPos(btn){if(!navigator.geolocation){alert('Position indisponible sur ce téléphone');return}const o=btn.textContent;btn.textContent='Recherche de ta position…';
+ navigator.geolocation.getCurrentPosition(p=>{btn.textContent=o;const la=p.coords.latitude.toFixed(5),lo=p.coords.longitude.toFixed(5);
+  const body='Je suis ici : https://maps.google.com/?q='+la+','+lo+' ('+la+', '+lo+')';location.href='sms:'+(ANDROID?'?':'&')+'body='+encodeURIComponent(body)},
+  ()=>{btn.textContent=o;alert('Position refusée ou introuvable. Autorise la localisation pour cette page dans les réglages.')},{enableHighAccuracy:true,timeout:20000,maximumAge:60000})}
+$('xPos').onclick=()=>sendPos($('xPos'));$('sPos').onclick=()=>sendPos($('sPos'));
+
+/* ---- pictos ---- */
+function pictUI(){$('gList').innerHTML=PICT.map((p,i)=>`<button class="pc" data-pc="${i}"><b>${p[0]}</b><span>${esc(tw(p[2]))}</span><small>${esc(p[1])}</small></button>`).join('')}
+$('gList').onclick=e=>{const b=e.target.closest('[data-pc]');if(!b)return;const p=PICT[+b.dataset.pc],t=tw(p[2]);bigShow('',`<span class="emo">${p[0]}</span>${esc(t)}`,p[1],t,'mid')};
+
+/* ---- pays ---- */
+function clockTxt(tz){try{return new Intl.DateTimeFormat('fr-FR',{timeZone:tz,weekday:'short',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){return'—'}}
+let clk=null;
+function paysUI(){fixCountry();const c=ctry();
+ $('yCtry').innerHTML=PAYS.map(p=>`<option value="${p.id}" ${c&&p.id===c.id?'selected':''}>${p.fl} ${p.n}</option>`).join('');
+ if(!c){$('yBody').innerHTML='<p class="hint">Choisis un pays.</p>';return}
+ const tel=n=>`<a href="tel:${n}">${n}</a>`;
+ const emb=(S.emb||{})[c.id]||'';
+ $('yBody').innerHTML=`<div class="clk"><div><small>En France</small><b id="yFr">${clockTxt('Europe/Paris')}</b></div><div><small>${esc(c.n)}</small><b id="yLoc">${clockTxt(c.tz)}</b></div></div>
+ <p class="sec">Urgences</p>${c.em.map(([l,n])=>`<div class="em"><div><strong>${esc(l)}</strong></div>${tel(n)}</div>`).join('')}
+ <label class="lab" for="yEmb">Ambassade ou consulat de France (note le numéro avant de partir)</label><input class="in1" id="yEmb" value="${esc(emb)}" placeholder="+…">
+ <p class="hint">Numéros vérifiés en décembre 2026. Le 112 marche depuis un mobile dans beaucoup de pays. Vérifie aussi la fiche « Conseils aux voyageurs » avant le départ.</p>
+ <a class="lnk" href="https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/" target="_blank" rel="noopener">Conseils aux voyageurs (France Diplomatie) ›</a>
+ <p class="sec">Pratique</p>
+ <div class="pt"><div><small>Prises · courant</small>${esc(c.plug)}</div><div><small>Conduite</small>${esc(c.drive)}</div><div><small>Pourboire</small>${esc(c.tip)}</div><div><small>Indicatif</small>${esc(c.ind)}</div><div><small>Monnaie</small>${esc(c.curN)} (${c.cur})</div></div>
+ <p class="sec">Codes culturels</p><ul class="tl">${c.codes.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <p class="sec">Arnaques courantes</p><ul class="tl sc">${c.scam.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+ $('yEmb').oninput=()=>{(S.emb=S.emb||{})[c.id]=$('yEmb').value.trim();save()};
+ clearInterval(clk);clk=setInterval(()=>{if($('pays').hidden){clearInterval(clk);return}const a=$('yFr'),b=$('yLoc');if(a){a.textContent=clockTxt('Europe/Paris');b.textContent=clockTxt(c.tz)}},20000)}
+$('yCtry').onchange=e=>{const p=PAYS.find(x=>x.id===e.target.value);S.country=p.id;if(S.lang!==p.lang&&!(S.lang==='pt'&&p.lang==='pt-BR')){S.lang=p.lang;$('lang').value=p.lang;head();go(-1)}save();paysUI()};
+function emsUI(){const c=ctry();$('ems').innerHTML=(c?c.em.map(([l,n])=>`<div class="em"><div><strong>${c.fl} ${esc(l)}</strong><span>${esc(c.n)}</span></div><a href="tel:${n}">${n}</a></div>`).join(''):'')+
+ EM.filter(x=>!c||!x[0].startsWith(c.n)).map(([cc,n,d])=>`<div class="em o"><div><strong>${cc}</strong><span>${d}</span></div><a href="tel:${n.split(' ')[0]}">${n}</a></div>`).join('')}
+
+/* ---- dépenses ---- */
+function expUI(){const E=S.exp||[],c=curOf();
+ $('eCur').innerHTML=`<option value="L">${c?esc(c[0]):'€'}</option>`+(c?'<option value="E">euros (€)</option>':'');
+ let tot=0,miss=0;
+ $('eList').innerHTML=E.map((x,i)=>{const r=x.c==='EUR'?1:(x.r||rateOf(x.c));const eu=r>0?x.a/r:NaN;if(isNaN(eu))miss++;else tot+=eu;
+  return`<div class="ex"><div><b>${esc(x.l||'Dépense')}</b><small>${new Date(x.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} · ${fmt(x.a)} ${x.c}</small></div><strong>${isNaN(eu)?'?':fmt(eu)+' €'}</strong><button data-ed="${i}" aria-label="Supprimer">✕</button></div>`}).join('')||'<p class="hint">Aucune dépense pour l’instant.</p>';
+ $('eTot').textContent=fmt(tot)+' €'+(miss?' (+'+miss+' sans taux)':'')}
+$('eAdd').onclick=()=>{const a=parseFloat(String($('eA').value).replace(/\s/g,'').replace(',','.'));if(!(a>0)){$('eA').focus();return}
+ const c=curOf(),loc=$('eCur').value==='L'&&c;(S.exp=S.exp||[]).unshift({t:Date.now(),l:$('eL').value.trim(),a,c:loc?c[2]:'EUR',r:loc?rateOf(c[2])||0:1});save();$('eL').value=$('eA').value='';expUI()};
+$('eList').onclick=e=>{const b=e.target.closest('[data-ed]');if(!b)return;S.exp.splice(+b.dataset.ed,1);save();expUI()};
+$('eShare').onclick=async()=>{const E=S.exp||[];if(!E.length)return;const t='Dépenses du voyage\n'+E.slice().reverse().map(x=>`${new Date(x.t).toLocaleDateString('fr-FR')} · ${x.l||'Dépense'} · ${fmt(x.a)} ${x.c}`).join('\n')+'\nTotal ≈ '+$('eTot').textContent;
+ try{if(navigator.share){await navigator.share({text:t});return}}catch(e){return}try{await navigator.clipboard.writeText(t);$('eShare').textContent='Copié ✓';setTimeout(()=>$('eShare').textContent='Partager',1500)}catch(e){}};
+$('eClr').onclick=()=>{if((S.exp||[]).length&&confirm('Effacer toutes les dépenses ? Ce n’est pas réversible.')){S.exp=[];save();expUI()}};
+
+/* ---- plein soleil ---- */
+function sunApply(){document.documentElement.classList.toggle('sunny',!!S.sunny);$('sunny').classList.toggle('on',!!S.sunny);$('sunny').textContent=S.sunny?'Oui':'Non'}
+$('sunny').onclick=()=>{S.sunny=!S.sunny;save();sunApply()};
+
+{const _o=openOv;openOv=function(id){_o(id);if(id==='taxi')taxiUI();if(id==='pict')pictUI();if(id==='pays')paysUI();if(id==='sos')emsUI();if(id==='exp'){expUI();fxGet()}if(id==='price')fxGet()}}
+fixCountry();sunApply();addEventListener('online',()=>fxGet());setTimeout(()=>fxGet(),3000);
+
+/* ---- photo ---- */
+function photoUI(){$('phHelp').innerHTML=ANDROID?
+ `<p class="hint">Sur Android, la photo s'ouvre dans Google Traduction (mode Caméra). Pour qu'elle marche sans réseau, télécharge le français et la langue du pays dans l'appli Google Traduction.</p>`:
+ `<p class="hint">Sur iPhone, ce bouton lance un raccourci « Passerelle Photo » qui prend la photo, lit le texte et le traduit, même sans réseau si les langues sont téléchargées dans Traduire. À créer une seule fois :</p>
+ <ol class="steps"><li>Ouvre l'appli <b>Raccourcis</b>, touche <b>＋</b> et nomme le raccourci <b>Passerelle Photo</b>.</li>
+ <li>Ajoute l'action <b>Prendre une photo</b>.</li>
+ <li>Ajoute <b>Extraire le texte de l'image</b>.</li>
+ <li>Ajoute <b>Traduire le texte</b> : de <b>Détecter la langue</b> vers <b>Français</b>.</li>
+ <li>Ajoute <b>Afficher le résultat</b>, puis touche OK.</li></ol>
+ <p class="hint">Autre solution sans raccourci : dans l'appli <b>Traduire</b> d'Apple, onglet <b>Appareil photo</b>.</p>`}
+$('phGo').onclick=()=>{location.href=ANDROID?'https://translate.google.com/?sl=auto&tl=fr&op=images':'shortcuts://run-shortcut?name='+encodeURIComponent('Passerelle Photo')};
+{const _p=openOv;openOv=function(id){_p(id);if(id==='photo')photoUI()}}
 }
 </script>
 </body>
