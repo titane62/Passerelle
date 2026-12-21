@@ -136,6 +136,7 @@ textarea.in{min-height:80px;resize:vertical}
 .cmid button{min-height:40px;padding:0 12px;border-radius:999px;background:var(--card);font-weight:800;font-size:13px}
 .cmid button.on{background:var(--a);color:#fff}
 #cType{z-index:13}
+.call{animation:pul 1s infinite;outline:3px solid var(--sun);outline-offset:3px}
 .ckb.cp{background:#fff;color:#0f5e63;font-size:22px}
 .cs.b .ckb.cp{background:var(--a);color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -1575,7 +1576,12 @@ function stopRec(){if(rec){const r=rec;rec=null;try{r.abort()}catch(e){}}recWho=
 let lastT={t:'',c:''},lastB={t:'',c:''};
 let unl=false;function unlockVoice(){if(unl||!SS)return;unl=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}catch(e){}}
 document.addEventListener('pointerdown',unlockVoice,{capture:true});document.addEventListener('touchend',unlockVoice,{capture:true});
-function speakThen(t,code,cb){if(!SS||!t){cb&&cb();return}try{SS.cancel();try{SS.resume()}catch(e){}const u=new SpeechSynthesisUtterance(t);u.lang=code;const v=voice(code);if(v)u.voice=v;u.rate=S.slow?.72:.95;let done=false;const f=()=>{if(!done){done=true;cb&&cb()}};u.onend=f;u.onerror=f;SS.speak(u)}catch(e){cb&&cb()}}
+function speakThen(t,code,cb,onFail){if(!SS||!t){onFail?onFail():cb&&cb();return}
+ try{SS.cancel()}catch(e){}
+ setTimeout(()=>{let done=false,started=false;const f=()=>{if(!done){done=true;cb&&cb()}};
+  try{try{SS.resume()}catch(e){}const u=new SpeechSynthesisUtterance(t);u.lang=code;const v=voice(code);if(v)u.voice=v;u.rate=S.slow?.72:.95;u.onstart=()=>{started=true};u.onend=f;u.onerror=()=>{if(!started&&onFail)onFail();else f()};SS.speak(u);
+   setTimeout(()=>{if(!started&&!SS.speaking){done=true;onFail?onFail():cb&&cb()}},1800);
+   setTimeout(f,Math.min(30000,2500+t.length*140))}catch(e){onFail?onFail():cb&&cb()}},150)}
 async function doTr(who,text,final){
  const to=who==='me'?S.lang:'fr',from=who==='me'?'fr':S.lang,tgt=who==='me'?$('cT'):$('cB');
  if(trA)trA.abort();const a=new AbortController();trA=a;
@@ -1583,9 +1589,10 @@ async function doTr(who,text,final){
  try{const t=await trOnline(text,from,to,a.signal);if(a!==trA)return;tgt.textContent=t;tgt.classList.toggle('lv',!final);
   if(final){const k=who==='me'?L(S.lang)[2]:'fr-FR';st(who==='me'?'Lecture pour ton interlocuteur…':'Lecture en français…');
    if(who==='me')lastT={t,c:k};else lastB={t,c:k};
-   setTimeout(()=>speakThen(t,k,()=>{if(!$('conv').hidden&&S.chain&&SR){listen(other(who),true)}else st('À '+(who==='me'?'ton interlocuteur':'toi')+' de parler · ▶ pour réécouter')}),450)}}
+   const playBtn=who==='me'?$('cTp'):$('cBp');
+   setTimeout(()=>speakThen(t,k,()=>nextTurn(who),()=>{playBtn.classList.add('call');st(who==='me'?'Touche ▶ en haut pour qu’il entende la traduction':'Touche ▶ pour écouter sa réponse');nextTurn(who,true)}),450)}}
  catch(e){if(e.name!=='AbortError'&&final)st(navigator.onLine?'Traduction indisponible, réessaie':'Plus de réseau : passe par les phrases prêtes')}}
-function listen(who,auto){
+function listen(who,auto){callOn(null);if(SS&&SS.speaking)try{SS.cancel()}catch(e){}
  if(!online()){st('Pas de réseau : la conversation en direct est indisponible');return}
  if(!SR){openType(who);return}
  if(recWho===who&&rec){try{rec.stop()}catch(e){}return}
@@ -1599,11 +1606,15 @@ function listen(who,auto){
  rec=r;recWho=who;micUI();st(who==='me'?'Je t’écoute : parle en français…':'Écoute de ton interlocuteur…');
  try{r.start()}catch(e){rec=null;recWho=null;micUI();st('Touche le micro pour parler')}
 }
+function callOn(btn){for(const x of ['cBm','cTm'])$(x).classList.remove('call');if(btn)btn.classList.add('call')}
+function nextTurn(who,silent){if($('conv').hidden)return;const nx=other(who),btn=nx==='me'?$('cBm'):$('cTm');
+ if(S.chain&&SR&&ANDROID&&!silent){listen(nx,true);return}
+ callOn(btn);if(!silent)st(nx==='me'?'À toi : touche « Je parle »':'À ton interlocuteur : il touche son micro')}
 let tyWho='me';
 function openType(who){tyWho=who;stopRec();$('cTyH').textContent=who==='me'?'Ta phrase en français':(TAP[S.lang]||'');$('cTyIn').value='';$('cTyIn').lang=who==='me'?'fr':L(S.lang)[2];$('cTyGo').textContent=who==='me'?'Traduire':'→';$('cTyHint').textContent=who==='me'?'Astuce : le micro du clavier permet aussi de dicter.':'';$('cType').hidden=false;$('cTyIn').focus()}
 $('cTyGo').onclick=()=>{const t=$('cTyIn').value.trim();if(!t)return;$('cType').hidden=true;(tyWho==='me'?$('cBs'):$('cTs')).textContent=t;doTr(tyWho,t,true)};
 $('cTyIn').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('cTyGo').click()}};
-$('cTp').onclick=()=>{if(lastT.t)speakThen(lastT.t,lastT.c)};$('cBp').onclick=()=>{if(lastB.t)speakThen(lastB.t,lastB.c)};
+$('cTp').onclick=()=>{$('cTp').classList.remove('call');if(lastT.t)speakThen(lastT.t,lastT.c)};$('cBp').onclick=()=>{$('cBp').classList.remove('call');if(lastB.t)speakThen(lastB.t,lastB.c)};
 $('cBm').onclick=()=>{unlockVoice();listen('me')};$('cTm').onclick=()=>{unlockVoice();listen('them')};
 $('cBk').onclick=()=>openType('me');$('cTk').onclick=()=>openType('them');
 $('cAuto').onclick=()=>{S.chain=!S.chain;save();micUI()};
