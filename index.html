@@ -179,6 +179,18 @@ textarea.in{min-height:80px;resize:vertical}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 :root.sunny{color-scheme:light;--bg:#fff;--ink:#000;--mute:#222;--card:#fff;--line:#000;--soft:#e8e8e8;--a:#003d40}
 :root.sunny body{font-weight:600}:root.sunny .cmsg,:root.sunny .tile{font-weight:900}
+.kbar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0 4px}.kbar i{display:block;height:100%;background:#2f8f6b;width:0;transition:width .3s}
+.ck{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:6px;font-weight:600;line-height:1.3}
+.ck input{width:24px;height:24px;accent-color:#2f8f6b}.ck.on span{text-decoration:line-through;color:var(--mute)}.ck button{width:32px;height:32px;border-radius:50%;background:var(--soft)}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.dc{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:800}
+.dc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--soft)}
+.dadd{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:16px;background:var(--a);color:#fff;font-weight:900;margin-top:10px;cursor:pointer}
+.docv{position:fixed;inset:0;z-index:12;background:#000;color:#fff;display:flex;flex-direction:column}
+.docv .im{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom}
+.docv img{max-width:100%;max-height:100%}
+.docv h3{margin:0;padding:calc(12px + env(safe-area-inset-top)) 16px 8px;font-size:18px}
+.docv .fn button{background:rgba(255,255,255,.16);color:#fff}
 </style>
 </head>
 <body>
@@ -321,6 +333,31 @@ textarea.in{min-height:80px;resize:vertical}
  <p class="hint">Menu, panneau, étiquette, notice : photographie le texte et lis-le en français.</p>
  <button class="save" id="phGo">📷 Prendre la photo</button>
  <div id="phHelp"></div>
+</div>
+<div class="ov" id="chk" hidden>
+ <button class="x" data-close="chk" aria-label="Fermer">✕</button>
+ <h2>Check-list de départ</h2>
+ <p class="hint" id="kHead"></p><div class="kbar"><i id="kBar"></i></div>
+ <p class="hint">Elle s'adapte au pays choisi dans la Fiche pays. Tes cases restent enregistrées pour chaque pays.</p>
+ <div id="kList"></div>
+ <label class="lab" for="kNew">Ajouter un élément</label>
+ <div class="row2"><input class="in1" id="kNew" placeholder="Maillot de bain, cadeau…"><button class="save" id="kAdd" style="margin-top:0">Ajouter</button></div>
+ <button class="save" id="kReset" style="background:#8a8079">Tout décocher (nouveau voyage)</button>
+</div>
+<div class="ov" id="docs" hidden>
+ <button class="x" data-close="docs" aria-label="Fermer">✕</button>
+ <h2>Mes papiers</h2>
+ <p class="hint">Photographie tes papiers : ils restent <b>seulement dans ce téléphone</b>, consultables sans réseau. Rien n'est envoyé sur internet. Utilise l'appli installée sur l'écran d'accueil pour qu'ils restent gardés.</p>
+ <label class="lab" for="dLab">Type de document</label>
+ <select class="in1" id="dLab"><option>Passeport</option><option>Carte d'identité</option><option>Visa</option><option>Permis de conduire</option><option>Assurance voyage</option><option>Billet d'avion</option><option>Réservation d'hôtel</option><option>Carnet de vaccination</option><option>Ordonnance</option><option>Carte bancaire (verso masqué)</option><option>Autre</option></select>
+ <label class="dadd" id="dAddL">📷 Ajouter une photo<input type="file" id="dFile" accept="image/*" hidden></label>
+ <div class="dgrid" id="dList"></div>
+ <p class="hint" style="margin-top:12px">Conseil : garde aussi une copie dans ta messagerie ou ton cloud, au cas où tu perdrais ce téléphone.</p>
+</div>
+<div class="docv" id="docV" hidden>
+ <h3 id="dvT"></h3>
+ <div class="im"><img id="dvImg" alt=""></div>
+ <div class="fn"><button id="dvShare">Partager</button><button id="dvDel">Supprimer</button><button class="y" id="dvX">Fermer</button></div>
 </div>
 <script>
 {
@@ -2500,7 +2537,7 @@ function render(){
   h+=out.length?`<p class="sec">Phrases prêtes qui correspondent</p>`+rows(out.map(x=>x[0])):'<p class="note">Pas de phrase prête : utilise « Traduire tout ».</p>';
  }else if(view===-1){
   h+=online()?`<button class="golive" id="goLive">Conversation en direct<small>Chacun parle dans sa langue · traduction et voix en direct</small></button>`:`<button class="golive off" disabled>Conversation en direct<small>Sans réseau : utilise les phrases prêtes et « Traduire tout »</small></button>`;
-  h+=`<div class="quick"><button class="qa" data-v="-2"><b>★</b>Favoris</button><button class="qb" data-v="-3"><b>↺</b>Récents</button><button class="qc" data-open="price"><b>฿</b>Prix</button><button class="qe" data-open="card"><b>▣</b>Ma carte</button><button class="qd" data-v="-4"><b>✎</b>Mes phrases</button><button class="qf" data-open="add"><b>＋</b>Ajouter</button></div><p class="sec">Outils de voyage</p><div class="quick q2"><button class="qg" data-open="taxi"><b>🚕</b>Ramène-moi</button><button class="qh" data-open="pict"><b>👉</b>Pictos</button><button class="qi" data-open="pays"><b>🌍</b>Fiche pays</button><button class="qj" data-open="exp"><b>💰</b>Dépenses</button><button class="qc" data-open="price"><b>⚖</b>Marchander</button><button class="qe" data-open="sos"><b>🆘</b>Urgences</button><button class="qb" data-open="photo"><b>📷</b>Photo</button></div>`;
+  h+=`<div class="quick"><button class="qa" data-v="-2"><b>★</b>Favoris</button><button class="qb" data-v="-3"><b>↺</b>Récents</button><button class="qc" data-open="price"><b>฿</b>Prix</button><button class="qe" data-open="card"><b>▣</b>Ma carte</button><button class="qd" data-v="-4"><b>✎</b>Mes phrases</button><button class="qf" data-open="add"><b>＋</b>Ajouter</button></div><p class="sec">Outils de voyage</p><div class="quick q2"><button class="qg" data-open="taxi"><b>🚕</b>Ramène-moi</button><button class="qh" data-open="pict"><b>👉</b>Pictos</button><button class="qi" data-open="pays"><b>🌍</b>Fiche pays</button><button class="qj" data-open="exp"><b>💰</b>Dépenses</button><button class="qc" data-open="price"><b>⚖</b>Marchander</button><button class="qe" data-open="sos"><b>🆘</b>Urgences</button><button class="qb" data-open="photo"><b>📷</b>Photo</button><button class="qg" data-open="chk"><b>✅</b>Check-list</button><button class="qi" data-open="docs"><b>🛂</b>Mes papiers</button></div>`;
   if(!COL[S.lang]&&S.lang!=='th')h+='<p class="note">Hors ligne : 20 phrases essentielles dans cette langue, plus tes propres phrases.</p>';
   h+='<p class="sec">Rubriques</p><div class="grid">'+cats().map(([v,n,c],i)=>`<button class="tile" style="--c:${TINT[i%TINT.length]}" data-v="${v}">${esc(n)}<small>${c} phrase${c>1?'s':''}</small></button>`).join('')+'</div>';
  }else{
@@ -2866,6 +2903,71 @@ function photoUI(){$('phHelp').innerHTML=ANDROID?
  <p class="hint">Autre solution sans raccourci : dans l'appli <b>Traduire</b> d'Apple, onglet <b>Appareil photo</b>.</p>`}
 $('phGo').onclick=()=>{location.href=ANDROID?'https://translate.google.com/?sl=auto&tl=fr&op=images':'shortcuts://run-shortcut?name='+encodeURIComponent('Passerelle Photo')};
 {const _p=openOv;openOv=function(id){_p(id);if(id==='photo')photoUI()}}
+
+/* ===== v19 : check-list de départ + mes papiers ===== */
+const CHK=[
+['Papiers',[
+ ['pass','Passeport valide (vérifie la durée de validité exigée par le pays)'],
+ ['visa','Visa ou autorisation électronique, si le pays en demande une'],
+ ['ins','Assurance voyage : numéro de contrat et d’assistance notés dans Ma carte'],
+ ['tix','Billets et réservations (avion, hôtels) téléchargés'],
+ ['copy','Photos de mes papiers enregistrées dans « Mes papiers »'],
+ ['bank','Carte bancaire : plafonds vérifiés, une 2ᵉ carte rangée à part'],
+ ['drv','Permis international, si je conduis sur place'],
+ ['ariane','Inscription sur Ariane (France Diplomatie), pour être prévenu en cas de crise']]],
+['Santé',[
+ ['vax','Rendez-vous chez le médecin ou en centre de vaccinations internationales'],
+ ['meds','Médicaments habituels + ordonnance'],
+ ['kit','Trousse : pansements, antidouleur, anti-diarrhée, désinfectant'],
+ ['sun','Crème solaire et anti-moustique']]],
+['Téléphone',[
+ ['pwa','Passerelle installée sur l’écran d’accueil, ouverte une fois avec internet'],
+ ['lang','Langue du pays téléchargée dans Traduire (iPhone) ou Google Traduction (Android)'],
+ ['voice','Voix de la langue téléchargée dans les réglages du téléphone'],
+ ['maps','Carte du pays téléchargée pour le hors-ligne (Google Maps ou Plans)'],
+ ['sim','Forfait international ou eSIM prévu'],
+ ['batt','Batterie externe et câble']]]];
+const CHX={th:['Tenue couvrante pour les temples (épaules et genoux)'],jp:['Espèces en yens : beaucoup d’endroits ne prennent pas la carte'],cn:['Alipay ou WeChat installés et reliés à ta carte avant le départ'],in:['Pastilles ou gourde filtrante pour l’eau'],eg:['Petites coupures pour les pourboires'],ma:['Petites coupures pour les pourboires et le marchandage'],ru:['Espèces : les cartes étrangères marchent rarement'],se:['Carte bancaire sans contact : beaucoup d’endroits refusent les espèces'],nl:['Carte bancaire : beaucoup d’endroits refusent les espèces'],ae:['Tenue couvrante pour la ville'],sg:['Pas de chewing-gum dans les bagages'],pe:['Médicament contre le mal d’altitude (demande à ton médecin)'],mx:['Gourde filtrante ou eau en bouteille'],vn:['Tenue couvrante pour les pagodes'],idn:['Sarong pour les temples de Bali'],us:['Autorisation ESTA vérifiée sur le site officiel'],ca:['Autorisation AVE vérifiée sur le site officiel'],gb:['Autorisation ETA vérifiée sur le site officiel'],au:['Visa électronique vérifié sur le site officiel'],ch:['Vignette autoroute si tu conduis'],at:['Vignette autoroute si tu conduis']};
+function chkItems(c){const L=CHK.map(([g,a])=>[g,a.slice()]);if(!c)return L;const P=[];
+ if(!/comme en France/.test(c.plug))P.push(['plug','Adaptateur de prise : '+c.plug.split('·')[0].trim()]);
+ if(/1[0-2]\d V/.test(c.plug))P.push(['volt','Chargeurs compatibles '+c.plug.split('·')[1].trim().replace(/\s*\(.*$/,'')+' : regarde « 100-240 V » dessus']);
+ if(c.cur!=='EUR')P.push(['cur','Un peu de '+c.curN+' pour l’arrivée, ou une carte sans frais à l’étranger']);
+ P.push(['sos','Numéros d’urgence et ambassade notés dans la Fiche pays'],['codes','Codes culturels et arnaques lus dans la Fiche pays']);
+ (CHX[c.id]||[]).forEach((t,i)=>P.push(['x'+i,t]));L.push([c.fl+' '+c.n,P]);return L}
+function chkState(){const c=ctry(),k=c?c.id:'_';S.chk=S.chk||{};return S.chk[k]=S.chk[k]||{d:[],m:[]}}
+function chkUI(){const c=ctry(),st=chkState(),L=chkItems(c);if(st.m.length)L.push(['Mes ajouts',st.m.map((t,i)=>['m'+i,t])]);
+ let n=0,d=0;$('kList').innerHTML=L.map(([g,a])=>`<p class="sec">${esc(g)}</p>`+a.map(([id,t])=>{n++;const on=st.d.includes(id);if(on)d++;
+  return`<label class="ck${on?' on':''}"><input type="checkbox" data-ck="${id}" ${on?'checked':''}><span>${esc(t)}</span>${id[0]==='m'?`<button data-km="${id.slice(1)}" aria-label="Supprimer">✕</button>`:''}</label>`}).join('')).join('');
+ $('kHead').textContent=(c?c.fl+' '+c.n+' · ':'')+d+' / '+n+' prêt'+(d>1?'s':'');$('kBar').style.width=(n?d/n*100:0)+'%'}
+$('kList').onchange=e=>{const id=e.target.dataset.ck;if(!id)return;const st=chkState();st.d=e.target.checked?[...new Set([...st.d,id])]:st.d.filter(x=>x!==id);save();chkUI()};
+$('kList').onclick=e=>{const b=e.target.closest('[data-km]');if(!b)return;e.preventDefault();const st=chkState(),i=+b.dataset.km;st.m.splice(i,1);st.d=st.d.filter(x=>!x.startsWith('m')).concat();save();chkUI()};
+$('kAdd').onclick=()=>{const t=$('kNew').value.trim();if(!t)return;chkState().m.push(t);save();$('kNew').value='';chkUI()};
+$('kReset').onclick=()=>{if(confirm('Tout décocher pour un nouveau voyage ?')){chkState().d=[];save();chkUI()}};
+
+/* ---- mes papiers (photos gardées seulement dans ce téléphone) ---- */
+let dbP=null;
+function db(){return dbP||(dbP=new Promise((ok,ko)=>{const r=indexedDB.open('passerelle-docs',1);r.onupgradeneeded=()=>r.result.createObjectStore('docs',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}))}
+async function dTx(mode,fn){const d=await db();return new Promise((ok,ko)=>{const t=d.transaction('docs',mode),s=t.objectStore('docs');const r=fn(s);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>ko(t.error)})}
+const dAll=()=>dTx('readonly',s=>s.getAll());
+function shrink(file){return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=2000,k=Math.min(1,m/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(b=>b?ok(b):ko(),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);ko()};im.src=u})}
+let dUrls=[];
+async function docsUI(){dUrls.forEach(u=>URL.revokeObjectURL(u));dUrls=[];let L=[];try{L=await dAll()}catch(e){$('dList').innerHTML='<p class="hint">Ce téléphone ne permet pas de garder des photos ici.</p>';return}
+ L.sort((a,b)=>b.t-a.t);
+ $('dList').innerHTML=L.length?L.map(x=>{const u=URL.createObjectURL(x.b);dUrls.push(u);return`<button class="dc" data-dv="${x.id}"><img src="${u}" alt=""><span>${esc(x.l)}</span></button>`}).join(''):'<p class="hint">Aucun papier enregistré pour l’instant.</p>'}
+$('dFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('dAddL').textContent='Enregistrement…';
+ try{const b=await shrink(f);const l=$('dLab').value==='Autre'?(prompt('Nom du document ?','Document')||'Document'):$('dLab').value;
+  await dTx('readwrite',s=>s.put({id:Date.now()+''+Math.random().toString(36).slice(2,6),t:Date.now(),l,b}));
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}}catch(err){alert('Impossible d’enregistrer cette photo.')}
+ $('dAddL').textContent='📷 Ajouter une photo';docsUI()};
+let dCur=null;
+$('dList').onclick=async e=>{const b=e.target.closest('[data-dv]');if(!b)return;const L=await dAll();dCur=L.find(x=>x.id===b.dataset.dv);if(!dCur)return;
+ const u=URL.createObjectURL(dCur.b);dUrls.push(u);$('dvImg').src=u;$('dvT').textContent=dCur.l;$('docV').hidden=false};
+$('dvX').onclick=()=>{$('docV').hidden=true;dCur=null};
+$('dvDel').onclick=async()=>{if(!dCur||!confirm('Supprimer définitivement « '+dCur.l+' » de ce téléphone ?'))return;const id=dCur.id;await dTx('readwrite',s=>s.delete(id));$('docV').hidden=true;dCur=null;docsUI()};
+$('dvShare').onclick=async()=>{if(!dCur)return;const f=new File([dCur.b],dCur.l.replace(/[^\wÀ-ÿ -]/g,'')+'.jpg',{type:'image/jpeg'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:dCur.l});return}}catch(e){return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()};
+{const _q=openOv;openOv=function(id){_q(id);if(id==='chk')chkUI();if(id==='docs')docsUI()}}
 }
 </script>
 </body>
