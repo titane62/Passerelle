@@ -281,7 +281,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Micro neuf à chaque tour (iPhone)<small>Recharge l'appli entre deux tours de parole pour que le micro fonctionne à chaque fois. Il faut toucher le bouton deux fois.</small></div><button class="tg" id="micFresh"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 47</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 48</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -3500,7 +3500,7 @@ if(IOS&&!S.micKb2){S.micKb2=1;S.micKb=true;S.micFresh=false;save()}
 /* ===== v44 : moteur vocal intégré (Whisper, dans l'appli, hors ligne après téléchargement) ===== */
 const WL={fr:'french',en:'english',th:'thai',es:'spanish',it:'italian',pt:'portuguese','pt-BR':'portuguese',de:'german',nl:'dutch',el:'greek',hr:'croatian',tr:'turkish',pl:'polish',cs:'czech',sv:'swedish',ru:'russian',ar:'arabic',hi:'hindi',vi:'vietnamese',id:'indonesian',ja:'japanese',zh:'chinese',ko:'korean'};
 const W={asr:null,loading:null,stream:null,ctx:null,proc:null,who:null,buf:[],pre:[],speaking:false,lastVoice:0,t0:0,floor:0.004,busy:false,rate:48000};
-function wModel(){const g=!!navigator.gpu;const q=S.wQual||'auto';const big=q==='precis'||(q==='auto'&&g);return big?'onnx-community/whisper-base':'onnx-community/whisper-tiny'}
+function wModel(){const g=!!navigator.gpu&&!IOS;const q=S.wQual||'auto';const big=q==='precis'||(q==='auto'&&g);return big?'onnx-community/whisper-base':'onnx-community/whisper-tiny'}
 function wOn(){return S.eng==='w'}
 async function wLoad(progress){
  if(W.asr)return W.asr;if(W.loading)return W.loading;
@@ -3509,12 +3509,13 @@ async function wLoad(progress){
   if(window.__ASR_MOCK){W.asr=window.__ASR_MOCK;S.wReady=wModel();save();return W.asr}
   const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3');
   pipeline=T.pipeline;try{T.env.allowLocalModels=false;T.env.useBrowserCache=true}catch(e){}
-  const g=!!navigator.gpu;
+  const g=!!navigator.gpu&&!IOS;
+  try{localStorage.setItem('pp-wload',String(Date.now()))}catch(e){}
   const opt={device:g?'webgpu':'wasm',dtype:g?{encoder_model:'fp32',decoder_model_merged:'q4'}:'q8',progress_callback:progress||(()=>{})};
   try{W.asr=await pipeline('automatic-speech-recognition',wModel(),opt)}
   catch(e){if(g){opt.device='wasm';opt.dtype='q8';W.asr=await pipeline('automatic-speech-recognition',wModel(),opt)}else throw e}
-  S.wReady=wModel();save();return W.asr})();
- try{return await W.loading}catch(e){W.loading=null;throw e}}
+  try{localStorage.removeItem('pp-wload')}catch(e){}S.wReady=wModel();save();return W.asr})();
+ try{return await W.loading}catch(e){W.loading=null;try{localStorage.removeItem('pp-wload')}catch(_){}throw e}}
 /* micro : un seul flux pour toute la conversation (l'iPhone le garde ouvert sans souci) */
 async function wMic(){
  if(W.stream&&W.stream.active)return;
@@ -3566,7 +3567,7 @@ async function wEnd(){const who=W.who;if(!who||W.busy)return;wGen++;while(wLiveB
  if(!text||/^\[.*\]$|^\(.*\)$/.test(text)){st(who==='me'?'Je n’ai pas compris, réessaie':'Not understood, try again');callOn(who==='me'?$('cBm'):$('cTm'));return}
  srcOf(who).textContent=text;srcOf(who).classList.remove('lv');doTr(who,text,true)}
 /* téléchargement du moteur */
-function wDlUI(){const g=!!navigator.gpu;$('wInfo').innerHTML=`Modèle : <b>${wModel().split('/')[1]}</b> · ${g?'accélération graphique disponible':'mode standard (plus lent)'} · environ <b>${wModel().includes('base')?'80':'40'} Mo</b>, une seule fois.`;
+function wDlUI(){const g=!!navigator.gpu&&!IOS;$('wInfo').innerHTML=`Modèle : <b>${wModel().split('/')[1]}</b> · ${g?'accélération graphique disponible':'mode standard (plus lent)'} · environ <b>${wModel().includes('base')?'80':'40'} Mo</b>, une seule fois.`;
  $('wGo').hidden=false;$('wBar').style.width='0%';$('wSt').textContent=S.wReady===wModel()?'Déjà téléchargé ✓':''}
 $('wGo').onclick=async()=>{$('wGo').hidden=true;$('wSt').textContent='Téléchargement…';const files={};
  try{await wLoad(p=>{if(p&&p.file&&p.total){files[p.file]=[p.loaded||0,p.total];let a=0,b=0;for(const k in files){a+=files[k][0];b+=files[k][1]}$('wBar').style.width=Math.round(a/b*100)+'%';$('wSt').textContent='Téléchargement… '+Math.round(a/1e6)+' / '+Math.round(b/1e6)+' Mo'}});
@@ -3578,9 +3579,12 @@ $('wQual').value=S.wQual||'auto';$('wQual').onchange=()=>{S.wQual=$('wQual').val
 {const _o6=openOv;openOv=function(id){_o6(id);if(id==='wdl')wDlUI();if(id==='set')engUI()}}
 /* la voix lue ne doit pas être entendue par le micro : on se fie à notre propre minuterie (sur iPhone, speechSynthesis.speaking peut rester bloqué) */
 {const _sp=speakThen;speakThen=function(tx,c,cb,of){W.tts=Date.now()+Math.min(30000,2000+String(tx||'').length*90);return _sp(tx,c,function(){W.tts=0;cb&&cb.apply(this,arguments)},of?function(){W.tts=0;of.apply(this,arguments)}:of)}}
+/* si Safari a planté pendant le chargement du moteur (mémoire), on ne recommence pas en boucle */
+try{if(localStorage.getItem('pp-wload')){localStorage.removeItem('pp-wload');S.wCrash=(S.wCrash||0)+1;S.eng='n';S.wReady='';if(!S.wQual||S.wQual==='auto')S.wQual='rapide';save();
+ setTimeout(()=>{alert('Le moteur vocal intégré a fait fermer Safari (mémoire du téléphone insuffisante).'+(S.wCrash<2?' J’ai choisi la version la plus légère : tu peux réessayer une fois en Wi-Fi, toutes les autres applis fermées.':' Il ne sera plus proposé automatiquement : la conversation utilise le clavier. Tu peux le réessayer dans ⚙ Réglages.'))},600)}}catch(e){}
 /* branchement sur la conversation */
 {const _l=listen;listen=function(who,auto){
-  if(!wOn()&&IOS&&S.wKb!==true){if(S.wReady===wModel()){S.eng='w';save();engUI()}else{openOv('wdl');return}}
+  if(!wOn()&&IOS&&S.wKb!==true&&(S.wCrash||0)<2){if(S.wReady===wModel()){S.eng='w';save();engUI()}else{openOv('wdl');return}}
   if(!wOn())return _l(who,auto);
   if(!online()&&false)return;
   if(W.busy)return;
@@ -3591,7 +3595,7 @@ $('wQual').value=S.wQual||'auto';$('wQual').onchange=()=>{S.wQual=$('wQual').val
 {const _a=abortSess;abortSess=function(){if(wOn())wStop();_a()}}
 /* mains libres : après la traduction, l'autre personne peut parler directement */
 {const _n=nextTurn;nextTurn=function(who,silent){if(wOn()&&S.chain&&!$('conv').hidden){const nx=other(who);setTimeout(()=>{if(!$('conv').hidden&&!W.who&&!W.busy)wStart(nx)},400);return}_n(who,silent)}}
-{const _oc=openConv;openConv=function(){_oc();if(!wOn()&&IOS&&!S.wAsked&&S.wReady!==wModel()){S.wAsked=1;save();setTimeout(()=>openOv('wdl'),300)}if(wOn()){wLoad().catch(()=>{});st('Moteur vocal intégré : touche « Je parle », parle, et ça part tout seul quand tu t’arrêtes')}}}
+{const _oc=openConv;openConv=function(){_oc();if(!wOn()&&IOS&&!S.wAsked&&!S.wCrash&&S.wReady!==wModel()){S.wAsked=1;save();setTimeout(()=>openOv('wdl'),300)}if(wOn()){wLoad().catch(()=>{});st('Moteur vocal intégré : touche « Je parle », parle, et ça part tout seul quand tu t’arrêtes')}}}
 {const _cc=closeConv;closeConv=function(){wStop();_cc()}}
 engUI();
 $('wKb').onclick=()=>{S.wKb=true;S.micKb=true;save();$('wdl').hidden=true;st('Mode clavier : touche « Je parle » puis 🎤 sur le clavier')};
