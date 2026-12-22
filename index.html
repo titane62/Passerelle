@@ -145,7 +145,8 @@ textarea.in{min-height:80px;resize:vertical}
 .cs.b .ckb.cp{background:var(--a);color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .cs{justify-content:flex-start}
-.cs.b{padding-top:58px}
+.cs.b{padding-top:58px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.cs.t{padding-bottom:calc(22px + env(safe-area-inset-top))}
 .csrc,.r2{flex-shrink:0}
 .cmsg{flex:1 1 auto;min-height:0;width:100%;max-width:none;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .cmsg>span{max-width:24ch;display:block}
@@ -275,7 +276,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 30</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 31</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
