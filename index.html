@@ -276,7 +276,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 37</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 38</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -2828,7 +2828,7 @@ function fullText(s){return (s.base+' '+s.cur).replace(/\s+/g,' ').trim()}
 const SRI={};let srLog=[];
 /* variantes de reconnaissance : si l'une ne renvoie rien sur ce téléphone, on essaie la suivante au prochain toucher */
 const SRV={en:['en-US','en-GB','en-AU'],es:['es-ES','es-MX','es-US'],pt:['pt-PT','pt-BR'],'pt-BR':['pt-BR','pt-PT'],ar:['ar-SA','ar-AE','ar-EG'],zh:['zh-CN','zh-TW','zh-HK'],de:['de-DE','de-AT','de-CH'],it:['it-IT','it-CH'],nl:['nl-NL','nl-BE'],sv:['sv-SE'],th:['th-TH'],hi:['hi-IN'],id:['id-ID'],ja:['ja-JP'],ko:['ko-KR'],vi:['vi-VN'],ru:['ru-RU'],tr:['tr-TR'],pl:['pl-PL'],cs:['cs-CZ'],hr:['hr-HR'],el:['el-GR']};
-function themLang(){const V=SRV[S.lang]||[L(S.lang)[2]];S.srv=S.srv||{};const i=S.srv[S.lang]||0;return V[i%V.length]}
+function themLang(){const V=SRV[S.lang]||[L(S.lang)[2]];return V[0]}
 function themFailed(){const V=SRV[S.lang]||[];if(V.length<2)return false;S.srv=S.srv||{};S.srv[S.lang]=((S.srv[S.lang]||0)+1)%V.length;save();return true}
 function hook(r,s){
  r.onresult=e=>{if(sess!==s)return;s.got=true;let x='';for(let i=0;i<e.results.length;i++)x+=e.results[i][0].transcript+' ';s.cur=x.trim();
@@ -2845,6 +2845,11 @@ function spawn(s){
  const r=new SR();r.lang=lang;r.interimResults=true;r.continuous=true;s.rec=r;s.cur='';s.t0=Date.now();hook(r,s);
  try{r.start();s.paused=false}catch(err){s.paused=true;s.rec=null}
  micUI()}
+/* si le micro ne renvoie rien, on relance une oreille neuve (l'ancienne n'était peut-être pas encore libérée) */
+function watch(s,who){setTimeout(()=>{if(sess!==s||s.got||fullText(s))return;
+ if((s.retry||0)<2){s.retry=(s.retry||0)+1;const r=s.rec;s.rec=null;try{if(r){r.onend=null;r.onresult=null;r.abort()}}catch(e){}
+  setTimeout(()=>{if(sess!==s)return;spawn(s);st((who==='me'?'Je relance le micro… parle maintenant':'Restarting the mic… please speak')+' ('+(s.retry)+')');watch(s,who)},350);return}
+ offerKb(who,'Je n’entends rien'+(srLog.length?' ('+srLog.slice(-2).join(', ')+')':'')+'… Parle plus près, ou :')},3500)}
 function micHelp(who,err){const kb=who==='me'?$('cBk'):$('cTk');callOn(kb);
  const m={'not-allowed':'Micro refusé.','service-not-allowed':'La dictée est désactivée sur ce téléphone.','audio-capture':'Le micro est occupé ou indisponible.','language-not-supported':'Cette langue n’est pas reconnue par la dictée du téléphone.','network':'Pas de connexion au service de dictée.'}[err]||'Le micro n’entend rien.';
  offerKb(who,m)}
@@ -2861,9 +2866,7 @@ function listen(who,auto){
  const go=()=>{if(sess!==s)return;spawn(s);
   if(s.paused){abortSess();if(auto)nextTurn(other(who),true);st(auto?'À '+(who==='me'?'toi : touche « Je parle »':'ton interlocuteur : il touche son micro'):'Touche à nouveau le micro');return}
   st(who==='me'?'Parle en français, à ton rythme… puis « ✓ Terminé »':'Écoute de ton interlocuteur… puis « ✓ »');
-  setTimeout(()=>{if(sess===s&&!s.got&&!fullText(s)){
-   const was=s.rec&&s.rec.lang||'';if(who==='them'&&themFailed()){abortSess();callOn($('cTm'));st('Rien reçu en '+was+'. J’essaie un autre accent : touchez à nouveau « '+(TAP[S.lang]||'Tap to speak')+' » ('+themLang()+').');return}
-   offerKb(who,'Je n’entends rien'+(srLog.length?' ('+srLog.slice(-2).join(', ')+')':'')+'… Parle plus près, ou :')}},6000)};
+  watch(s,who)};
  /* iPhone : le micro doit démarrer tout de suite, dans le toucher, sinon il est refusé sans rien dire */
  try{SS&&SS.cancel()}catch(e){}
  go()}
