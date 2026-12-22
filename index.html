@@ -276,7 +276,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 38</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 39</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -2845,11 +2845,9 @@ function spawn(s){
  const r=new SR();r.lang=lang;r.interimResults=true;r.continuous=true;s.rec=r;s.cur='';s.t0=Date.now();hook(r,s);
  try{r.start();s.paused=false}catch(err){s.paused=true;s.rec=null}
  micUI()}
-/* si le micro ne renvoie rien, on relance une oreille neuve (l'ancienne n'était peut-être pas encore libérée) */
+/* si le micro ne renvoie rien : on ne relance pas (l'iPhone refuse une relance hors du toucher), on propose le clavier */
 function watch(s,who){setTimeout(()=>{if(sess!==s||s.got||fullText(s))return;
- if((s.retry||0)<2){s.retry=(s.retry||0)+1;const r=s.rec;s.rec=null;try{if(r){r.onend=null;r.onresult=null;r.abort()}}catch(e){}
-  setTimeout(()=>{if(sess!==s)return;spawn(s);st((who==='me'?'Je relance le micro… parle maintenant':'Restarting the mic… please speak')+' ('+(s.retry)+')');watch(s,who)},350);return}
- offerKb(who,'Je n’entends rien'+(srLog.length?' ('+srLog.slice(-2).join(', ')+')':'')+'… Parle plus près, ou :')},3500)}
+ offerKb(who,'Je n’entends rien'+(srLog.length?' ('+srLog.slice(-2).join(', ')+')':'')+'… Retouche le bouton, ou :')},8000)}
 function micHelp(who,err){const kb=who==='me'?$('cBk'):$('cTk');callOn(kb);
  const m={'not-allowed':'Micro refusé.','service-not-allowed':'La dictée est désactivée sur ce téléphone.','audio-capture':'Le micro est occupé ou indisponible.','language-not-supported':'Cette langue n’est pas reconnue par la dictée du téléphone.','network':'Pas de connexion au service de dictée.'}[err]||'Le micro n’entend rien.';
  offerKb(who,m)}
