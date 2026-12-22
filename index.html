@@ -276,7 +276,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 32</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 33</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -2799,7 +2799,7 @@ function openConv(){$('cLang').innerHTML=LANGS.map(l=>`<option value="${l[0]}" $
 function closeConv(){abortSess();if(SS)try{SS.cancel()}catch(e){}$('conv').hidden=true;$('cType').hidden=true;callOn(null)}
 addEventListener('popstate',()=>{if(!$('conv').hidden)closeConv()});
 function exitConv(){const back=history.state&&history.state.conv;closeConv();if(back)try{history.back()}catch(e){}}
-function abortSess(){if(sess){const s=sess;sess=null;clearTimeout(liveT);if(s.rec){try{s.rec.onend=null;s.rec.abort()}catch(e){}}}micUI()}
+function abortSess(){if(sess){const s=sess;sess=null;clearTimeout(liveT);if(s.rec){const r=s.rec;s.rec=null;try{r.abort()}catch(e){}}}micUI()}
 const stopRec=abortSess;
 let lastT={t:'',c:''},lastB={t:'',c:''};
 let spkEnd=0;setInterval(()=>{if(SS&&SS.speaking)spkEnd=Date.now()},200);
@@ -2824,17 +2824,22 @@ async function doTr(who,text,final){
 /* micro : reste ouvert jusqu'à « Terminé », reprend après les pauses */
 function srcOf(w){return w==='me'?$('cBs'):$('cTs')}
 function fullText(s){return (s.base+' '+s.cur).replace(/\s+/g,' ').trim()}
-function spawn(s){
- const r=new SR();r.lang=s.who==='me'?'fr-FR':L(S.lang)[2];r.interimResults=true;r.continuous=true;s.rec=r;s.cur='';s.t0=Date.now();
- r.onresult=e=>{if(sess!==s)return;s.got=true;s.fast=0;let x='';for(let i=0;i<e.results.length;i++)x+=e.results[i][0].transcript+' ';s.cur=x.trim();
+const SRI={};let srLog=[];
+function hook(r,s){
+ r.onresult=e=>{if(sess!==s)return;s.got=true;let x='';for(let i=0;i<e.results.length;i++)x+=e.results[i][0].transcript+' ';s.cur=x.trim();
   const ft=fullText(s);srcOf(s.who).textContent=ft;srcOf(s.who).classList.add('lv');
   clearTimeout(liveT);liveT=setTimeout(()=>{if(sess===s&&ft)doTr(s.who,ft,false)},500)};
- r.onerror=e=>{if(sess!==s)return;s.err=e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'||e.error==='language-not-supported'){s.denied=true}};
- r.onend=()=>{if(sess!==s)return;s.base=fullText(s);s.cur='';s.rec=null;
+ r.onerror=e=>{srLog.push(s.who+':'+e.error);if(sess!==s)return;s.err=e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'||e.error==='language-not-supported'){s.denied=true}};
+ r.onend=()=>{if(sess!==s||s.rec!==r)return;s.base=fullText(s);s.cur='';s.rec=null;
   if(s.stopping){finishNow(s);return}
   if(s.denied&&!s.base){const w=s.who;abortSess();micHelp(w,s.err);return}
-  try{spawn(s)}catch(err){s.paused=true;micUI();st('Pause : touche « Continuer » ou « ✓ Terminé »')}};
- try{r.start();s.paused=false}catch(err){s.paused=true;s.rec=null}
+  try{spawn(s)}catch(err){s.paused=true;micUI();st('Pause : touche « Continuer » ou « ✓ Terminé »')}}}
+function spawn(s){
+ const lang=s.who==='me'?'fr-FR':L(S.lang)[2];
+ let r=SRI[s.who];if(!r||r.__lang!==lang){r=new SR();r.__lang=lang;SRI[s.who]=r}
+ r.lang=lang;r.interimResults=true;r.continuous=true;s.rec=r;s.cur='';s.t0=Date.now();hook(r,s);
+ try{r.start();s.paused=false}
+ catch(err){try{r=new SR();r.__lang=lang;r.lang=lang;r.interimResults=true;r.continuous=true;SRI[s.who]=r;s.rec=r;hook(r,s);r.start();s.paused=false}catch(e2){s.paused=true;s.rec=null}}
  micUI()}
 function micHelp(who,err){const kb=who==='me'?$('cBk'):$('cTk');callOn(kb);
  const m={'not-allowed':'Micro refusé.','service-not-allowed':'La dictée est désactivée sur ce téléphone.','audio-capture':'Le micro est occupé ou indisponible.','language-not-supported':'Cette langue n’est pas reconnue par la dictée du téléphone.','network':'Pas de connexion au service de dictée.'}[err]||'Le micro n’entend rien.';
@@ -2852,7 +2857,7 @@ function listen(who,auto){
  const go=()=>{if(sess!==s)return;spawn(s);
   if(s.paused){abortSess();if(auto)nextTurn(other(who),true);st(auto?'À '+(who==='me'?'toi : touche « Je parle »':'ton interlocuteur : il touche son micro'):'Touche à nouveau le micro');return}
   st(who==='me'?'Parle en français, à ton rythme… puis « ✓ Terminé »':'Écoute de ton interlocuteur… puis « ✓ »');
-  setTimeout(()=>{if(sess===s&&!s.got&&!fullText(s))offerKb(who,'Je n’entends rien… Parle plus près, ou :')},8000)};
+  setTimeout(()=>{if(sess===s&&!s.got&&!fullText(s))offerKb(who,'Je n’entends rien'+(srLog.length?' ('+srLog.slice(-2).join(', ')+')':'')+'… Parle plus près, ou :')},8000)};
  /* iPhone : le micro doit démarrer tout de suite, dans le toucher, sinon il est refusé sans rien dire */
  try{SS&&SS.cancel()}catch(e){}
  go()}
