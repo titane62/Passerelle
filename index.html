@@ -234,6 +234,7 @@ textarea.in{min-height:80px;resize:vertical}
 .tdots{display:flex;gap:6px;justify-content:center;margin:12px 0}.tdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.tdots i.on{background:var(--a);width:22px;border-radius:99px}
 .tnav{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tnav button{min-height:52px;border-radius:16px;font-weight:900;background:var(--soft)}.tnav #tNext{background:var(--a);color:#fff}
 #tSkip{background:none;color:var(--mute);font-weight:800;margin-top:8px;min-height:40px}
+.kbo{display:inline-block;margin-left:6px;min-height:34px;padding:0 12px;border-radius:999px;background:var(--sun);color:#1e1e1e;font-weight:900}
 </style>
 </head>
 <body>
@@ -273,7 +274,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 28</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 29</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -2828,14 +2829,14 @@ function spawn(s){
  r.onerror=e=>{if(sess!==s)return;s.err=e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'||e.error==='language-not-supported'){s.denied=true}};
  r.onend=()=>{if(sess!==s)return;s.base=fullText(s);s.cur='';s.rec=null;
   if(s.stopping){finishNow(s);return}
-  if(!s.got&&Date.now()-s.t0<1200)s.fast=(s.fast||0)+1;
-  if((s.denied||s.fast>=3)&&!s.base){const w=s.who;abortSess();micHelp(w,s.err);return}
+  if(s.denied&&!s.base){const w=s.who;abortSess();micHelp(w,s.err);return}
   try{spawn(s)}catch(err){s.paused=true;micUI();st('Pause : touche « Continuer » ou « ✓ Terminé »')}};
  try{r.start();s.paused=false}catch(err){s.paused=true;s.rec=null}
  micUI()}
 function micHelp(who,err){const kb=who==='me'?$('cBk'):$('cTk');callOn(kb);
  const m={'not-allowed':'Micro refusé.','service-not-allowed':'La dictée est désactivée sur ce téléphone.','audio-capture':'Le micro est occupé ou indisponible.','language-not-supported':'Cette langue n’est pas reconnue par la dictée du téléphone.','network':'Pas de connexion au service de dictée.'}[err]||'Le micro n’entend rien.';
- kbSwitch(who,m)}
+ offerKb(who,m)}
+function offerKb(who,m){$('cSt').innerHTML=esc(m)+' <button class="kbo" id="kbOffer">⌨ Dicter avec le clavier</button>';$('kbOffer').onclick=()=>kbSwitch(who,m)}
 function kbSwitch(who,m){S.micKb=true;save();abortSess();openType(who);$('cTyHint').innerHTML='<b>'+esc(m)+'</b> Ce téléphone utilisera maintenant la dictée du clavier : touche le champ, puis 🎤 sur le clavier, et parle. (Réglable dans ⚙ Réglages.)'}
 function finishNow(s){if(sess===s)sess=null;clearTimeout(liveT);micUI();const t=fullText(s);srcOf(s.who).textContent=t;srcOf(s.who).classList.remove('lv');if(t)doTr(s.who,t,true);else st('Je n’ai rien entendu. Touche le micro pour réessayer')}
 function finish(){const s=sess;if(!s)return;s.stopping=true;if(s.rec){try{s.rec.stop()}catch(e){finishNow(s)}setTimeout(()=>{if(sess===s)finishNow(s)},1500)}else finishNow(s)}
@@ -2848,7 +2849,7 @@ function listen(who,auto){
  const go=()=>{if(sess!==s)return;spawn(s);
   if(s.paused){abortSess();if(auto)nextTurn(other(who),true);st(auto?'À '+(who==='me'?'toi : touche « Je parle »':'ton interlocuteur : il touche son micro'):'Touche à nouveau le micro');return}
   st(who==='me'?'Parle en français, à ton rythme… puis « ✓ Terminé »':'Écoute de ton interlocuteur… puis « ✓ »');
-  setTimeout(()=>{if(sess===s&&!s.got&&!fullText(s))kbSwitch(who,'Le micro de l’appli n’entend rien sur ce téléphone.')},7000)};
+  setTimeout(()=>{if(sess===s&&!s.got&&!fullText(s))offerKb(who,'Je n’entends rien… Parle plus près, ou :')},8000)};
  if(hadRec)setTimeout(go,250);else go()}
 function callOn(btn){for(const x of ['cBm','cTm','cBk','cTk'])$(x).classList.remove('call');if(btn)btn.classList.add('call')}
 function nextTurn(who,silent){if($('conv').hidden)return;const nx=other(who),btn=nx==='me'?$('cBm'):$('cTm');
@@ -3431,6 +3432,7 @@ $('tSkip').onclick=endTour;
 $('hTour').onclick=()=>{$('help').hidden=true;startTour()};
 {const _o4=openOv;openOv=function(id){_o4(id);if(id==='help')aideUI()}}
 if(!S.tour)setTimeout(startTour,400);
+if(!S.mig29){S.mig29=1;S.micKb=false;save()}
 head();netUI();render();
 }
 </script>
