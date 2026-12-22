@@ -276,11 +276,12 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Taille du texte<small>Phrases et menus</small></div><div class="seg" id="zSeg"><button data-z="0.9">A-</button><button data-z="1">A</button><button data-z="1.15">A+</button><button data-z="1.3">A++</button></div></div>
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Moteur vocal intégré<small>Reconnaissance de la voix dans l'appli (Whisper) : conversation vraiment vocale sur iPhone, même hors ligne. Téléchargement unique.</small></div><button class="tg" id="engW"></button></div>
+ <div class="opt"><div>Texte en direct<small>Affiche et traduit la phrase pendant qu'on parle (moteur vocal intégré, téléphones rapides)</small></div><button class="tg" id="wLive"></button></div>
  <div class="opt"><div>Qualité du moteur vocal<small>Rapide = plus léger · Précis = meilleur, plus lent</small></div><select class="in1" id="wQual" style="max-width:150px"><option value="auto">Auto</option><option value="rapide">Rapide</option><option value="precis">Précis</option></select></div>
  <div class="opt"><div>Micro neuf à chaque tour (iPhone)<small>Recharge l'appli entre deux tours de parole pour que le micro fonctionne à chaque fois. Il faut toucher le bouton deux fois.</small></div><button class="tg" id="micFresh"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 44</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 46</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -2726,10 +2727,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-close]');i
 $('setBtn').onclick=()=>openOv('set');
 $('sosBtn').onclick=()=>openOv('sos');
 function setUI(){$('sexOpt').hidden=!['th','es','it','pt','de','el'].includes(S.lang);for(const b of $('sexSeg').children)b.setAttribute('aria-pressed',b.dataset.sex===(S.sex==='f'?'f':'m'));
- for(const [id,k] of [['sound','sound'],['slow','slow'],['flip','flip'],['net','net'],['micKb','micKb'],['micFresh','micFresh']]){$(id).classList.toggle('on',!!S[k]);$(id).textContent=S[k]?'Oui':'Non'}}
+ for(const [id,k] of [['sound','sound'],['slow','slow'],['flip','flip'],['net','net'],['micKb','micKb'],['micFresh','micFresh'],['wLive','wLive']]){$(id).classList.toggle('on',!!S[k]);$(id).textContent=S[k]?'Oui':'Non'}}
 $('sexSeg').onclick=e=>{const b=e.target.closest('[data-sex]');if(!b)return;S.sex=b.dataset.sex;save();setUI();head();render()};
-if(S.micFresh===undefined)S.micFresh=true;
-for(const id of ['sound','slow','flip','net','micKb','micFresh'])$(id).onclick=()=>{S[id]=!S[id];if(id==='net'){netUI();render()}if(id==='sound'&&!S.sound&&SS)SS.cancel();save();setUI();topUI()};
+if(S.micFresh===undefined)S.micFresh=true;if(S.wLive===undefined)S.wLive=true;
+for(const id of ['sound','slow','flip','net','micKb','micFresh','wLive'])$(id).onclick=()=>{S[id]=!S[id];if(id==='net'){netUI();render()}if(id==='sound'&&!S.sound&&SS)SS.cancel();save();setUI();topUI()};
 
 /* prix */
 const TD=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'],TP=['soun','neung','song','sam','si','ha','hok','tchèt','pèt','kao'],TU=['','สิบ','ร้อย','พัน','หมื่น','แสน'],TUP=['','sip','roï','phan','meun','sèn'];
@@ -3523,11 +3524,12 @@ async function wMic(){
  pr.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);const c=new Float32Array(d);
   let s=0;for(let i=0;i<c.length;i+=4)s+=c[i]*c[i];const rms=Math.sqrt(s/(c.length/4));
   wLevel(rms);
-  if(!W.who||W.busy||(SS&&SS.speaking)){W.floor=W.floor*.95+rms*.05;W.pre=[];return}
-  const thr=Math.max(.012,W.floor*3.2),now=Date.now();
+  if(!W.who||W.busy||(W.tts&&Date.now()<W.tts)){W.floor=W.floor*.95+rms*.05;W.pre=[];return}
+  const thr=Math.max(.008,W.floor*3),now=Date.now();W.maxR=Math.max(W.maxR||0,rms);
+  if(!W.speaking&&!W.hint&&now-W.t0>5000){W.hint=1;st('Je n’entends rien… niveau du micro : '+(W.maxR*1000).toFixed(0)+(W.maxR<.008?' (trop faible : rapproche le téléphone)':''))}
   if(rms>thr){W.lastVoice=now;if(!W.speaking){W.speaking=true;W.buf=W.pre.slice();st(W.who==='me'?'Je t’écoute…':'Listening…')}}
   else if(!W.speaking)W.floor=W.floor*.97+rms*.03;
-  if(W.speaking){W.buf.push(c);
+  if(W.speaking){W.buf.push(c);wLive();
    const len=W.buf.length*4096/W.rate;
    if((now-W.lastVoice>(S.wPause||1300)&&len>.6)||len>25)wEnd()}
   else{W.pre.push(c);if(W.pre.length>3)W.pre.shift();
@@ -3542,11 +3544,18 @@ async function wStart(who){callOn(null);if(SS)try{SS.cancel()}catch(e){}
  if(!W.ctx){const AC=window.AudioContext||window.webkitAudioContext;W.ctx=new AC()}try{W.ctx.resume()}catch(e){}
  try{await wMic()}catch(e){st('Micro refusé : autorise le micro pour Safari (Réglages → Applis → Safari → Microphone)');return}
  try{if(W.ctx.state!=='running')await W.ctx.resume()}catch(e){}
- W.who=who;W.speaking=false;W.buf=[];W.pre=[];W.t0=Date.now();wUI();
+ W.who=who;W.speaking=false;W.buf=[];W.pre=[];W.t0=Date.now();W.maxR=0;W.hint=0;W.tts=0;wUI();
  st(who==='me'?'Parle en français… la traduction part toute seule quand tu t’arrêtes':(TAP[S.lang]?'Speak now…':'Speak now…'))}
 function resample(chunks,from){let n=0;for(const c of chunks)n+=c.length;const a=new Float32Array(n);let o=0;for(const c of chunks){a.set(c,o);o+=c.length}
  if(from===16000)return a;const r=from/16000,m=Math.floor(a.length/r),b=new Float32Array(m);for(let i=0;i<m;i++){const x=i*r,j=Math.floor(x),f=x-j;b[i]=a[j]*(1-f)+(a[j+1]||0)*f}return b}
-async function wEnd(){const who=W.who;if(!who||W.busy)return;const tail=Math.max(0,Math.floor((Date.now()-W.lastVoice)/1000*W.rate/4096)-2);if(tail&&W.buf.length>tail+2)W.buf.length-=tail;const audio=resample(W.buf,W.rate);W.who=null;W.speaking=false;W.buf=[];
+/* texte en direct : pendant qu'on parle, on transcrit ce qui a déjà été dit, toutes les ~1,5 s (si le téléphone est assez rapide) */
+let wLiveBusy=false,wLiveAt=0,wGen=0;
+async function wLive(){if(S.wLive===false||wLiveBusy||!W.asr||!W.speaking)return;const now=Date.now();if(now-wLiveAt<1500)return;if((W.last||0)>4000)return;
+ wLiveBusy=true;wLiveAt=now;const who=W.who,g=wGen;const chunks=W.buf.slice(-Math.ceil(20*W.rate/4096));
+ try{const a=resample(chunks,W.rate);if(a.length>16000*.5){const r=await W.asr(a,{language:WL[who==='me'?'fr':S.lang]||'english',task:'transcribe'});const tx=(r&&r.text||'').trim();
+  if(g===wGen&&W.who===who&&W.speaking&&tx&&!/^\[.*\]$/.test(tx)){srcOf(who).textContent=tx;srcOf(who).classList.add('lv');clearTimeout(liveT);liveT=setTimeout(()=>{if(W.who===who)doTr(who,tx,false)},200)}}}catch(e){}
+ wLiveBusy=false}
+async function wEnd(){const who=W.who;if(!who||W.busy)return;wGen++;while(wLiveBusy)await new Promise(r=>setTimeout(r,50));const tail=Math.max(0,Math.floor((Date.now()-W.lastVoice)/1000*W.rate/4096)-2);if(tail&&W.buf.length>tail+2)W.buf.length-=tail;const audio=resample(W.buf,W.rate);W.who=null;W.speaking=false;W.buf=[];
  if(audio.length<16000*.4){wUI();st('Trop court, réessaie');callOn(who==='me'?$('cBm'):$('cTm'));return}
  W.busy=true;W.bw=who;wUI();st(who==='me'?'Je comprends ce que tu as dit…':'Understanding…');
  let text='';const t1=Date.now();
@@ -3554,7 +3563,7 @@ async function wEnd(){const who=W.who;if(!who||W.busy)return;const tail=Math.max
  catch(e){st('Erreur du moteur vocal : '+(e&&e.message||e));W.busy=false;wUI();return}
  W.busy=false;W.last=Date.now()-t1;wUI();
  if(!text||/^\[.*\]$|^\(.*\)$/.test(text)){st(who==='me'?'Je n’ai pas compris, réessaie':'Not understood, try again');callOn(who==='me'?$('cBm'):$('cTm'));return}
- srcOf(who).textContent=text;doTr(who,text,true)}
+ srcOf(who).textContent=text;srcOf(who).classList.remove('lv');doTr(who,text,true)}
 /* téléchargement du moteur */
 function wDlUI(){const g=!!navigator.gpu;$('wInfo').innerHTML=`Modèle : <b>${wModel().split('/')[1]}</b> · ${g?'accélération graphique disponible':'mode standard (plus lent)'} · environ <b>${wModel().includes('base')?'80':'40'} Mo</b>, une seule fois.`;
  $('wGo').hidden=false;$('wBar').style.width='0%';$('wSt').textContent=S.wReady===wModel()?'Déjà téléchargé ✓':''}
@@ -3566,6 +3575,8 @@ function engUI(){if($('engW')){$('engW').classList.toggle('on',wOn());$('engW').
 $('engW').onclick=()=>{if(wOn()){S.eng='n';save();engUI();return}if(S.wReady===wModel()){S.eng='w';save();engUI();return}openOv('wdl')};
 $('wQual').value=S.wQual||'auto';$('wQual').onchange=()=>{S.wQual=$('wQual').value;W.asr=null;W.loading=null;save();if(wOn()&&S.wReady!==wModel()){S.eng='n';save();engUI();openOv('wdl')}};
 {const _o6=openOv;openOv=function(id){_o6(id);if(id==='wdl')wDlUI();if(id==='set')engUI()}}
+/* la voix lue ne doit pas être entendue par le micro : on se fie à notre propre minuterie (sur iPhone, speechSynthesis.speaking peut rester bloqué) */
+{const _sp=speakThen;speakThen=function(tx,c,cb,of){W.tts=Date.now()+Math.min(30000,2000+String(tx||'').length*90);return _sp(tx,c,function(){W.tts=0;cb&&cb.apply(this,arguments)},of?function(){W.tts=0;of.apply(this,arguments)}:of)}}
 /* branchement sur la conversation */
 {const _l=listen;listen=function(who,auto){
   if(!wOn())return _l(who,auto);
