@@ -277,7 +277,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Micro neuf à chaque tour (iPhone)<small>Recharge l'appli entre deux tours de parole pour que le micro fonctionne à chaque fois. Il faut toucher le bouton deux fois.</small></div><button class="tg" id="micFresh"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 41</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 42</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -342,7 +342,7 @@ textarea.in{min-height:80px;resize:vertical}
 <div class="ov" id="cType" hidden>
  <button class="x" data-close="cType" aria-label="Close">✕</button>
  <h2 id="cTyH"></h2>
- <textarea class="in" id="cTyIn" rows="3" enterkeyhint="send"></textarea>
+ <textarea class="in" id="cTyIn" rows="3" enterkeyhint="send" style="font-size:20px;min-height:110px"></textarea>
  <button class="save" id="cTyGo">→</button>
  <p class="hint" id="cTyHint"></p>
 </div>
@@ -2886,7 +2886,7 @@ function nextTurn(who,silent){if($('conv').hidden)return;const nx=other(who),btn
  if(S.chain&&SR&&ANDROID&&!silent){listen(nx,true);return}
  callOn(btn);if(!silent)st(nx==='me'?'À toi : touche « Je parle »':'À ton interlocuteur : il touche son micro')}
 let tyWho='me';
-function openType(who){tyWho=who;stopRec();$('cTyH').textContent=who==='me'?'Ta phrase en français':(TAP[S.lang]||'');$('cTyIn').value='';$('cTyIn').lang=who==='me'?'fr':L(S.lang)[2];$('cTyGo').textContent=who==='me'?'Traduire':'→';$('cTyHint').textContent=who==='me'?'Écris ou touche 🎤 sur le clavier pour dicter. La traduction s’affiche au fur et à mesure.':'';$('cType').hidden=false;$('cTyIn').focus()}
+function openType(who){tyWho=who;stopRec();$('cTyH').textContent=who==='me'?'Ta phrase en français':(TAP[S.lang]||'');$('cTyIn').value='';$('cTyIn').lang=who==='me'?'fr':L(S.lang)[2];$('cTyGo').textContent=who==='me'?'Traduire':'→';$('cTyHint').innerHTML=who==='me'?'<b>Touche 🎤 en bas du clavier et parle</b> (ou écris). La traduction s’affiche au fur et à mesure, puis touche « Traduire ».':'<b>Tap 🎤 on the keyboard and speak</b>, then tap →.<br>🌐 = change keyboard language · '+esc(L(S.lang)[1])+' ('+esc(L(S.lang)[2])+')';$('cType').hidden=false;$('cTyIn').focus()}
 let tyT=null;
 $('cTyGo').onclick=()=>{clearTimeout(tyT);const t=$('cTyIn').value.trim();if(!t)return;$('cType').hidden=true;(tyWho==='me'?$('cBs'):$('cTs')).textContent=t;doTr(tyWho,t,true)};
 $('cTyIn').oninput=()=>{const t=$('cTyIn').value.trim();(tyWho==='me'?$('cBs'):$('cTs')).textContent=t;clearTimeout(tyT);if(t)tyT=setTimeout(()=>doTr(tyWho,t,false),700)};
@@ -3478,6 +3478,8 @@ try{const pc=sessionStorage.getItem('pp-conv');if(pc){sessionStorage.removeItem(
  setTimeout(()=>{openConv();$('cT').textContent=d.cT||'';$('cB').textContent=d.cB||'';$('cTs').textContent=d.cTs||'';$('cBs').textContent=d.cBs||'';if(d.lastT)lastT=d.lastT;if(d.lastB)lastB=d.lastB;
   callOn(d.who==='me'?$('cBm'):$('cTm'));st(d.who==='me'?'Micro prêt : touche « Je parle » et parle':'Mic ready: tap « '+(TAP[S.lang]||'Tap to speak')+' » and speak')},50)}
  if(location.search.includes('mic=1'))history.replaceState(history.state,'',location.pathname)}catch(e){}
+/* v42 : sur iPhone, la dictée du clavier est le mode le plus fiable */
+if(IOS&&!S.micKb2){S.micKb2=1;S.micKb=true;S.micFresh=false;save()}
 head();netUI();render();
 }
 </script>
