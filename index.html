@@ -276,7 +276,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 39</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 40</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -335,7 +335,7 @@ textarea.in{min-height:80px;resize:vertical}
 
 <div class="conv" id="conv" hidden>
  <section class="cs t"><div class="csrc" id="cTs"></div><div class="cmsg" id="cT"></div><div class="r2"><button class="cmic" id="cTm"></button><button class="ckb" id="cTk" aria-label="Keyboard">⌨</button><button class="ckb cp" id="cTp" aria-label="Play">&#9654;</button><button class="fin" id="cTf" hidden>✓</button></div></section>
- <div class="cmid"><span id="cSt">Touche un micro pour commencer</span><button id="cVoice" aria-label="Voix">🔊</button><button id="cAuto">Enchaîner</button><button id="cX">Fermer</button></div>
+ <div class="cmid"><span id="cSt">Touche un micro pour commencer</span><button id="cNat" aria-label="Appli de traduction du téléphone">🌐</button><button id="cVoice" aria-label="Voix">🔊</button><button id="cAuto">Enchaîner</button><button id="cX">Fermer</button></div>
  <section class="cs b"><button class="home" id="cHome">‹ Accueil</button><label class="clang">En face parle :<select id="cLang" aria-label="Langue de l'interlocuteur"></select></label><div class="csrc" id="cBs"></div><div class="cmsg" id="cB"></div><div class="r2"><button class="cmic" id="cBm">Je parle</button><button class="ckb" id="cBk" aria-label="Clavier">⌨</button><button class="ckb cp" id="cBp" aria-label="Réécouter">&#9654;</button><button class="fin" id="cBf" hidden>✓ Terminé</button></div></section>
 </div>
 <div class="ov" id="cType" hidden>
@@ -486,6 +486,14 @@ textarea.in{min-height:80px;resize:vertical}
  <button class="save" id="hTour">▶ Revoir la visite guidée</button>
 </div>
 <div class="tour" id="tour" hidden><div class="tcard"><div id="tBody"></div><div class="tdots" id="tDots"></div><div class="tnav"><button id="tPrev">‹ Retour</button><button id="tNext">Suivant ›</button></div><button id="tSkip">Passer la visite</button></div></div>
+<div class="ov" id="trApp" hidden>
+ <button class="x" data-close="trApp" aria-label="Fermer">✕</button>
+ <h2>Appli Traduire d'Apple</h2>
+ <p class="hint">Son onglet <b>Conversation</b> est le plus fiable pour parler à deux voix, même sans réseau si les langues sont téléchargées. Pour l'ouvrir d'un toucher depuis Passerelle, crée une seule fois ce raccourci :</p>
+ <ol class="steps"><li>Ouvre l'appli <b>Raccourcis</b> et touche <b>＋</b>.</li><li>Touche <b>Ajouter une action</b>, cherche <b>Ouvrir l'app</b> et touche-la.</li><li>Touche le mot <b>App</b> en bleu et choisis <b>Traduire</b>.</li><li>En haut, nomme le raccourci exactement <b>Ouvrir Traduire</b>, puis touche <b>OK</b>.</li></ol>
+ <button class="save" id="trGo">✓ C'est fait : ouvrir Traduire</button>
+ <p class="hint" style="margin-top:12px">Dans Traduire : onglet <b>Conversation</b>, choisis <b>Français</b> et la langue d'en face, puis touche le micro. Pour le hors-ligne : Réglages → Applis → Traduire → <b>Langues téléchargées</b>.</p>
+</div>
 <script>
 {
 let S={sex:'m'};
@@ -2847,7 +2855,7 @@ function spawn(s){
  micUI()}
 /* si le micro ne renvoie rien : on ne relance pas (l'iPhone refuse une relance hors du toucher), on propose le clavier */
 function watch(s,who){setTimeout(()=>{if(sess!==s||s.got||fullText(s))return;
- offerKb(who,'Je n’entends rien'+(srLog.length?' ('+srLog.slice(-2).join(', ')+')':'')+'… Retouche le bouton, ou :')},8000)}
+ offerKb(who,'Je n’entends rien'+(srLog.length?' ('+srLog.slice(-2).join(', ')+')':'')+'… Retouche le bouton, ou :');$('cSt').insertAdjacentHTML('beforeend',' <button class="kbo" onclick="natTr()">🌐 Appli Traduire</button>')},8000)}
 function micHelp(who,err){const kb=who==='me'?$('cBk'):$('cTk');callOn(kb);
  const m={'not-allowed':'Micro refusé.','service-not-allowed':'La dictée est désactivée sur ce téléphone.','audio-capture':'Le micro est occupé ou indisponible.','language-not-supported':'Cette langue n’est pas reconnue par la dictée du téléphone.','network':'Pas de connexion au service de dictée.'}[err]||'Le micro n’entend rien.';
  offerKb(who,m)}
@@ -3406,7 +3414,7 @@ $('sBody').onclick=e=>{let b;
 /* accueil en 4 groupes */
 const TOOLS=[
 ['parler','qa','★','Favoris','v-2'],['parler','qb','↺','Récents','v-3'],['parler','qd','✎','Mes phrases','v-4'],['parler','qf','＋','Ajouter','add'],['parler','qg','🧩','Scénarios','scen'],['parler','qh','👉','Pictos','pict'],
-['comp','qi','🙋','Réponses à pointer','answ'],['comp','qc','🔢','Écrivez ici','padW'],['comp','qb','📷','Photo','photo'],['comp','qj','🎓','Apprendre','learn'],
+['comp','qi','🙋','Réponses à pointer','answ'],['comp','qc','🔢','Écrivez ici','padW'],['comp','qb','📷','Photo','photo'],['comp','qj','🎓','Apprendre','learn'],['comp','qe','🌐','Appli Traduire','natTr'],
 ['prat','qc','⚖','Prix & marchander','price'],['prat','qe','📏','Convertir','conv2'],['prat','qg','🚕','Ramène-moi','taxi'],['prat','qh','🍜','Plats','food'],['prat','qe','🆘','Urgences','sos'],['prat','qi','🌍','Fiche pays','pays'],
 ['voy','qe','▣','Ma carte','card'],['voy','qi','🛂','Mes papiers','docs'],['voy','qg','✅','Check-list','chk'],['voy','qj','💰','Dépenses','exp'],['voy','qd','📔','Carnet','jrn']];
 const GRP=[['parler','🗣 Parler'],['comp','👂 Comprendre'],['prat','🧭 Pratique'],['voy','🎒 Mon voyage']];
@@ -3455,6 +3463,11 @@ const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='M
 if(S.cVoice===undefined&&IOS){S.cVoice=false;save()}
 function cVoiceUI(){$('cVoice').textContent=S.cVoice===false?'🔇':'🔊'}
 $('cVoice').onclick=()=>{S.cVoice=S.cVoice===false;save();cVoiceUI();st(S.cVoice===false?'Voix coupée : les traductions s’affichent sans être lues':'Voix activée')};cVoiceUI();
+function natTr(){if(ANDROID){location.href='https://translate.google.com/?sl=auto&tl=fr&op=translate';return}
+ if(S.trSc){location.href='shortcuts://run-shortcut?name='+encodeURIComponent('Ouvrir Traduire');return}$('trApp').hidden=false}
+$('trGo').onclick=()=>{S.trSc=true;save();$('trApp').hidden=true;location.href='shortcuts://run-shortcut?name='+encodeURIComponent('Ouvrir Traduire')};
+$('cNat').onclick=natTr;
+{const _o5=openOv;openOv=function(id){if(id==='natTr'){natTr();return}_o5(id)}}
 head();netUI();render();
 }
 </script>
