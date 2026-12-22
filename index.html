@@ -281,7 +281,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Micro neuf à chaque tour (iPhone)<small>Recharge l'appli entre deux tours de parole pour que le micro fonctionne à chaque fois. Il faut toucher le bouton deux fois.</small></div><button class="tg" id="micFresh"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 49</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 50</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -3606,6 +3606,8 @@ for(const [id,who] of [['cBm','me'],['cTm','them']]){const b=$(id);let held=null
 engUI();
 $('wKb').onclick=()=>{S.wKb=true;S.micKb=true;save();$('wdl').hidden=true;st('Mode clavier : touche « Je parle » puis 🎤 sur le clavier')};
 {const _g=$('wGo').onclick;$('wGo').onclick=async()=>{S.wKb=false;save();await _g()}}
+/* v50 : retour à la conversation d'origine (micro direct de Safari, voix activée) */
+if(!S.mig50){S.mig50=1;S.eng='n';S.micKb=false;S.micFresh=false;S.wKb=true;S.wAsked=1;S.cVoice=true;S.chain=true;save();try{cVoiceUI()}catch(e){}}
 head();netUI();render();
 }
 </script>
