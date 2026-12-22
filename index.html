@@ -235,6 +235,7 @@ textarea.in{min-height:80px;resize:vertical}
 .tnav{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tnav button{min-height:52px;border-radius:16px;font-weight:900;background:var(--soft)}.tnav #tNext{background:var(--a);color:#fff}
 #tSkip{background:none;color:var(--mute);font-weight:800;margin-top:8px;min-height:40px}
 .kbo{display:inline-block;margin-left:6px;min-height:34px;padding:0 12px;border-radius:999px;background:var(--sun);color:#1e1e1e;font-weight:900}
+.clang{position:absolute;top:10px;right:12px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--mute)}.clang select{min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--soft);font-weight:900;font-size:14px;padding:0 10px;color:var(--ink);max-width:150px}
 </style>
 </head>
 <body>
@@ -274,7 +275,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 29</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 30</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -334,7 +335,7 @@ textarea.in{min-height:80px;resize:vertical}
 <div class="conv" id="conv" hidden>
  <section class="cs t"><div class="csrc" id="cTs"></div><div class="cmsg" id="cT"></div><div class="r2"><button class="cmic" id="cTm"></button><button class="ckb" id="cTk" aria-label="Keyboard">⌨</button><button class="ckb cp" id="cTp" aria-label="Play">&#9654;</button><button class="fin" id="cTf" hidden>✓</button></div></section>
  <div class="cmid"><span id="cSt">Touche un micro pour commencer</span><button id="cAuto">Enchaîner</button><button id="cX">Fermer</button></div>
- <section class="cs b"><button class="home" id="cHome">‹ Accueil</button><div class="csrc" id="cBs"></div><div class="cmsg" id="cB"></div><div class="r2"><button class="cmic" id="cBm">Je parle</button><button class="ckb" id="cBk" aria-label="Clavier">⌨</button><button class="ckb cp" id="cBp" aria-label="Réécouter">&#9654;</button><button class="fin" id="cBf" hidden>✓ Terminé</button></div></section>
+ <section class="cs b"><button class="home" id="cHome">‹ Accueil</button><label class="clang">En face parle :<select id="cLang" aria-label="Langue de l'interlocuteur"></select></label><div class="csrc" id="cBs"></div><div class="cmsg" id="cB"></div><div class="r2"><button class="cmic" id="cBm">Je parle</button><button class="ckb" id="cBk" aria-label="Clavier">⌨</button><button class="ckb cp" id="cBp" aria-label="Réécouter">&#9654;</button><button class="fin" id="cBf" hidden>✓ Terminé</button></div></section>
 </div>
 <div class="ov" id="cType" hidden>
  <button class="x" data-close="cType" aria-label="Close">✕</button>
@@ -2793,13 +2794,14 @@ function micUI(){const a=sess&&!sess.paused?sess.who:null,p=sess&&sess.paused?se
  $('cTm').textContent=a==='them'?'●':p==='them'?'▸':(TAP[S.lang]||'Tap to speak');
  $('cBf').hidden=!(sess&&sess.who==='me');$('cTf').hidden=!(sess&&sess.who==='them');
  $('cAuto').classList.toggle('on',S.chain);$('cAuto').textContent=S.chain?'Enchaîner : oui':'Enchaîner : non'}
-function openConv(){$('conv').hidden=false;try{history.pushState({conv:1},'')}catch(e){}$('cT').textContent=P.hello;$('cTs').textContent='';$('cB').textContent='';$('cBs').textContent='';micUI();st(SR?'Touche « Je parle », parle librement, puis « ✓ Terminé »':'Micro direct indisponible : touche ⌨ puis le micro du clavier')}
+function openConv(){$('cLang').innerHTML=LANGS.map(l=>`<option value="${l[0]}" ${l[0]===S.lang?'selected':''}>${esc(l[1])}</option>`).join('');$('conv').hidden=false;try{history.pushState({conv:1},'')}catch(e){}$('cT').textContent=P.hello;$('cTs').textContent='';$('cB').textContent='';$('cBs').textContent='';micUI();st(SR?'Touche « Je parle », parle librement, puis « ✓ Terminé »':'Micro direct indisponible : touche ⌨ puis le micro du clavier')}
 function closeConv(){abortSess();if(SS)try{SS.cancel()}catch(e){}$('conv').hidden=true;$('cType').hidden=true;callOn(null)}
 addEventListener('popstate',()=>{if(!$('conv').hidden)closeConv()});
 function exitConv(){const back=history.state&&history.state.conv;closeConv();if(back)try{history.back()}catch(e){}}
 function abortSess(){if(sess){const s=sess;sess=null;clearTimeout(liveT);if(s.rec){try{s.rec.onend=null;s.rec.abort()}catch(e){}}}micUI()}
 const stopRec=abortSess;
 let lastT={t:'',c:''},lastB={t:'',c:''};
+let spkEnd=0;setInterval(()=>{if(SS&&SS.speaking)spkEnd=Date.now()},200);
 let unl=false;function unlockVoice(){if(unl||!SS)return;unl=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}catch(e){}}
 document.addEventListener('pointerdown',unlockVoice,{capture:true});document.addEventListener('touchend',unlockVoice,{capture:true});
 function speakThen(t,code,cb,onFail){if(!SS||!t){onFail?onFail():cb&&cb();return}
@@ -2850,7 +2852,8 @@ function listen(who,auto){
   if(s.paused){abortSess();if(auto)nextTurn(other(who),true);st(auto?'À '+(who==='me'?'toi : touche « Je parle »':'ton interlocuteur : il touche son micro'):'Touche à nouveau le micro');return}
   st(who==='me'?'Parle en français, à ton rythme… puis « ✓ Terminé »':'Écoute de ton interlocuteur… puis « ✓ »');
   setTimeout(()=>{if(sess===s&&!s.got&&!fullText(s))offerKb(who,'Je n’entends rien… Parle plus près, ou :')},8000)};
- if(hadRec)setTimeout(go,250);else go()}
+ const busy=SS&&(SS.speaking||SS.pending);if(busy)try{SS.cancel()}catch(e){}
+ if(busy||Date.now()-spkEnd<900)setTimeout(go,750);else if(hadRec)setTimeout(go,250);else go()}
 function callOn(btn){for(const x of ['cBm','cTm','cBk','cTk'])$(x).classList.remove('call');if(btn)btn.classList.add('call')}
 function nextTurn(who,silent){if($('conv').hidden)return;const nx=other(who),btn=nx==='me'?$('cBm'):$('cTm');
  if(S.chain&&SR&&ANDROID&&!silent){listen(nx,true);return}
@@ -3433,6 +3436,7 @@ $('hTour').onclick=()=>{$('help').hidden=true;startTour()};
 {const _o4=openOv;openOv=function(id){_o4(id);if(id==='help')aideUI()}}
 if(!S.tour)setTimeout(startTour,400);
 if(!S.mig29){S.mig29=1;S.micKb=false;save()}
+$('cLang').onchange=e=>{abortSess();S.lang=e.target.value;$('lang').value=S.lang;fixCountry();save();head();render();micUI();$('cT').textContent='';$('cB').textContent='';$('cTs').textContent='';st('Ton interlocuteur parle maintenant : '+L(S.lang)[1]+'. Il touche son bouton pour parler.')};
 head();netUI();render();
 }
 </script>
