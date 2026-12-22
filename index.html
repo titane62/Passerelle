@@ -276,7 +276,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 34</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 35</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -2799,7 +2799,7 @@ function openConv(){$('cLang').innerHTML=LANGS.map(l=>`<option value="${l[0]}" $
 function closeConv(){abortSess();if(SS)try{SS.cancel()}catch(e){}$('conv').hidden=true;$('cType').hidden=true;callOn(null)}
 addEventListener('popstate',()=>{if(!$('conv').hidden)closeConv()});
 function exitConv(){const back=history.state&&history.state.conv;closeConv();if(back)try{history.back()}catch(e){}}
-function abortSess(){if(sess){const s=sess;sess=null;clearTimeout(liveT);if(s.rec){const r=s.rec;s.rec=null;try{r.abort()}catch(e){}}}micUI()}
+function abortSess(){if(sess){const s=sess;sess=null;clearTimeout(liveT);if(s.rec){const r=s.rec;s.rec=null;try{r.onend=null;r.onresult=null;r.abort()}catch(e){}}}micUI()}
 const stopRec=abortSess;
 let lastT={t:'',c:''},lastB={t:'',c:''};
 let spkEnd=0;setInterval(()=>{if(SS&&SS.speaking)spkEnd=Date.now()},200);
@@ -2840,10 +2840,9 @@ function hook(r,s){
   try{spawn(s)}catch(err){s.paused=true;micUI();st('Pause : touche « Continuer » ou « ✓ Terminé »')}}}
 function spawn(s){
  const lang=s.who==='me'?'fr-FR':themLang();
- let r=SRI[s.who];if(!r||r.__lang!==lang){r=new SR();r.__lang=lang;SRI[s.who]=r}
- r.lang=lang;r.interimResults=true;r.continuous=true;s.rec=r;s.cur='';s.t0=Date.now();hook(r,s);
- try{r.start();s.paused=false}
- catch(err){try{r=new SR();r.__lang=lang;r.lang=lang;r.interimResults=true;r.continuous=true;SRI[s.who]=r;s.rec=r;hook(r,s);r.start();s.paused=false}catch(e2){s.paused=true;s.rec=null}}
+ /* comme en v32 (qui marchait) : une nouvelle oreille à chaque fois */
+ const r=new SR();r.lang=lang;r.interimResults=true;r.continuous=true;s.rec=r;s.cur='';s.t0=Date.now();hook(r,s);
+ try{r.start();s.paused=false}catch(err){s.paused=true;s.rec=null}
  micUI()}
 function micHelp(who,err){const kb=who==='me'?$('cBk'):$('cTk');callOn(kb);
  const m={'not-allowed':'Micro refusé.','service-not-allowed':'La dictée est désactivée sur ce téléphone.','audio-capture':'Le micro est occupé ou indisponible.','language-not-supported':'Cette langue n’est pas reconnue par la dictée du téléphone.','network':'Pas de connexion au service de dictée.'}[err]||'Le micro n’entend rien.';
