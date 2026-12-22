@@ -237,6 +237,7 @@ textarea.in{min-height:80px;resize:vertical}
 #tSkip{background:none;color:var(--mute);font-weight:800;margin-top:8px;min-height:40px}
 .kbo{display:inline-block;margin-left:6px;min-height:34px;padding:0 12px;border-radius:999px;background:var(--sun);color:#1e1e1e;font-weight:900}
 .clang{position:absolute;top:10px;right:12px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--mute)}.clang select{min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--soft);font-weight:900;font-size:14px;padding:0 10px;color:var(--ink);max-width:150px}
+#wdl,#trApp{z-index:14}
 </style>
 </head>
 <body>
@@ -274,10 +275,12 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Face à face<small>Texte du haut retourné vers ton interlocuteur</small></div><button class="tg" id="flip"></button></div>
  <div class="opt"><div>Taille du texte<small>Phrases et menus</small></div><div class="seg" id="zSeg"><button data-z="0.9">A-</button><button data-z="1">A</button><button data-z="1.15">A+</button><button data-z="1.3">A++</button></div></div>
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
+ <div class="opt"><div>Moteur vocal intégré<small>Reconnaissance de la voix dans l'appli (Whisper) : conversation vraiment vocale sur iPhone, même hors ligne. Téléchargement unique.</small></div><button class="tg" id="engW"></button></div>
+ <div class="opt"><div>Qualité du moteur vocal<small>Rapide = plus léger · Précis = meilleur, plus lent</small></div><select class="in1" id="wQual" style="max-width:150px"><option value="auto">Auto</option><option value="rapide">Rapide</option><option value="precis">Précis</option></select></div>
  <div class="opt"><div>Micro neuf à chaque tour (iPhone)<small>Recharge l'appli entre deux tours de parole pour que le micro fonctionne à chaque fois. Il faut toucher le bouton deux fois.</small></div><button class="tg" id="micFresh"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 42</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 44</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -494,6 +497,16 @@ textarea.in{min-height:80px;resize:vertical}
  <ol class="steps"><li>Ouvre l'appli <b>Raccourcis</b> et touche <b>＋</b>.</li><li>Touche <b>Ajouter une action</b>, cherche <b>Ouvrir l'app</b> et touche-la.</li><li>Touche le mot <b>App</b> en bleu et choisis <b>Traduire</b>.</li><li>En haut, nomme le raccourci exactement <b>Ouvrir Traduire</b>, puis touche <b>OK</b>.</li></ol>
  <button class="save" id="trGo">✓ C'est fait : ouvrir Traduire</button>
  <p class="hint" style="margin-top:12px">Dans Traduire : onglet <b>Conversation</b>, choisis <b>Français</b> et la langue d'en face, puis touche le micro. Pour le hors-ligne : Réglages → Applis → Traduire → <b>Langues téléchargées</b>.</p>
+</div>
+<div class="ov" id="wdl" hidden>
+ <button class="x" data-close="wdl" aria-label="Fermer">✕</button>
+ <h2>Conversation 100 % vocale</h2>
+ <p class="hint">Sur iPhone, le micro de Safari se bloque après une phrase. Passerelle peut utiliser <b>son propre moteur vocal</b> (Whisper) : chacun parle à son tour, la phrase part toute seule quand il s'arrête, et c'est traduit. Personne n'a besoin de toucher l'écran avec « Enchaîner : oui ».</p>
+ <p class="hint" id="wInfo"></p>
+ <p class="hint">Fais-le <b>en Wi-Fi</b>. Ensuite, la reconnaissance marche même sans réseau (la traduction de phrases libres a toujours besoin d'internet).</p>
+ <button class="save" id="wGo">⬇ Télécharger le moteur vocal</button>
+ <div class="kbar" style="margin-top:12px"><i id="wBar"></i></div>
+ <p class="hint" id="wSt"></p>
 </div>
 <script>
 {
@@ -3085,6 +3098,7 @@ const CHK=[
 ['Téléphone',[
  ['pwa','Passerelle installée sur l’écran d’accueil, ouverte une fois avec internet'],
  ['lang','Langue du pays téléchargée dans Traduire (iPhone) ou Google Traduction (Android)'],
+ ['kbd','iPhone : clavier de la langue du pays ajouté (Réglages → Général → Clavier → Claviers) et coché dans « Langues pour la dictée » — indispensable pour que ton interlocuteur puisse dicter'],
  ['voice','Voix de la langue téléchargée dans les réglages du téléphone'],
  ['maps','Carte du pays téléchargée pour le hors-ligne (Google Maps ou Plans)'],
  ['sim','Forfait international ou eSIM prévu'],
@@ -3447,7 +3461,7 @@ const TOUR=[
 ['👋','Bienvenue dans Passerelle','Ton interprète de poche pour 22 langues et 36 pays, qui marche même sans réseau. Commence par choisir la langue du pays où tu vas :','lang'],
 ['🗣','Montrer une phrase','Cherche en français ou ouvre une rubrique. La phrase s’affiche en haut, à l’envers, pour la personne en face de toi, et elle est lue à voix haute.'],
 ['👂','Comprendre la réponse','Dans l’onglet « 👂 Comprendre », ton interlocuteur peut pointer sa réponse ou taper un prix sur un grand pavé. Tu lis tout en français.'],
-['🎒','Avant de partir','Remplis Ma carte, prends en photo tes papiers, suis la check-list et télécharge la voix de la langue. Tout est expliqué dans le bouton ❓ en haut.','chk']];
+['🎒','Avant de partir','Remplis Ma carte, prends en photo tes papiers, suis la check-list, et sur iPhone ajoute le clavier de la langue du pays (pour que ton interlocuteur puisse dicter). Tout est expliqué dans le bouton ❓ en haut.','chk']];
 let tourI=0;
 function tourUI(){const t=TOUR[tourI];$('tBody').innerHTML=`<div class="te">${t[0]}</div><h3>${esc(t[1])}</h3><p>${esc(t[2])}</p>`+(t[3]==='lang'?`<select class="in1" id="tLang">${LANGS.map(l=>`<option value="${l[0]}" ${l[0]===S.lang?'selected':''}>${esc(l[1])}</option>`).join('')}</select><div class="seg" id="tSex" style="margin-top:10px;justify-content:center"><button data-ts="m" aria-pressed="${S.sex!=='f'}">Je suis un homme</button><button data-ts="f" aria-pressed="${S.sex==='f'}">Je suis une femme</button></div>`:'')+(t[3]==='chk'?`<button class="save" id="tChk" style="background:#2f8f6b">✅ Ouvrir la check-list</button>`:'');
  $('tDots').innerHTML=TOUR.map((_,i)=>`<i class="${i===tourI?'on':''}"></i>`).join('');$('tPrev').style.visibility=tourI?'visible':'hidden';$('tNext').textContent=tourI<TOUR.length-1?'Suivant ›':'C’est parti !';
@@ -3480,6 +3494,93 @@ try{const pc=sessionStorage.getItem('pp-conv');if(pc){sessionStorage.removeItem(
  if(location.search.includes('mic=1'))history.replaceState(history.state,'',location.pathname)}catch(e){}
 /* v42 : sur iPhone, la dictée du clavier est le mode le plus fiable */
 if(IOS&&!S.micKb2){S.micKb2=1;S.micKb=true;S.micFresh=false;save()}
+
+/* ===== v44 : moteur vocal intégré (Whisper, dans l'appli, hors ligne après téléchargement) ===== */
+const WL={fr:'french',en:'english',th:'thai',es:'spanish',it:'italian',pt:'portuguese','pt-BR':'portuguese',de:'german',nl:'dutch',el:'greek',hr:'croatian',tr:'turkish',pl:'polish',cs:'czech',sv:'swedish',ru:'russian',ar:'arabic',hi:'hindi',vi:'vietnamese',id:'indonesian',ja:'japanese',zh:'chinese',ko:'korean'};
+const W={asr:null,loading:null,stream:null,ctx:null,proc:null,who:null,buf:[],pre:[],speaking:false,lastVoice:0,t0:0,floor:0.004,busy:false,rate:48000};
+function wModel(){const g=!!navigator.gpu;const q=S.wQual||'auto';const big=q==='precis'||(q==='auto'&&g);return big?'onnx-community/whisper-base':'onnx-community/whisper-tiny'}
+function wOn(){return S.eng==='w'}
+async function wLoad(progress){
+ if(W.asr)return W.asr;if(W.loading)return W.loading;
+ W.loading=(async()=>{
+  let pipeline;
+  if(window.__ASR_MOCK){W.asr=window.__ASR_MOCK;S.wReady=wModel();save();return W.asr}
+  const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3');
+  pipeline=T.pipeline;try{T.env.allowLocalModels=false;T.env.useBrowserCache=true}catch(e){}
+  const g=!!navigator.gpu;
+  const opt={device:g?'webgpu':'wasm',dtype:g?{encoder_model:'fp32',decoder_model_merged:'q4'}:'q8',progress_callback:progress||(()=>{})};
+  try{W.asr=await pipeline('automatic-speech-recognition',wModel(),opt)}
+  catch(e){if(g){opt.device='wasm';opt.dtype='q8';W.asr=await pipeline('automatic-speech-recognition',wModel(),opt)}else throw e}
+  S.wReady=wModel();save();return W.asr})();
+ try{return await W.loading}catch(e){W.loading=null;throw e}}
+/* micro : un seul flux pour toute la conversation (l'iPhone le garde ouvert sans souci) */
+async function wMic(){
+ if(W.stream&&W.stream.active)return;
+ W.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+ if(!W.ctx){const AC=window.AudioContext||window.webkitAudioContext;W.ctx=new AC()}W.rate=W.ctx.sampleRate;
+ const src=W.ctx.createMediaStreamSource(W.stream);const pr=W.ctx.createScriptProcessor(4096,1,1);W.proc=pr;
+ src.connect(pr);pr.connect(W.ctx.destination);
+ pr.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);const c=new Float32Array(d);
+  let s=0;for(let i=0;i<c.length;i+=4)s+=c[i]*c[i];const rms=Math.sqrt(s/(c.length/4));
+  wLevel(rms);
+  if(!W.who||W.busy||(SS&&SS.speaking)){W.floor=W.floor*.95+rms*.05;W.pre=[];return}
+  const thr=Math.max(.012,W.floor*3.2),now=Date.now();
+  if(rms>thr){W.lastVoice=now;if(!W.speaking){W.speaking=true;W.buf=W.pre.slice();st(W.who==='me'?'Je t’écoute…':'Listening…')}}
+  else if(!W.speaking)W.floor=W.floor*.97+rms*.03;
+  if(W.speaking){W.buf.push(c);
+   const len=W.buf.length*4096/W.rate;
+   if((now-W.lastVoice>(S.wPause||1300)&&len>.6)||len>25)wEnd()}
+  else{W.pre.push(c);if(W.pre.length>3)W.pre.shift();
+   if(now-W.t0>20000&&W.who){const w=W.who;wStop();st(w==='me'?'Je n’ai rien entendu. Touche « Je parle » pour réessayer':'Nothing heard. Tap to speak again');callOn(w==='me'?$('cBm'):$('cTm'))}}}}
+function wLevel(r){const el=W.who==='them'?$('cTm'):W.who==='me'?$('cBm'):null;if(el)el.style.boxShadow='0 0 0 '+Math.min(14,Math.round(r*300))+'px rgba(201,59,46,.35)'}
+function wUI(){const a=W.who;$('cBm').classList.toggle('on',a==='me');$('cTm').classList.toggle('on',a==='them');
+ $('cBm').textContent=W.busy&&W.bw==='me'?'⏳ Je traduis…':a==='me'?'● J’écoute…':'Je parle';
+ $('cTm').textContent=W.busy&&W.bw==='them'?'⏳':a==='them'?'●':(TAP[S.lang]||'Tap to speak');
+ $('cBf').hidden=a!=='me';$('cTf').hidden=a!=='them';if(!a){$('cBm').style.boxShadow='';$('cTm').style.boxShadow=''}}
+function wStop(){W.who=null;W.speaking=false;W.buf=[];wUI()}
+async function wStart(who){callOn(null);if(SS)try{SS.cancel()}catch(e){}
+ if(!W.ctx){const AC=window.AudioContext||window.webkitAudioContext;W.ctx=new AC()}try{W.ctx.resume()}catch(e){}
+ try{await wMic()}catch(e){st('Micro refusé : autorise le micro pour Safari (Réglages → Applis → Safari → Microphone)');return}
+ try{if(W.ctx.state!=='running')await W.ctx.resume()}catch(e){}
+ W.who=who;W.speaking=false;W.buf=[];W.pre=[];W.t0=Date.now();wUI();
+ st(who==='me'?'Parle en français… la traduction part toute seule quand tu t’arrêtes':(TAP[S.lang]?'Speak now…':'Speak now…'))}
+function resample(chunks,from){let n=0;for(const c of chunks)n+=c.length;const a=new Float32Array(n);let o=0;for(const c of chunks){a.set(c,o);o+=c.length}
+ if(from===16000)return a;const r=from/16000,m=Math.floor(a.length/r),b=new Float32Array(m);for(let i=0;i<m;i++){const x=i*r,j=Math.floor(x),f=x-j;b[i]=a[j]*(1-f)+(a[j+1]||0)*f}return b}
+async function wEnd(){const who=W.who;if(!who||W.busy)return;const tail=Math.max(0,Math.floor((Date.now()-W.lastVoice)/1000*W.rate/4096)-2);if(tail&&W.buf.length>tail+2)W.buf.length-=tail;const audio=resample(W.buf,W.rate);W.who=null;W.speaking=false;W.buf=[];
+ if(audio.length<16000*.4){wUI();st('Trop court, réessaie');callOn(who==='me'?$('cBm'):$('cTm'));return}
+ W.busy=true;W.bw=who;wUI();st(who==='me'?'Je comprends ce que tu as dit…':'Understanding…');
+ let text='';const t1=Date.now();
+ try{const asr=await wLoad();const r=await asr(audio,{language:WL[who==='me'?'fr':S.lang]||'english',task:'transcribe'});text=(r&&r.text||'').trim()}
+ catch(e){st('Erreur du moteur vocal : '+(e&&e.message||e));W.busy=false;wUI();return}
+ W.busy=false;W.last=Date.now()-t1;wUI();
+ if(!text||/^\[.*\]$|^\(.*\)$/.test(text)){st(who==='me'?'Je n’ai pas compris, réessaie':'Not understood, try again');callOn(who==='me'?$('cBm'):$('cTm'));return}
+ srcOf(who).textContent=text;doTr(who,text,true)}
+/* téléchargement du moteur */
+function wDlUI(){const g=!!navigator.gpu;$('wInfo').innerHTML=`Modèle : <b>${wModel().split('/')[1]}</b> · ${g?'accélération graphique disponible':'mode standard (plus lent)'} · environ <b>${wModel().includes('base')?'80':'40'} Mo</b>, une seule fois.`;
+ $('wGo').hidden=false;$('wBar').style.width='0%';$('wSt').textContent=S.wReady===wModel()?'Déjà téléchargé ✓':''}
+$('wGo').onclick=async()=>{$('wGo').hidden=true;$('wSt').textContent='Téléchargement…';const files={};
+ try{await wLoad(p=>{if(p&&p.file&&p.total){files[p.file]=[p.loaded||0,p.total];let a=0,b=0;for(const k in files){a+=files[k][0];b+=files[k][1]}$('wBar').style.width=Math.round(a/b*100)+'%';$('wSt').textContent='Téléchargement… '+Math.round(a/1e6)+' / '+Math.round(b/1e6)+' Mo'}});
+  S.eng='w';save();$('wBar').style.width='100%';$('wSt').textContent='Prêt ✓ Le moteur vocal intégré est activé.';engUI()}
+ catch(e){$('wGo').hidden=false;$('wSt').textContent='Échec : '+(e&&e.message||e)+'. Vérifie ta connexion et réessaie.'}};
+function engUI(){if($('engW')){$('engW').classList.toggle('on',wOn());$('engW').textContent=wOn()?'Oui':'Non'}}
+$('engW').onclick=()=>{if(wOn()){S.eng='n';save();engUI();return}if(S.wReady===wModel()){S.eng='w';save();engUI();return}openOv('wdl')};
+$('wQual').value=S.wQual||'auto';$('wQual').onchange=()=>{S.wQual=$('wQual').value;W.asr=null;W.loading=null;save();if(wOn()&&S.wReady!==wModel()){S.eng='n';save();engUI();openOv('wdl')}};
+{const _o6=openOv;openOv=function(id){_o6(id);if(id==='wdl')wDlUI();if(id==='set')engUI()}}
+/* branchement sur la conversation */
+{const _l=listen;listen=function(who,auto){
+  if(!wOn())return _l(who,auto);
+  if(!online()&&false)return;
+  if(W.busy)return;
+  if(W.who===who){if(W.speaking)wEnd();else{wStop();st('Micro coupé')}return}
+  if(S.wReady!==wModel()){openOv('wdl');return}
+  wStart(who);wLoad().catch(()=>{})}}
+{const _f=finish;finish=function(){if(wOn()&&W.who){if(W.speaking)wEnd();else wStop();return}_f()}}
+{const _a=abortSess;abortSess=function(){if(wOn())wStop();_a()}}
+/* mains libres : après la traduction, l'autre personne peut parler directement */
+{const _n=nextTurn;nextTurn=function(who,silent){if(wOn()&&S.chain&&!$('conv').hidden){const nx=other(who);setTimeout(()=>{if(!$('conv').hidden&&!W.who&&!W.busy)wStart(nx)},400);return}_n(who,silent)}}
+{const _oc=openConv;openConv=function(){_oc();if(!wOn()&&IOS&&!S.wAsked&&S.wReady!==wModel()){S.wAsked=1;save();setTimeout(()=>openOv('wdl'),300)}if(wOn()){wLoad().catch(()=>{});st('Moteur vocal intégré : touche « Je parle », parle, et ça part tout seul quand tu t’arrêtes')}}}
+{const _cc=closeConv;closeConv=function(){wStop();_cc()}}
+engUI();
 head();netUI();render();
 }
 </script>
