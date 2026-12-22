@@ -276,7 +276,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 31</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 32</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -2853,8 +2853,9 @@ function listen(who,auto){
   if(s.paused){abortSess();if(auto)nextTurn(other(who),true);st(auto?'À '+(who==='me'?'toi : touche « Je parle »':'ton interlocuteur : il touche son micro'):'Touche à nouveau le micro');return}
   st(who==='me'?'Parle en français, à ton rythme… puis « ✓ Terminé »':'Écoute de ton interlocuteur… puis « ✓ »');
   setTimeout(()=>{if(sess===s&&!s.got&&!fullText(s))offerKb(who,'Je n’entends rien… Parle plus près, ou :')},8000)};
- const busy=SS&&(SS.speaking||SS.pending);if(busy)try{SS.cancel()}catch(e){}
- if(busy||Date.now()-spkEnd<900)setTimeout(go,750);else if(hadRec)setTimeout(go,250);else go()}
+ /* iPhone : le micro doit démarrer tout de suite, dans le toucher, sinon il est refusé sans rien dire */
+ try{SS&&SS.cancel()}catch(e){}
+ go()}
 function callOn(btn){for(const x of ['cBm','cTm','cBk','cTk'])$(x).classList.remove('call');if(btn)btn.classList.add('call')}
 function nextTurn(who,silent){if($('conv').hidden)return;const nx=other(who),btn=nx==='me'?$('cBm'):$('cTm');
  if(S.chain&&SR&&ANDROID&&!silent){listen(nx,true);return}
