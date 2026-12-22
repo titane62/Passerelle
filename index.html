@@ -276,7 +276,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 36</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 37</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -2819,7 +2819,7 @@ async function doTr(who,text,final){
   if(final){const k=who==='me'?L(S.lang)[2]:'fr-FR';st(who==='me'?'Lecture pour ton interlocuteur…':'Lecture en français…');
    if(who==='me')lastT={t,c:k};else lastB={t,c:k};
    const playBtn=who==='me'?$('cTp'):$('cBp');
-   if(S.cVoice===false){playBtn.classList.add('call');st('Traduit (voix coupée 🔇). '+(who==='me'?'À lui de parler.':'À toi de parler.'));nextTurn(who,true);return}
+   if(S.cVoice===false){playBtn.classList.add('call');st('Traduit. '+(who==='me'?'À lui de parler (▶ pour lui faire écouter).':'À toi de parler (▶ pour écouter).'));nextTurn(who,true);return}
    setTimeout(()=>speakThen(t,k,()=>nextTurn(who),()=>{playBtn.classList.add('call');st(who==='me'?'Touche ▶ en haut pour qu’il entende la traduction':'Touche ▶ pour écouter sa réponse');nextTurn(who,true)}),350)}}
  catch(e){if(e.name!=='AbortError'&&final)st(navigator.onLine?'Traduction indisponible, réessaie':'Plus de réseau : passe par les phrases prêtes')}}
 /* micro : reste ouvert jusqu'à « Terminé », reprend après les pauses */
@@ -3450,6 +3450,8 @@ $('hTour').onclick=()=>{$('help').hidden=true;startTour()};
 if(!S.tour)setTimeout(startTour,400);
 if(!S.mig29){S.mig29=1;S.micKb=false;save()}
 $('cLang').onchange=e=>{abortSess();S.lang=e.target.value;$('lang').value=S.lang;fixCountry();save();head();render();micUI();$('cT').textContent='';$('cB').textContent='';$('cTs').textContent='';st('Ton interlocuteur parle maintenant : '+L(S.lang)[1]+'. Il touche son bouton pour parler.')};
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(S.cVoice===undefined&&IOS){S.cVoice=false;save()}
 function cVoiceUI(){$('cVoice').textContent=S.cVoice===false?'🔇':'🔊'}
 $('cVoice').onclick=()=>{S.cVoice=S.cVoice===false;save();cVoiceUI();st(S.cVoice===false?'Voix coupée : les traductions s’affichent sans être lues':'Voix activée')};cVoiceUI();
 head();netUI();render();
