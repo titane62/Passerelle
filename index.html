@@ -281,7 +281,7 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Micro neuf à chaque tour (iPhone)<small>Recharge l'appli entre deux tours de parole pour que le micro fonctionne à chaque fois. Il faut toucher le bouton deux fois.</small></div><button class="tg" id="micFresh"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 46</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 47</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -508,6 +508,7 @@ textarea.in{min-height:80px;resize:vertical}
  <button class="save" id="wGo">⬇ Télécharger le moteur vocal</button>
  <div class="kbar" style="margin-top:12px"><i id="wBar"></i></div>
  <p class="hint" id="wSt"></p>
+ <button class="save" id="wKb" style="background:#8a8079;margin-top:14px">Non merci, utiliser plutôt le clavier</button>
 </div>
 <script>
 {
@@ -3579,6 +3580,7 @@ $('wQual').value=S.wQual||'auto';$('wQual').onchange=()=>{S.wQual=$('wQual').val
 {const _sp=speakThen;speakThen=function(tx,c,cb,of){W.tts=Date.now()+Math.min(30000,2000+String(tx||'').length*90);return _sp(tx,c,function(){W.tts=0;cb&&cb.apply(this,arguments)},of?function(){W.tts=0;of.apply(this,arguments)}:of)}}
 /* branchement sur la conversation */
 {const _l=listen;listen=function(who,auto){
+  if(!wOn()&&IOS&&S.wKb!==true){if(S.wReady===wModel()){S.eng='w';save();engUI()}else{openOv('wdl');return}}
   if(!wOn())return _l(who,auto);
   if(!online()&&false)return;
   if(W.busy)return;
@@ -3592,6 +3594,8 @@ $('wQual').value=S.wQual||'auto';$('wQual').onchange=()=>{S.wQual=$('wQual').val
 {const _oc=openConv;openConv=function(){_oc();if(!wOn()&&IOS&&!S.wAsked&&S.wReady!==wModel()){S.wAsked=1;save();setTimeout(()=>openOv('wdl'),300)}if(wOn()){wLoad().catch(()=>{});st('Moteur vocal intégré : touche « Je parle », parle, et ça part tout seul quand tu t’arrêtes')}}}
 {const _cc=closeConv;closeConv=function(){wStop();_cc()}}
 engUI();
+$('wKb').onclick=()=>{S.wKb=true;S.micKb=true;save();$('wdl').hidden=true;st('Mode clavier : touche « Je parle » puis 🎤 sur le clavier')};
+{const _g=$('wGo').onclick;$('wGo').onclick=async()=>{S.wKb=false;save();await _g()}}
 head();netUI();render();
 }
 </script>
