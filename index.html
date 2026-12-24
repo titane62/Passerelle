@@ -469,6 +469,33 @@ html.bigui .fn button{min-height:72px;font-size:18px}
  #printA4 h1{font-size:20pt;margin:0 0 8mm}#printA4 table{border-collapse:collapse;width:100%}#printA4 th,#printA4 td{border:1px solid #444;padding:5px 8px;text-align:left;vertical-align:top}#printA4 th{width:32%;background:#eee}
  #printA4 .loc{font-size:14pt;font-weight:700;border:2px solid #b91c1c;padding:8px;margin:6mm 0}#printA4 .qr svg{width:55mm!important}#printA4 .ft{color:#666;font-size:9pt}
  html.printing body{overflow:visible;height:auto}}
+/* v54 */
+html.compact .them{display:none}
+html.compact .me{padding-top:calc(10px + env(safe-area-inset-top))}
+html.fullh,html.fullh body{height:var(--appH)!important;min-height:var(--appH)}
+#cmpSeg button{font-size:13px;padding:0 10px}
+.revw{position:fixed;inset:0;z-index:12;background:var(--bg);display:flex;flex-direction:column}
+.revb{flex:1;display:flex;flex-direction:column;min-height:0;padding:calc(12px + env(safe-area-inset-top)) 14px 6px}
+.revb.rot{transform:rotate(180deg);padding:6px 14px calc(12px + env(safe-area-inset-top))}
+.revh{background:var(--hero);background-color:var(--a);color:#fff;border-radius:20px;padding:12px 14px;margin-bottom:8px}
+.revh b{display:block;font-size:clamp(19px,5.4vw,26px);line-height:1.2}.revh small{opacity:.8;font-size:12px}
+.revs{position:relative;margin-bottom:8px}.revs input{width:100%;font-size:19px;padding:13px 46px 13px 16px;border-radius:16px;border:2px solid var(--a);background:var(--card);color:var(--ink)}
+.revs button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:var(--soft)}
+.revl{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:10px}
+.revg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.revc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);min-height:96px}
+.revc span{font-size:28px}.revc b{font-size:15px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.revc small{font-size:10.5px;color:var(--mute)}
+.revc.back{min-height:44px;width:auto;flex-direction:row;font-weight:900;margin-bottom:8px;border-radius:999px;padding:8px 16px}
+.revr{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:8px;font-size:clamp(18px,5vw,22px);line-height:1.25}
+.revn{text-align:center;font-size:40px;color:var(--mute)}
+.bento .w3{grid-column:span 3;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;text-align:left;min-height:70px;background:#fef3c7;border-color:#fcd34d;color:#5c3d00}
+.bento .w3 small{display:block;color:#7c5a10}.bento .w3 b{font-size:30px}
+html.night .bento .w3,html.eco .bento .w3{background:#1a1408;color:#e3c27a;border-color:#4a3a10}
+.bento .w3 span{display:flex;flex-direction:column;gap:2px;font-size:16px}
+.revw .fn button{background:var(--soft);color:var(--ink)}.revw .fn .y{background:var(--sun);color:#1e1e1e}
+.rvr{grid-template-columns:minmax(0,1fr)}.rvr b{font-size:clamp(19px,5.4vw,24px)}
+.rvb{background:var(--hero);background-color:var(--a);color:#fff;border:0}.rvb small{color:rgba(255,255,255,.85)}.rvb::before{display:none}
+#rvQ{margin:6px 0 10px;font-size:18px}
 </style>
 </head>
 <body>
@@ -518,7 +545,7 @@ html.bigui .fn button{min-height:72px;font-size:18px}
  <div class="opt"><div>Micro neuf à chaque tour (iPhone)<small>Recharge l'appli entre deux tours de parole pour que le micro fonctionne à chaque fois. Il faut toucher le bouton deux fois.</small></div><button class="tg" id="micFresh"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 53 · Édition Signature</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 54 · Édition Signature</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -4487,6 +4514,59 @@ TOOLS.push(['prat','qc','📍','Autour de moi','near'],['comp','qj','🔢','Tabl
 {const _o=openOv;openOv=function(id){_o(id);if(id==='near'){nearUI();if(!here)nearPos()}if(id==='tabs')tabsUI()}}
 AIDE.push(['🧓','Confort, famille & autour de moi',`<ul><li>⚙ <b>Mode Confort / Senior</b> : 6 très gros boutons (Parler, Phrases, Mon hôtel, Médecin, Prix, SOS), texte plus grand, voix plus lente.</li><li>⚙ <b>Mains sales / pluie</b> : gros boutons, pratique dans une pochette étanche.</li><li>▣ Ma carte : <b>fiche douane médicale</b> (insuline, pompe, EpiPen, pacemaker) en 3 langues, <b>carte enfant</b>, <b>QR code d’urgence</b> et <b>fiche A4</b> à imprimer.</li><li>📍 <b>Autour de moi</b> : boussole vers ton hôtel sans réseau, recherches près d’ici, mini-guide, carnet de bonnes adresses à partager.</li><li>⚙ <b>Flash / vibration</b> : signal quand une traduction arrive dans le Live.</li><li>⚙ <b>Préparer mon départ</b> : à lancer en Wi-Fi avant de partir.</li></ul>`]);
 themeApply();
+/* ===================== v54 : phrases plein écran sans réseau ===================== */
+if(!S.compact)S.compact='auto';
+const compactOn=()=>S.compact==='on'||(S.compact==='auto'&&!online());
+function compactUI(){document.documentElement.classList.toggle('compact',compactOn())}
+{const _r=render;render=function(){compactUI();_r()}}
+$('q').oninput=render;
+addEventListener('online',compactUI);addEventListener('offline',compactUI);
+{const _s=show;show=function(it,key,force){_s(it,key,force);if(compactOn()){openFull();if(!S.sound&&!force)say(it.tr,true)}}}
+/* favori dans le plein écran */
+{const b=document.createElement('button');b.id='fFav';b.textContent='☆ Favori';$('full').querySelector('.fn').insertBefore(b,$('fFix'));
+ b.onclick=()=>{if(!cur||!cur.key)return;const f=favs();S.fav[S.lang]=f.includes(cur.key)?f.filter(x=>x!==cur.key):[cur.key,...f];save();topUI();fFavUI();if(view===-1||view===-2)render()}}
+function fFavUI(){const b=$('fFav');b.hidden=!(cur&&cur.key);b.textContent=cur&&cur.key&&favs().includes(cur.key)?'★ Favori':'☆ Favori'}
+{const _of=openFull;openFull=function(){_of();fFavUI()}}
+/* réglage */
+{const o=document.createElement('div');o.className='opt';o.innerHTML='<div>Phrases en plein écran<small>Cache la carte du haut : les rubriques prennent tout l’écran et chaque phrase s’affiche en grand pour la personne en face</small></div><div class="seg" id="cmpSeg"><button data-cm="auto">Sans réseau</button><button data-cm="on">Toujours</button><button data-cm="off">Jamais</button></div>';$('sunny').closest('.opt').before(o)}
+$('cmpSeg').onclick=e=>{const b=e.target.closest('[data-cm]');if(!b)return;S.compact=b.dataset.cm;save();setUI();render()};
+{const _s=setUI;setUI=function(){_s();for(const b of $('cmpSeg').children)b.setAttribute('aria-pressed',b.dataset.cm===S.compact)}}
+/* iPhone (appli installée) : occuper tout l'écran jusqu'en bas */
+function fullH(){const st=navigator.standalone===true||(matchMedia&&matchMedia('(display-mode: standalone)').matches);const R=document.documentElement;
+ if(st&&/iPhone|iPad|iPod/.test(navigator.userAgent)){const h=Math.max(innerHeight,(Math.abs(orientation||0)===90?screen.width:screen.height));R.style.setProperty('--appH',h+'px');R.classList.add('fullh')}}
+fullH();addEventListener('resize',fullH);addEventListener('orientationchange',()=>setTimeout(fullH,300));
+AIDE.push(['📵','Sans réseau : phrases en plein écran',`<ul><li>Sans réseau, la carte du haut disparaît : les rubriques et les phrases prennent tout l’écran.</li><li>Touche une phrase : elle s’affiche aussitôt en très grand, retournée vers la personne en face, et elle est lue à voix haute.</li><li>⚙ Réglages → <b>Phrases en plein écran</b> : Sans réseau, Toujours ou Jamais.</li></ul>`]);
+compactUI();
+/* ===================== v54 : « Il me répond » hors ligne (phrases dans sa langue → français) ===================== */
+G.revH='เลือกสิ่งที่คุณอยากพูด พิมพ์คำในภาษาของคุณ หรือเลื่อนดู แล้วแตะประโยค|Elija lo que quiere decir: escriba una palabra en su idioma o desplácese, y toque la frase.|Choose what you want to say: type a word in your language or scroll, then tap the sentence.|Scelga cosa vuole dire: scriva una parola nella sua lingua o scorra, poi tocchi la frase.|Escolha o que quer dizer: escreva uma palavra na sua língua ou deslize, e toque na frase.|Escolha o que quer dizer: digite uma palavra no seu idioma ou role a tela, e toque na frase.|Wählen Sie, was Sie sagen möchten: Tippen Sie ein Wort in Ihrer Sprache oder scrollen Sie, dann tippen Sie auf den Satz.|Kies wat u wilt zeggen: typ een woord in uw taal of scrol, en tik op de zin.|Διαλέξτε τι θέλετε να πείτε: γράψτε μια λέξη στη γλώσσα σας ή κάντε κύλιση και πατήστε τη φράση.|Odaberite što želite reći: upišite riječ na svom jeziku ili listajte, pa dodirnite rečenicu.|Söylemek istediğinizi seçin: kendi dilinizde bir kelime yazın ya da kaydırın, sonra cümleye dokunun.|Proszę wybrać, co chce Pan/Pani powiedzieć: wpisać słowo w swoim języku lub przewinąć i dotknąć zdania.|Vyberte, co chcete říct: napište slovo ve svém jazyce nebo listujte a ťukněte na větu.|Välj vad du vill säga: skriv ett ord på ditt språk eller scrolla, och tryck på meningen.|Выберите, что хотите сказать: напишите слово на своём языке или прокрутите и нажмите на фразу.|اختر ما تريد قوله: اكتب كلمة بلغتك أو مرّر، ثم المس الجملة.|आप जो कहना चाहते हैं चुनिए: अपनी भाषा में एक शब्द लिखिए या स्क्रॉल कीजिए, फिर वाक्य छुइए।|Hãy chọn điều bạn muốn nói: gõ một từ bằng tiếng của bạn hoặc kéo xuống, rồi chạm vào câu.|Pilih yang ingin Anda katakan: ketik kata dalam bahasa Anda atau gulir, lalu sentuh kalimatnya.|言いたいことを選んでください。あなたの言葉で単語を入力するか、スクロールして文をタップしてください。|请选择您想说的话：用您的语言输入一个词或向下滑动，然后点一下句子。|하고 싶은 말을 고르세요. 모국어로 단어를 입력하거나 스크롤한 뒤 문장을 누르세요.';
+G.revS='ค้นหา…|Buscar…|Search…|Cerca…|Procurar…|Buscar…|Suchen…|Zoeken…|Αναζήτηση…|Traži…|Ara…|Szukaj…|Hledat…|Sök…|Поиск…|بحث…|खोजें…|Tìm…|Cari…|検索…|搜索…|검색…';
+{const o=document.createElement('div');o.className='ov rev';o.id='rev';o.hidden=true;o.innerHTML=`<button class="x" data-close="rev" aria-label="Fermer">✕</button>
+ <h2 id="rvT"></h2><p class="hint" id="rvF">Tends le téléphone : il choisit sa phrase dans sa langue, tu la lis en français.</p>
+ <button class="save" id="rvAns" style="width:100%;margin-bottom:8px;background:#8a8079">👉 <span id="rvAnsT"></span></button>
+ <input class="in1" id="rvQ" type="text" autocomplete="off"><div id="rvL"></div>`;document.body.appendChild(o)}
+const rvKeys=()=>keysOf(-1).filter(k=>k[0]!=='m'||true);
+let rvAll=[];
+function revUI(){$('rvT').textContent='🔄 '+twg(G.revH).split(/[:：.。]/)[0];$('rvF').innerHTML=esc(twg(G.revH))+'<br><small>Tends-lui le téléphone : il choisit sa phrase dans sa langue, tu la lis en français.</small>';
+ $('rvAnsT').textContent=tw(HDR.ans);$('rvQ').placeholder=tw(G.revS);$('rvQ').value='';rvAll=rvKeys().map(k=>[k,item(k)]).filter(x=>x[1]&&x[1].tr);revList()}
+function revList(){const q=$('rvQ').value.trim(),nq=norm(q),cjkL=/^(th|ja|zh|ko)$/.test(S.lang);
+ const A=q?rvAll.filter(([,it])=>cjkL?String(it.tr).includes(q):norm(it.tr).includes(nq)):rvAll;let lab='',h='';
+ for(const [k,it] of A.slice(0,q?120:700)){if(!q&&it.lab!==lab){lab=it.lab;h+=`<p class="sec">${esc(lab)}</p>`}h+=`<button class="row rvr" data-rk="${k}"><b>${esc(it.tr)}</b><small>${esc(it.fr)}</small></button>`}
+ $('rvL').innerHTML=h||'<p class="hint">—</p>'}
+$('rvQ').oninput=revList;
+function sayFr(t){if(!SS)return;try{SS.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';const v=voice('fr-FR');if(v)u.voice=v;u.rate=.95;SS.speak(u)}catch(e){}}
+$('rvL').onclick=e=>{const b=e.target.closest('[data-rk]');if(!b)return;const it=item(b.dataset.rk);if(!it)return;
+ cardShow(`<h3>🇫🇷 Il / elle vous dit :</h3><div class="bigt" style="font-size:clamp(30px,9vw,54px)">${esc(it.fr)}</div><div class="fl"><small>${esc(L(S.lang)[1])}</small><div>${esc(it.tr)}</div></div>`,'',true);sayFr(it.fr)};
+$('rvAns').onclick=()=>{$('rev').hidden=true;openAns('six')};
+{const _o=openOv;openOv=function(id){_o(id);if(id==='rev')revUI()}}
+TOOLS.push(['comp','qa','🔄','Il me répond','rev']);
+/* accès rapides : accueil, écran des réponses, plein écran */
+{const _hh=homeHTML;homeHTML=function(){const h=_hh();return h.replace('<div class="bento">','<button class="pass rvb" data-open="rev"><small>Hors ligne</small><span>🔄</span><b>Il me répond dans sa langue</b></button><div class="bento">')}}
+{const b=document.createElement('button');b.textContent='🔄 Il répond';b.id='fRev';$('full').querySelector('.fn').appendChild(b);b.onclick=()=>{$('full').hidden=true;openOv('rev')}}
+{const a=$('aX');if(a){const b=document.createElement('button');b.id='aRev';b.textContent='🔄 Plus de phrases (sa langue)';b.className=a.className;a.parentNode.insertBefore(b,a);b.onclick=()=>{$('answ').hidden=true;openOv('rev')}}}
+AIDE.push(['🔄','Il me répond (hors ligne)',`<ul><li>Sans réseau, ton interlocuteur peut aussi s’exprimer : touche <b>🔄 Il me répond</b> (accueil, plein écran ou écran 👉 des réponses).</li><li>Tends-lui le téléphone : il voit toutes les phrases dans <b>sa</b> langue et peut chercher en tapant un mot dans sa langue.</li><li>Quand il touche une phrase, tu la vois en français en grand, et elle est lue en français.</li><li>Pour une vraie conversation libre sans réseau, utilise 🌐 Appli Traduire avec les langues téléchargées dans l’appli Traduire d’Apple ou Google Traduction.</li></ul>`]);
+let cvFr=null;{const _cs=cardShow;cardShow=function(...a){cvFr=null;_cs(...a)}}
+{const _p=$('cvPlay').onclick;$('cvPlay').onclick=e=>{if(cvFr)sayFr(cvFr);else _p(e)}}
+$('rvL').addEventListener('click',e=>{const b=e.target.closest('[data-rk]');if(b){const it=item(b.dataset.rk);if(it)cvFr=it.fr}});
 
 head();netUI();render();
 }
