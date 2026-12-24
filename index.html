@@ -238,6 +238,171 @@ textarea.in{min-height:80px;resize:vertical}
 .kbo{display:inline-block;margin-left:6px;min-height:34px;padding:0 12px;border-radius:999px;background:var(--sun);color:#1e1e1e;font-weight:900}
 .clang{position:absolute;top:10px;right:12px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--mute)}.clang select{min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--soft);font-weight:900;font-size:14px;padding:0 10px;color:var(--ink);max-width:150px}
 #wdl,#trApp{z-index:14}
+
+/* ===== v51 Édition Signature : boarding pass & bento ===== */
+:root{--a2:#2a9db5;--hero:linear-gradient(140deg,var(--a),var(--a2));--r:22px;--sh:0 1px 2px rgba(20,20,40,.05),0 8px 24px rgba(20,20,40,.08);--fs:clamp(15px,4.2vw,18px)}
+html.fem{color-scheme:light;--bg:#FFF5F7;--ink:#3b1f2b;--soft:#fde4ec;--mute:#9d6b7d;--card:#fff;--line:#f9d3de;--a:#EC4899;--a2:#E11D48;--sun:#FDBA74;--hero:linear-gradient(140deg,#EC4899 0%,#FB7185 55%,#FDBA74 100%)}
+html.eco{color-scheme:dark;--bg:#000;--ink:#e8e8e8;--soft:#161616;--mute:#9a9a9a;--card:#0c0c0c;--line:#262626;--a:#2f5252;--a2:#2f5252;--hero:#101c1c;--sh:none}
+html.eco *,html.eco *::before,html.eco *::after{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+html.eco .deco{display:none}
+html.sunny{--hero:#003d40;--a2:#003d40;--sh:none}
+body,.me,.row,.tile,.ov,.save,.ib,.them,.full,.cardv,.dock,.dock button,.bar select,.golive{transition:background-color .4s,color .4s,border-color .4s,background .4s}
+body{font-size:var(--fs)}
+/* en-tête */
+.bar{gap:6px}
+.bar select{background:var(--hero);background-color:var(--a)}
+#sexQ{min-width:48px;padding:0 10px;font-size:15px;background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+#sexQ b{color:var(--a)}
+.strip{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:-2px 2px 8px;font-size:12.5px;color:var(--mute);font-weight:700}
+.strip .clk2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip .clk2 b{color:var(--ink)}
+.strip .sr{display:flex;gap:6px;align-items:center;flex:none}
+#offB{border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;background:#d8f0e2;color:#1f6b45;min-height:30px}
+#offB.no{background:#fff1d6;color:#8a5a00}
+.strip #netBtn{min-height:30px;font-size:12px;padding:0 10px}
+/* carte Hero */
+.them{flex:0 0 38%;margin:calc(8px + env(safe-area-inset-top)) 10px 0;border-radius:28px;background:var(--a);background:var(--hero);box-shadow:var(--sh)}
+.them .tin{padding:16px 18px 14px;gap:6px}
+.perf{display:block;align-self:stretch;border-top:2px dashed rgba(255,255,255,.38);margin:8px -18px 0;position:relative}
+.perf::before,.perf::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg)}
+.perf::before{left:-10px}.perf::after{right:-10px}
+.lbl{display:flex;align-items:center;gap:8px;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+.pst{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.22);font-size:13px;letter-spacing:0;text-transform:none}
+.msg{font-size:clamp(24px,7.4vw,46px);letter-spacing:-.01em}
+.tpr{font-size:clamp(14px,4vw,19px);font-style:italic;color:#fff;opacity:.92;max-width:30ch;overflow-wrap:anywhere}
+html.novoice .tpr{font-size:clamp(19px,5.6vw,28px);font-weight:800;opacity:1;background:rgba(0,0,0,.18);padding:2px 10px;border-radius:10px}
+.nov{font-size:12px;font-weight:800;background:rgba(0,0,0,.25);border-radius:999px;padding:4px 10px}
+.wave{display:flex;gap:4px;align-items:flex-end;height:18px;opacity:0;transition:opacity .2s}
+html.speaking .wave{opacity:1}
+.wave i{width:4px;height:6px;border-radius:2px;background:#fff;display:block}
+html.speaking .wave i{animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.12s!important}.wave i:nth-child(3){animation-delay:.24s!important}.wave i:nth-child(4){animation-delay:.36s!important}.wave i:nth-child(5){animation-delay:.48s!important}
+@keyframes wv{0%,100%{height:5px}50%{height:18px}}
+.ta{gap:8px;margin-top:10px;position:relative;z-index:1}
+.play{width:58px;height:58px}
+.sm{width:46px;height:46px;font-size:17px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* accueil bento */
+.me{padding:10px 14px 0}
+.list{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.favrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}
+.favrow::-webkit-scrollbar{display:none}
+.row.chip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:0 0 auto;width:auto;max-width:72%;margin:0;padding:10px 14px;border-radius:18px;box-shadow:var(--sh);border:1px solid var(--line)}
+.row.chip small{font-size:11.5px}
+.row.chip b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.bento button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;gap:2px;min-height:84px;padding:12px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);font-weight:900;font-size:14px;line-height:1.15}
+.bento button b{font-size:24px;line-height:1}
+.bento button small{font-weight:700;font-size:11.5px;color:var(--mute)}
+.bento .w2{grid-column:span 2;background:var(--hero);background-color:var(--a);color:#fff;border:0}
+.bento .w2 small{color:rgba(255,255,255,.85)}
+.bento .lost{background:#fff1e6;color:#7a3410;border-color:#f6cfae}
+html.eco .bento .lost{background:#1a120c;color:#f0b98d}
+.pass{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;padding:12px 14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);margin-bottom:10px;position:relative;overflow:hidden}
+.pass::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--a)}
+.pass small{color:var(--mute);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.pass b{font-size:17px}
+.pass span{grid-row:span 2;align-self:center;font-size:26px}
+.golive{border-radius:var(--r);background:var(--hero);background-color:var(--a);box-shadow:var(--sh)}
+.gtabs button{border-radius:999px}
+.quick button{border-radius:var(--r);box-shadow:var(--sh)}
+.row{border-radius:18px;box-shadow:0 1px 2px rgba(20,20,40,.04)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid .tile{min-height:78px;border-radius:var(--r);border-left-width:1px;box-shadow:var(--sh);position:relative;overflow:hidden;padding:12px 14px}
+.grid .tile::before{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:var(--c,var(--a));opacity:.16}
+.grid .tile:nth-child(6n+1){grid-column:span 2;min-height:92px;font-size:17px}
+.sec{text-transform:uppercase;letter-spacing:.07em;font-size:11.5px;margin:10px 2px 8px}
+.ov h2{font-size:clamp(24px,7vw,30px);letter-spacing:-.01em}
+.save,.go{border-radius:18px}
+/* dock */
+.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;border-radius:26px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);box-shadow:0 10px 30px rgba(20,20,40,.18);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;border-radius:20px;font-size:11px;font-weight:800;color:var(--mute)}
+.dock button b{font-size:20px;line-height:1.1}
+.dock button[aria-current="true"]{background:var(--a);color:#fff}
+html.sunny .dock{background:#fff;border:2px solid #000}
+/* plein écran + verrou */
+.full{background:var(--hero);background-color:var(--a)}
+.fn{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fn .lockB{font-size:20px}
+.locked .fn button:not(.lockB){visibility:hidden}
+.locked .fb,.locked .cb{pointer-events:none}
+.locked .lockB{background:#fff!important;color:#111!important}
+.lockT{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:rgba(0,0,0,.7);color:#fff;font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.fb .p{font-size:clamp(18px,5vw,26px)}
+html.novoice .fb .p{font-size:clamp(24px,7vw,38px);font-weight:800}
+/* 6 réponses */
+#aGrid.six{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#aGrid.six .an{min-height:min(22vh,150px);justify-content:center;border-radius:24px}
+#aGrid.six .an .e{font-size:40px}
+#aGrid.six .an b{font-size:clamp(24px,7vw,36px)}
+/* cartes à montrer */
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.dgrid button{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border-radius:18px;background:var(--card);border:2px solid var(--line);font-weight:800;min-height:64px;line-height:1.15}
+.dgrid button[aria-pressed="true"]{border-color:#b93a32;background:#fde3df;color:#7a1d16}
+.no-ic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;font-size:28px}
+.no-ic::after{content:"";position:absolute;inset:2px;border:4px solid #d92d20;border-radius:50%;background:linear-gradient(45deg,transparent 45%,#d92d20 45%,#d92d20 55%,transparent 55%)}
+.dshow{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.dshow div{display:flex;align-items:center;gap:14px;background:#fff;color:#1e1e1e;border-radius:18px;padding:10px 14px;text-align:left}
+.dshow b{font-size:clamp(22px,6.4vw,34px);line-height:1.15}
+.dshow small{display:block;font-size:13px;opacity:.65;font-weight:700}
+.dshow .no-ic{width:56px;height:56px;font-size:34px}
+.body{display:flex;gap:12px;align-items:flex-start}
+.body svg{flex:0 0 46%;max-width:200px}
+.body svg [data-bp]{fill:var(--soft);stroke:var(--mute);stroke-width:2;cursor:pointer}
+.body svg [data-bp].on{fill:#f87171;stroke:#b91c1c}
+.bpl{display:flex;flex-direction:column;gap:6px;flex:1}
+.bpl button{min-height:44px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-weight:800;text-align:left;padding:0 12px}
+.bpl button[aria-pressed="true"]{border-color:#b91c1c;background:#fde3df;color:#7a1d16}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 14px}
+.scale button{min-height:56px;border-radius:14px;font-weight:900;font-size:20px;color:#1e1e1e;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.scale button small{font-size:16px}
+.scale button[aria-pressed="true"]{outline:4px solid var(--ink);outline-offset:1px}
+.pbig{font-size:clamp(40px,12vw,72px);font-weight:900}
+/* horloge */
+.clkw{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 12px}
+.clkw svg{width:min(62vw,240px);height:auto}
+.clkd{font-size:clamp(44px,14vw,84px);font-weight:900;letter-spacing:.02em;line-height:1}
+.clkl{font-size:22px;font-weight:800;color:var(--mute)}
+.tadj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.tadj button{min-height:48px;border-radius:14px;background:var(--soft);font-weight:900}
+/* vol & plans */
+.bp{border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden;margin-bottom:12px}
+.bp .bh{background:var(--hero);background-color:var(--a);color:#fff;padding:14px 16px}
+.bp .bh small{opacity:.85;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.bp .bh b{display:block;font-size:26px;letter-spacing:.02em}
+.bp .bg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:14px 16px;border-top:2px dashed var(--line)}
+.bp .bg small{display:block;color:var(--mute);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.bp .bg b{font-size:17px;overflow-wrap:anywhere}
+.bp .bg .w{grid-column:span 2}
+.bp .code{font-size:28px;letter-spacing:.12em;font-family:ui-monospace,Menlo,monospace}
+.plan{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;margin-bottom:8px;box-shadow:var(--sh)}
+.plan img{width:72px;height:72px;object-fit:cover;border-radius:12px;background:var(--soft)}
+.plan b{display:block}.plan small{color:var(--mute)}
+.plan button{width:40px;height:40px;border-radius:50%;background:var(--soft)}
+.planv{position:fixed;inset:0;z-index:13;background:#000;color:#fff;display:flex;flex-direction:column}
+.planv .pz{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:flex-start;justify-content:center}
+.planv img{width:100%;height:auto;touch-action:pinch-zoom pan-x pan-y}
+.planv img.z{width:250%;max-width:none}
+.planv .ph{padding:calc(10px + env(safe-area-inset-top)) 16px 8px;font-weight:900;font-size:19px}
+.planv .ph small{display:block;font-weight:700;opacity:.8;font-size:15px}
+.cb img.hmap{width:100%;max-height:38vh;object-fit:contain;border-radius:16px;background:#fff;margin-top:10px}
+.cb .tel{display:inline-block;margin-top:10px;font-size:28px;font-weight:900;color:inherit}
+.budget{border-radius:var(--r);background:var(--hero);background-color:var(--a);color:#fff;padding:14px 16px;margin-bottom:12px;box-shadow:var(--sh)}
+.budget b{display:block;font-size:clamp(24px,7vw,32px);line-height:1.15}
+.budget small{opacity:.9;font-weight:700}
+.qamt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0}
+.qamt button,.tipb button{min-height:44px;border-radius:12px;background:var(--soft);font-weight:900;font-size:14px}
+.tipb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0}
+.tipr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-weight:800}
+.oi{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px;font-weight:700}
+.oi small{display:block;color:var(--mute);font-weight:600}
+.medbig{width:100%;min-height:76px;border-radius:22px;background:#d92d20;color:#fff;font-weight:900;font-size:21px;margin:4px 0 12px;box-shadow:0 10px 24px rgba(217,45,32,.35)}
+.firm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.firm button{min-height:62px;border-radius:16px;background:#2b2b2b;color:#fff;font-weight:800;text-align:left;padding:8px 12px;line-height:1.15;font-size:14px}
+.emb{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.emb a{font-weight:900;font-size:20px;color:var(--a)}
+html.fem .tile,html.fem .row,html.fem .bento button{border-color:#f9d3de}
+.lrow{display:flex;align-items:center;gap:8px}
+.tipb button.on{background:var(--a);color:#fff}
 </style>
 </head>
 <body>
@@ -275,13 +440,15 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="opt"><div>Face à face<small>Texte du haut retourné vers ton interlocuteur</small></div><button class="tg" id="flip"></button></div>
  <div class="opt"><div>Taille du texte<small>Phrases et menus</small></div><div class="seg" id="zSeg"><button data-z="0.9">A-</button><button data-z="1">A</button><button data-z="1.15">A+</button><button data-z="1.3">A++</button></div></div>
  <div class="opt"><div>Plein soleil<small>Contraste fort pour lire dehors</small></div><button class="tg" id="sunny"></button></div>
+ <div class="opt"><div>Économie de batterie<small>Fond noir, sans animations ni flous : pour tenir toute la journée en mode avion</small></div><button class="tg" id="eco"></button></div>
+ <div class="opt"><div>Thème selon le profil<small>Interface rose en mode Femme</small></div><button class="tg" id="sexTheme"></button></div>
  <div class="opt"><div>Moteur vocal intégré<small>Reconnaissance de la voix dans l'appli (Whisper) : conversation vraiment vocale sur iPhone, même hors ligne. Téléchargement unique.</small></div><button class="tg" id="engW"></button></div>
  <div class="opt"><div>Texte en direct<small>Affiche la phrase pendant qu'on parle. Sur iPhone, ça peut hacher le son : laisse sur Non</small></div><button class="tg" id="wLive"></button></div>
  <div class="opt"><div>Qualité du moteur vocal<small>Rapide = plus léger · Précis = meilleur, plus lent</small></div><select class="in1" id="wQual" style="max-width:150px"><option value="auto">Auto</option><option value="rapide">Rapide</option><option value="precis">Précis</option></select></div>
  <div class="opt"><div>Micro neuf à chaque tour (iPhone)<small>Recharge l'appli entre deux tours de parole pour que le micro fonctionne à chaque fois. Il faut toucher le bouton deux fois.</small></div><button class="tg" id="micFresh"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 50</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 51 · Édition Signature</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
@@ -510,6 +677,111 @@ textarea.in{min-height:80px;resize:vertical}
  <p class="hint" id="wSt"></p>
  <button class="save" id="wKb" style="background:#8a8079;margin-top:14px">Non merci, utiliser plutôt le clavier</button>
 </div>
+
+<nav class="dock" id="dock" aria-label="Navigation">
+ <button data-dk="ph" aria-current="true"><b>💬</b>Phrases</button>
+ <button data-dk="live"><b>🎙</b>Live</button>
+ <button data-dk="answ"><b>👉</b>Pointer</button>
+ <button data-dk="price"><b>⚖</b>Prix</button>
+ <button data-dk="card"><b>▣</b>Ma carte</button>
+</nav>
+
+<div class="ov" id="fta" hidden>
+ <button class="x" data-close="fta" aria-label="Fermer">✕</button>
+ <h2>Montrer un texte</h2>
+ <p class="hint">Tape ou colle n'importe quelle phrase (par exemple une traduction copiée) : elle s'affiche en très grand, retournée vers la personne en face.</p>
+ <button class="save" id="ftPaste" style="width:100%;margin-bottom:10px">📋 Coller et montrer tout de suite</button>
+ <textarea class="in" id="ftT" rows="4" placeholder="Écris ou colle ici…"></textarea>
+ <div class="row2" style="margin-top:8px"><button class="save" id="ftGo">⤢ Montrer retourné</button><button class="save" id="ftGo2" style="background:#8a8079">Montrer à l'endroit</button></div>
+ <p class="sec">Derniers textes montrés</p><div id="ftL"></div>
+</div>
+
+<div class="ov" id="trip" hidden>
+ <button class="x" data-close="trip" aria-label="Fermer">✕</button>
+ <h2>Mon vol & ma réservation</h2>
+ <div id="tpView"></div>
+ <p class="hint">Tout reste sur ce téléphone, même sans réseau. Remplis ce que tu connais.</p>
+ <div class="row2"><div><label class="lab" for="tpFl">N° de vol</label><input class="in1" id="tpFl" placeholder="TG 931" autocapitalize="characters"></div><div><label class="lab" for="tpAir">Compagnie</label><input class="in1" id="tpAir" placeholder="Thai Airways"></div></div>
+ <div class="row2"><div><label class="lab" for="tpDt">Départ (date, heure)</label><input class="in1" id="tpDt" type="datetime-local"></div><div><label class="lab" for="tpGt">Terminal / porte</label><input class="in1" id="tpGt" placeholder="T1 · porte E5"></div></div>
+ <label class="lab" for="tpRt">Trajet</label><input class="in1" id="tpRt" placeholder="CDG → BKK">
+ <p class="sec">Hébergement</p>
+ <label class="lab" for="tpHn">Nom de l'hôtel</label><input class="in1" id="tpHn">
+ <label class="lab" for="tpHa">Adresse en écriture locale (copie-la depuis ta réservation)</label><textarea class="in" id="tpHa" rows="3"></textarea>
+ <label class="lab" for="tpHt">Téléphone de l'hôtel</label><input class="in1" id="tpHt" inputmode="tel" placeholder="+66 …">
+ <div class="row2"><div><label class="lab" for="tpBk">N° de réservation</label><input class="in1" id="tpBk" autocapitalize="characters"></div><div><label class="lab" for="tpCd">Code d'entrée / boîte à clés</label><input class="in1" id="tpCd"></div></div>
+ <label class="lab">Capture du plan de l'hôtel</label>
+ <div class="row2"><label class="save" style="display:flex;align-items:center;justify-content:center">🗺 Choisir une image<input type="file" id="tpMap" accept="image/*" hidden></label><button class="save" id="tpMapX" style="background:#8a8079">Retirer le plan</button></div>
+ <p class="hint" id="tpMapS"></p>
+ <label class="lab" for="tpNo">Notes</label><textarea class="in" id="tpNo" rows="2" placeholder="Check-out 12 h, petit-déjeuner 7 h–10 h…"></textarea>
+ <div class="row2" style="margin-top:10px"><button class="save" id="tpShow">🛎 Montrer à la réception</button><button class="save" id="tpHome">🏨 Retour à l'hôtel</button></div>
+</div>
+
+<div class="ov" id="plans" hidden>
+ <button class="x" data-close="plans" aria-label="Fermer">✕</button>
+ <h2>Plans hors ligne</h2>
+ <p class="hint">Avant de partir ou avec le Wi-Fi de l'hôtel, fais une capture d'écran de tes itinéraires (aéroport → hôtel, hôtel → plage, gare…) et ajoute-la ici. Elle reste lisible sans réseau.</p>
+ <div id="plL"></div>
+ <p class="sec">Ajouter un plan</p>
+ <label class="lab" for="plT">Titre</label><input class="in1" id="plT" placeholder="Aéroport → hôtel">
+ <label class="lab" for="plN">Note</label><input class="in1" id="plN" placeholder="Bus S1, descendre au 3e arrêt">
+ <label class="save" style="display:flex;align-items:center;justify-content:center;margin-top:10px">📷 Choisir la capture et enregistrer<input type="file" id="plF" accept="image/*" hidden></label>
+</div>
+<div class="planv" id="planV" hidden>
+ <div class="ph" id="pvT"></div>
+ <div class="pz"><img id="pvI" alt=""></div>
+ <div class="fn" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button id="pvZ">🔍 Zoom</button><button id="pvD">🗑 Supprimer</button><button id="pvX">Fermer</button></div>
+</div>
+
+<div class="ov" id="clock" hidden>
+ <button class="x" data-close="clock" aria-label="Fermer">✕</button>
+ <h2>Horloge & heures</h2>
+ <p class="hint">Pour éviter les malentendus sur un horaire de bus, de check-out ou de rendez-vous : règle l'heure, puis montre-la.</p>
+ <div class="clkw" id="ckW"></div>
+ <div class="tadj"><button data-ck="-60">−1 h</button><button data-ck="-15">−15 min</button><button data-ck="15">+15 min</button><button data-ck="60">+1 h</button></div>
+ <div class="row2"><input class="in1" id="ckIn" type="time"><button class="save" id="ckNow">Maintenant (ici)</button></div>
+ <button class="save" id="ckShow" style="width:100%;margin-top:10px">⤢ Montrer cette heure</button>
+</div>
+
+<div class="ov" id="diet" hidden>
+ <button class="x" data-close="diet" aria-label="Fermer">✕</button>
+ <h2>Sans… (au restaurant)</h2>
+ <p class="hint">Coche ce que tu ne veux pas dans ton plat, puis montre l'écran au serveur. Ton choix reste enregistré.</p>
+ <div class="dgrid" id="dgL"></div>
+ <button class="save" id="dgShow" style="width:100%">⤢ Montrer au serveur</button>
+ <p class="hint">Pour une vraie allergie, montre aussi ▣ Ma carte (alerte allergies).</p>
+</div>
+
+<div class="ov" id="pain" hidden>
+ <button class="x" data-close="pain" aria-label="Fermer">✕</button>
+ <h2>Où as-tu mal ?</h2>
+ <p class="hint">Touche le corps ou les boutons, choisis la force de la douleur, puis montre l'écran au médecin ou au pharmacien.</p>
+ <div class="body">
+  <svg viewBox="0 0 120 260" aria-label="Silhouette">
+   <circle data-bp="head" cx="60" cy="26" r="20"/>
+   <rect data-bp="throat" x="50" y="46" width="20" height="14" rx="5"/>
+   <rect data-bp="chest" x="34" y="60" width="52" height="38" rx="12"/>
+   <rect data-bp="belly" x="36" y="98" width="48" height="40" rx="12"/>
+   <rect data-bp="arm" x="12" y="62" width="18" height="84" rx="9"/>
+   <rect data-bp="arm" x="90" y="62" width="18" height="84" rx="9"/>
+   <rect data-bp="leg" x="38" y="140" width="20" height="92" rx="9"/>
+   <rect data-bp="leg" x="62" y="140" width="20" height="92" rx="9"/>
+   <ellipse data-bp="foot" cx="46" cy="246" rx="14" ry="8"/>
+   <ellipse data-bp="foot" cx="74" cy="246" rx="14" ry="8"/>
+  </svg>
+  <div class="bpl" id="bpL"></div>
+ </div>
+ <p class="sec">Force de la douleur</p>
+ <div class="scale" id="pnS"></div>
+ <button class="save" id="pnShow" style="width:100%">⤢ Montrer au médecin</button>
+</div>
+
+<div class="ov" id="offi" hidden>
+ <button class="x" data-close="offi" aria-label="Fermer">✕</button>
+ <h2>Prêt sans réseau ?</h2>
+ <div id="ofL"></div>
+ <p class="hint">Après chaque mise à jour, ouvre l'appli une fois avec internet : elle se garde ensuite dans le téléphone. En mode avion, tout ce qui est coché fonctionne.</p>
+</div>
+
 <script>
 {
 let S={sex:'m'};
@@ -3608,6 +3880,295 @@ $('wKb').onclick=()=>{S.wKb=true;S.micKb=true;save();$('wdl').hidden=true;st('Mo
 {const _g=$('wGo').onclick;$('wGo').onclick=async()=>{S.wKb=false;save();await _g()}}
 /* v50 : retour à la conversation d'origine (micro direct de Safari, voix activée) */
 if(!S.mig50){S.mig50=1;S.eng='n';S.micKb=false;S.micFresh=false;S.wKb=true;S.wAsked=1;S.cVoice=true;S.chain=true;save();try{cVoiceUI()}catch(e){}}
+
+/* ===================== v51 : Édition Signature ===================== */
+const twg=r=>tw(r).replace(/⟨([^\/⟩]*)\/([^⟩]*)⟩/g,(_,a,b)=>S.sex==='f'?b:a);
+const frg=s=>s.replace(/⟨([^\/⟩]*)\/([^⟩]*)⟩/g,(_,a,b)=>S.sex==='f'?b:a);
+const G={
+lost:'ขอโทษ{p} {i}หลงทาง ช่วย{i}หน่อยได้ไหม{q}|Perdone, estoy ⟨perdido/perdida⟩. ¿Me puede ayudar, por favor?|Excuse me, I’m lost. Can you help me, please?|Mi scusi, mi sono ⟨perso/persa⟩. Può aiutarmi, per favore?|Desculpe, estou ⟨perdido/perdida⟩. Pode ajudar-me, por favor?|Com licença, estou ⟨perdido/perdida⟩. Pode me ajudar, por favor?|Entschuldigung, ich habe mich verlaufen. Können Sie mir bitte helfen?|Pardon, ik ben verdwaald. Kunt u mij alstublieft helpen?|Συγγνώμη, έχω χαθεί. Μπορείτε να με βοηθήσετε, παρακαλώ;|Oprostite, ⟨izgubio/izgubila⟩ sam se. Možete li mi pomoći, molim vas?|Affedersiniz, kayboldum. Bana yardım edebilir misiniz, lütfen?|Przepraszam, ⟨zgubiłem/zgubiłam⟩ się. Czy mogę prosić o pomoc?|Promiňte, ⟨ztratil/ztratila⟩ jsem se. Můžete mi prosím pomoct?|Ursäkta, jag har gått vilse. Kan du hjälpa mig, tack?|Извините, я ⟨заблудился/заблудилась⟩. Помогите мне, пожалуйста.|عفواً، أنا ⟨تائه/تائهة⟩. هل يمكنك مساعدتي من فضلك؟|माफ़ कीजिए, मैं रास्ता ⟨भूल गया/भूल गई⟩ हूँ। क्या आप मेरी मदद कर सकते हैं?|Xin lỗi, tôi bị lạc đường. Bạn có thể giúp tôi được không?|Permisi, saya tersesat. Bisa tolong bantu saya?|すみません、道に迷いました。助けていただけますか？|不好意思，我迷路了。可以帮帮我吗？|실례합니다, 길을 잃었어요. 도와주시겠어요?',
+seek:'{i}กำลังหาที่อยู่นี้{p}|Busco esta dirección:|I’m looking for this address:|Cerco questo indirizzo:|Procuro esta morada:|Estou procurando este endereço:|Ich suche diese Adresse:|Ik zoek dit adres:|Ψάχνω αυτή τη διεύθυνση:|Tražim ovu adresu:|Bu adresi arıyorum:|Szukam tego adresu:|Hledám tuto adresu:|Jag letar efter den här adressen:|Я ищу этот адрес:|أبحث عن هذا العنوان:|मैं यह पता ⟨ढूँढ रहा/ढूँढ रही⟩ हूँ:|Tôi đang tìm địa chỉ này:|Saya mencari alamat ini:|この住所を探しています：|我在找这个地址：|이 주소를 찾고 있어요:',
+resa:'{i}จองห้องไว้แล้ว{p}|Tengo una reserva.|I have a reservation.|Ho una prenotazione.|Tenho uma reserva.|Tenho uma reserva.|Ich habe eine Reservierung.|Ik heb een reservering.|Έχω κάνει κράτηση.|Imam rezervaciju.|Rezervasyonum var.|Mam rezerwację.|Mám rezervaci.|Jag har en bokning.|У меня есть бронь.|لدي حجز.|मेरी बुकिंग है।|Tôi đã đặt phòng.|Saya sudah reservasi.|予約しています。|我有预订。|예약했어요.',
+time:'เวลานี้{p}|A esta hora:|At this time:|A quest’ora:|A esta hora:|Neste horário:|Um diese Uhrzeit:|Om deze tijd:|Αυτή την ώρα:|U ovo vrijeme:|Bu saatte:|O tej godzinie:|V tento čas:|Vid den här tiden:|В это время:|في هذا الوقت:|इस समय:|Vào giờ này:|Pada jam ini:|この時間に：|这个时间：|이 시간에:',
+diet:'ขอแบบนี้นะ{p}|Por favor, mi plato:|Please, for my dish:|Per favore, il mio piatto:|Por favor, o meu prato:|Por favor, meu prato:|Bitte, mein Gericht:|Alstublieft, mijn gerecht:|Παρακαλώ, το πιάτο μου:|Molim vas, moje jelo:|Lütfen yemeğim:|Proszę, moje danie:|Prosím, moje jídlo:|Snälla, min rätt:|Пожалуйста, моё блюдо:|من فضلك، طبقي:|कृपया, मेरा खाना:|Làm ơn, món của tôi:|Tolong, makanan saya:|お願いします、私の料理は：|我的菜请：|제 음식은요:',
+hurt:'เจ็บตรงนี้{p}|Me duele aquí:|It hurts here:|Mi fa male qui:|Dói-me aqui:|Está doendo aqui:|Es tut hier weh:|Het doet hier pijn:|Πονάω εδώ:|Boli me ovdje:|Burası ağrıyor:|Boli mnie tutaj:|Bolí mě tady:|Det gör ont här:|Болит здесь:|يؤلمني هنا:|यहाँ दर्द है:|Tôi đau ở đây:|Sakit di sini:|ここが痛いです：|这里疼：|여기가 아파요:',
+lvl:'ระดับความเจ็บ X จาก 10|Dolor: X de 10|Pain: X out of 10|Dolore: X su 10|Dor: X em 10|Dor: X de 10|Schmerz: X von 10|Pijn: X op 10|Πόνος: X στα 10|Bol: X od 10|Ağrı: 10 üzerinden X|Ból: X na 10|Bolest: X z 10|Smärta: X av 10|Боль: X из 10|الألم: X من 10|दर्द: 10 में से X|Mức đau: X trên 10|Nyeri: X dari 10|痛み：10段階中 X|疼痛程度：X／10|통증: 10점 중 X',
+no:'ไม่เป็นไร ขอบคุณ{p} ไม่สนใจ{p}|No, gracias, no me interesa.|No thank you, I’m not interested.|No grazie, non mi interessa.|Não, obrigad⟨o/a⟩, não estou ⟨interessado/interessada⟩.|Não, obrigad⟨o/a⟩, não tenho interesse.|Nein danke, kein Interesse.|Nee, dank u, ik heb geen interesse.|Όχι, ευχαριστώ, δεν με ενδιαφέρει.|Ne, hvala, ne zanima me.|Hayır teşekkürler, ilgilenmiyorum.|Nie, dziękuję, nie jestem ⟨zainteresowany/zainteresowana⟩.|Ne, děkuji, nemám zájem.|Nej tack, jag är inte intresserad.|Нет, спасибо, мне не интересно.|لا شكراً، لست ⟨مهتماً/مهتمة⟩.|नहीं, धन्यवाद, मुझे दिलचस्पी नहीं है।|Không, cảm ơn, tôi không quan tâm.|Tidak, terima kasih, saya tidak tertarik.|いいえ、結構です。興味ありません。|不用了，谢谢，我不感兴趣。|아니요, 괜찮아요. 관심 없어요.',
+alone:'อย่ามายุ่งกับ{i}!|¡Déjeme en paz!|Leave me alone!|Mi lasci in pace!|Deixe-me em paz!|Me deixe em paz!|Lassen Sie mich in Ruhe!|Laat me met rust!|Αφήστε με ήσυχ⟨ο/η⟩!|Ostavite me na miru!|Beni rahat bırakın!|Proszę zostawić mnie w spokoju!|Nechte mě být!|Lämna mig ifred!|Оставьте меня в покое!|اتركني وشأني!|मुझे ⟨अकेला/अकेली⟩ छोड़ दीजिए!|Để tôi yên!|Jangan ganggu saya!|放っておいてください！|别烦我！|저 좀 내버려 두세요!',
+police:'{i}จะโทรเรียกตำรวจ!|Voy a llamar a la policía.|I’m going to call the police.|Adesso chiamo la polizia.|Vou chamar a polícia.|Vou chamar a polícia.|Ich rufe die Polizei.|Ik bel de politie.|Θα καλέσω την αστυνομία.|Zvat ću policiju.|Polisi arayacağım.|Zadzwonię na policję.|Zavolám policii.|Jag ringer polisen.|Я вызову полицию.|سأتصل بالشرطة.|मैं पुलिस को ⟨बुलाऊँगा/बुलाऊँगी⟩।|Tôi sẽ gọi cảnh sát.|Saya akan panggil polisi.|警察を呼びます。|我要报警了。|경찰 부를 거예요.',
+help:'ช่วยด้วย! เรียกตำรวจที!|¡Socorro! ¡Llamen a la policía!|Help! Call the police!|Aiuto! Chiamate la polizia!|Socorro! Chamem a polícia!|Socorro! Chamem a polícia!|Hilfe! Rufen Sie die Polizei!|Help! Bel de politie!|Βοήθεια! Καλέστε την αστυνομία!|Upomoć! Zovite policiju!|İmdat! Polisi arayın!|Pomocy! Wezwijcie policję!|Pomoc! Zavolejte policii!|Hjälp! Ring polisen!|Помогите! Вызовите полицию!|النجدة! اتصلوا بالشرطة!|बचाओ! पुलिस को बुलाओ!|Cứu tôi với! Gọi cảnh sát!|Tolong! Panggil polisi!|助けて！警察を呼んで！|救命！快报警！|도와주세요! 경찰 불러 주세요!'};
+const FIRM=[['🙅','Non merci, je ne suis pas ⟨intéressé/intéressée⟩','no'],['✋','Laissez-moi tranquille !','alone'],['👮','Je vais appeler la police','police'],['🆘','Au secours ! Appelez la police !','help']];
+const DIET=[
+['🥜','Sans cacahuètes','ไม่ใส่ถั่วลิสง|Sin cacahuetes|No peanuts|Senza arachidi|Sem amendoins|Sem amendoim|Ohne Erdnüsse|Zonder pinda’s|Χωρίς φιστίκια|Bez kikirikija|Yer fıstığı olmasın|Bez orzeszków ziemnych|Bez arašídů|Utan jordnötter|Без арахиса|بدون فول سوداني|मूँगफली के बिना|Không đậu phộng|Tanpa kacang tanah|ピーナッツなしで|不要花生|땅콩 빼 주세요'],
+['🦐','Sans fruits de mer','ไม่ใส่อาหารทะเล|Sin marisco|No seafood|Senza frutti di mare|Sem marisco|Sem frutos do mar|Ohne Meeresfrüchte|Zonder zeevruchten|Χωρίς θαλασσινά|Bez plodova mora|Deniz ürünü olmasın|Bez owoców morza|Bez mořských plodů|Utan skaldjur|Без морепродуктов|بدون مأكولات بحرية|समुद्री भोजन के बिना|Không hải sản|Tanpa makanan laut|シーフードなしで|不要海鲜|해산물 빼 주세요'],
+['🐖','Sans porc','ไม่ใส่หมู|Sin cerdo|No pork|Senza maiale|Sem porco|Sem carne de porco|Ohne Schweinefleisch|Zonder varkensvlees|Χωρίς χοιρινό|Bez svinjetine|Domuz eti olmasın|Bez wieprzowiny|Bez vepřového|Utan fläsk|Без свинины|بدون لحم خنزير|सूअर के मांस के बिना|Không thịt heo|Tanpa babi|豚肉なしで|不要猪肉|돼지고기 빼 주세요'],
+['🌾','Sans gluten','ไม่ใส่แป้งสาลี (กลูเตน)|Sin gluten|Gluten-free|Senza glutine|Sem glúten|Sem glúten|Glutenfrei|Glutenvrij|Χωρίς γλουτένη|Bez glutena|Glütensiz|Bez glutenu|Bez lepku|Glutenfritt|Без глютена|بدون غلوتين|ग्लूटेन के बिना|Không có gluten|Tanpa gluten|グルテンなしで|不要含麸质的|글루텐 없이 해 주세요'],
+['🌿','Sans coriandre','ไม่ใส่ผักชี|Sin cilantro|No coriander (cilantro)|Senza coriandolo|Sem coentros|Sem coentro|Ohne Koriander|Zonder koriander|Χωρίς κόλιανδρο|Bez korijandra|Kişniş olmasın|Bez kolendry|Bez koriandru|Utan koriander|Без кинзы|بدون كزبرة|हरा धनिया नहीं|Không ngò|Tanpa daun ketumbar|パクチーなしで|不要香菜|고수 빼 주세요'],
+['🌶️','Pas épicé','ไม่เผ็ด|Sin picante|Not spicy|Non piccante|Sem picante|Sem pimenta|Nicht scharf|Niet pittig|Όχι καυτερό|Nije ljuto|Acı olmasın|Nieostre|Nepálivé|Inte starkt|Не острое|بدون حار|तीखा नहीं|Không cay|Tidak pedas|辛くしないで|不要辣|안 맵게 해 주세요'],
+['🧊','Sans glaçons','ไม่ใส่น้ำแข็ง|Sin hielo|No ice|Senza ghiaccio|Sem gelo|Sem gelo|Ohne Eis|Zonder ijs|Χωρίς πάγο|Bez leda|Buzsuz|Bez lodu|Bez ledu|Utan is|Без льда|بدون ثلج|बर्फ़ के बिना|Không đá|Tanpa es|氷なしで|不要冰|얼음 빼 주세요'],
+['🥛','Sans lait','ไม่ใส่นม|Sin lácteos|No dairy (milk)|Senza latticini|Sem lacticínios|Sem laticínios|Ohne Milchprodukte|Zonder zuivel|Χωρίς γαλακτοκομικά|Bez mliječnih proizvoda|Süt ürünü olmasın|Bez nabiału|Bez mléčných výrobků|Utan mejeriprodukter|Без молочных продуктов|بدون ألبان|दूध के बिना|Không sữa|Tanpa susu|乳製品なしで|不要奶制品|유제품 빼 주세요'],
+['🥩','Sans viande','ไม่ใส่เนื้อสัตว์ (มังสวิรัติ)|Sin carne (vegetariano)|No meat (vegetarian)|Senza carne (vegetariano)|Sem carne (vegetariano)|Sem carne (vegetariano)|Ohne Fleisch (vegetarisch)|Zonder vlees (vegetarisch)|Χωρίς κρέας (χορτοφαγικό)|Bez mesa (vegetarijansko)|Etsiz (vejetaryen)|Bez mięsa (wegetariańskie)|Bez masa (vegetariánské)|Utan kött (vegetariskt)|Без мяса (вегетарианское)|بدون لحم (نباتي)|मांस के बिना (शाकाहारी)|Không thịt (ăn chay)|Tanpa daging (vegetarian)|肉なしで（ベジタリアン）|不要肉（素食）|고기 빼 주세요 (채식)'],
+['🥚','Sans œufs','ไม่ใส่ไข่|Sin huevo|No egg|Senza uova|Sem ovo|Sem ovo|Ohne Ei|Zonder ei|Χωρίς αυγό|Bez jaja|Yumurtasız|Bez jajek|Bez vajec|Utan ägg|Без яиц|بدون بيض|अंडे के बिना|Không trứng|Tanpa telur|卵なしで|不要鸡蛋|계란 빼 주세요']];
+const BP=[
+['head','🤕','Tête','หัว|la cabeza|head|la testa|a cabeça|a cabeça|Kopf|hoofd|κεφάλι|glava|baş|głowa|hlava|huvudet|голова|الرأس|सिर|đầu|kepala|頭|头|머리'],
+['throat','🗣','Gorge','คอ|la garganta|throat|la gola|a garganta|a garganta|Hals|keel|λαιμός|grlo|boğaz|gardło|krk|halsen|горло|الحلق|गला|họng|tenggorokan|喉|喉咙|목'],
+['chest','🫁','Poitrine','หน้าอก|el pecho|chest|il petto|o peito|o peito|Brust|borst|στήθος|prsa|göğüs|klatka piersiowa|hrudník|bröstet|грудь|الصدر|सीना|ngực|dada|胸|胸口|가슴'],
+['belly','🤢','Ventre','ท้อง|el vientre|stomach|la pancia|a barriga|a barriga|Bauch|buik|κοιλιά|trbuh|karın|brzuch|břicho|magen|живот|البطن|पेट|bụng|perut|お腹|肚子|배'],
+['back','🧍','Dos','หลัง|la espalda|back|la schiena|as costas|as costas|Rücken|rug|πλάτη|leđa|sırt|plecy|záda|ryggen|спина|الظهر|पीठ|lưng|punggung|背中|背|등'],
+['arm','💪','Bras','แขน|el brazo|arm|il braccio|o braço|o braço|Arm|arm|χέρι|ruka|kol|ręka|paže|armen|рука|الذراع|बाँह|cánh tay|lengan|腕|手臂|팔'],
+['leg','🦵','Jambe','ขา|la pierna|leg|la gamba|a perna|a perna|Bein|been|πόδι|noga|bacak|noga|noha|benet|нога|الساق|टाँग|chân|kaki|脚（あし）|腿|다리'],
+['foot','🦶','Pied','เท้า|el pie|foot|il piede|o pé|o pé|Fuß|voet|πέλμα|stopalo|ayak|stopa|chodidlo|foten|стопа|القدم|पैर|bàn chân|telapak kaki|足|脚|발'],
+['teeth','🦷','Dents','ฟัน|los dientes|teeth|i denti|os dentes|os dentes|Zähne|tanden|δόντια|zubi|diş|zęby|zuby|tänderna|зубы|الأسنان|दाँत|răng|gigi|歯|牙|이'],
+['skin','🩹','Peau (démangeaisons)','ผิวหนัง (คัน)|la piel (picor)|skin (itching)|la pelle (prurito)|a pele (comichão)|a pele (coceira)|Haut (Juckreiz)|huid (jeuk)|δέρμα (φαγούρα)|koža (svrbež)|cilt (kaşıntı)|skóra (swędzenie)|kůže (svědění)|huden (klåda)|кожа (зуд)|الجلد (حكة)|त्वचा (खुजली)|da (ngứa)|kulit (gatal)|皮膚（かゆみ）|皮肤（痒）|피부 (가려움)']];
+const SIX=[['✅','Oui',ANS.yn[1][0][2]],['❌','Non',ANS.yn[1][1][2]],
+['📍','Ici','ที่นี่|Aquí|Here|Qui|Aqui|Aqui|Hier|Hier|Εδώ|Ovdje|Burada|Tutaj|Tady|Här|Здесь|هنا|यहाँ|Ở đây|Di sini|ここ|这里|여기'],
+['⏳','Plus tard','ทีหลัง|Más tarde|Later|Più tardi|Mais tarde|Mais tarde|Später|Later|Αργότερα|Kasnije|Sonra|Później|Později|Senare|Позже|لاحقاً|बाद में|Lát nữa|Nanti|あとで|待会儿|나중에'],
+['✋','Attendez','รอก่อน|Espere|Wait|Aspetti|Espere|Espere|Warten Sie|Wacht even|Περιμένετε|Pričekajte|Bekleyin|Proszę poczekać|Počkejte|Vänta|Подождите|انتظر|रुकिए|Chờ một chút|Tunggu sebentar|待ってください|请等一下|기다리세요'],
+['💰','Combien ? (taper le prix)','เท่าไหร่|¿Cuánto?|How much?|Quanto?|Quanto?|Quanto?|Wie viel?|Hoeveel?|Πόσο;|Koliko?|Ne kadar?|Ile?|Kolik?|Hur mycket?|Сколько?|كم؟|कितना?|Bao nhiêu?|Berapa?|いくら？|多少钱？|얼마예요?','price']];
+{const e=Object.entries(ANS);for(const [k] of e)delete ANS[k];ANS.six=['6 réponses',SIX];for(const [k,v] of e)ANS[k]=v}
+ansSet='six';
+{const _a=ansUI;ansUI=function(){_a();$('aGrid').classList.toggle('six',ansSet==='six')}}
+
+/* ---- thèmes : destination, homme / femme, batterie ---- */
+const PAL={th:['#0d6b5e','#14b8a6'],es:['#b5502c','#e8925a'],mx:['#9a3412','#d97706'],pe:['#9f1d2c','#d97757'],ar:['#2b6cb0','#6aa9dc'],co:['#a16207','#2563eb'],gb:['#1e3a6e','#c8102e'],us:['#1f3a68','#b22234'],ca:['#b91c1c','#e86a6a'],au:['#0e5a8a','#e09a2f'],ie:['#16794a','#e8862a'],ph:['#1d4ed8','#e5a00d'],sg:['#c0262d','#e8676f'],it:['#2f6b3a','#c8553d'],pt:['#145c3b','#c1272d'],br:['#127a3e','#d9ae1a'],de:['#2d2d2d','#b8860b'],at:['#a4161a','#d9777c'],ch:['#c8102e','#7a7a7a'],nl:['#d4561b','#2f5d9b'],gr:['#1d5fa8','#4f9fe0'],hr:['#1f4e8c','#d1495b'],tr:['#b3202a','#2a9d8f'],pl:['#b0233a','#8d99a6'],cz:['#1f4f8f','#d7263d'],se:['#1b5a96','#d9ae1a'],ru:['#2c3e7a','#b23a48'],ma:['#a8322d','#1f7a4d'],eg:['#9a6f22','#1e5f8c'],ae:['#0f6b53','#b8902b'],jo:['#8a2433','#2f7a52'],in:['#c2571a','#1f8a70'],vn:['#b91c1c','#e08e0b'],idn:['#b4232f','#2a9d8f'],jp:['#4a5568','#e98aa6'],cn:['#a4161a','#d4961c'],kr:['#2a4d8f','#cd2e3a']};
+if(S.sexTheme===undefined)S.sexTheme=true;
+function themeApply(){const R=document.documentElement,c=ctry(),p=PAL[c&&c.id]||['#0f5e63','#2a9db5'];
+ const fem=S.sex==='f'&&S.sexTheme&&!S.sunny&&!S.eco;R.classList.toggle('fem',fem);R.classList.toggle('eco',!!S.eco&&!S.sunny);
+ let st=$('themeV');if(!st){st=document.createElement('style');st.id='themeV';document.head.appendChild(st)}
+ st.textContent=`:root:not(.sunny):not(.eco):not(.fem){--a:${p[0]};--a2:${p[1]}}`;
+ const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=S.eco?'#000000':fem?'#EC4899':S.sunny?'#003d40':p[0];sexQUI()}
+function sexQUI(){const b=$('sexQ');if(b)b.innerHTML=S.sex==='f'?'<b>♀</b> F':'<b>♂</b> H';const t=$('tSex');if(t){t.textContent=S.sex==='f'?'♀':'♂';t.title=S.sex==='f'?'Accords au féminin':'Accords au masculin'}
+ const c=$('cSex');if(c)for(const x of c.children)x.setAttribute('aria-pressed',x.dataset.cs===(S.sex==='f'?'f':'m'))}
+function setSex(v){S.sex=v;save();themeApply();const k=cur&&cur.key;head();if(k){const it=item(k);if(it){cur={...it,key:k};$('tMsg').textContent=it.tr;fit();heroPr()}}render();if(!$('set').hidden)setUI();if(!$('card').hidden&&!$('cardV').hidden)cardView()}
+/* en-tête : sélecteur ♂/♀ + bandeau horloge / hors ligne */
+{const bar=document.querySelector('.bar'),b=document.createElement('button');b.className='ib';b.id='sexQ';b.setAttribute('aria-label','Homme ou femme');bar.insertBefore(b,$('lang').nextSibling);
+ b.onclick=()=>setSex(S.sex==='f'?'m':'f');
+ const s=document.createElement('div');s.className='strip';s.innerHTML='<span class="clk2" id="clk2"></span><span class="sr"><button id="offB">…</button></span>';bar.after(s);s.querySelector('.sr').appendChild($('netBtn'))}
+$('sexSeg').onclick=e=>{const b=e.target.closest('[data-sex]');if(b)setSex(b.dataset.sex)};
+{const _s=setUI;setUI=function(){_s();$('sexOpt').hidden=false;$('sexOpt').querySelector('small').textContent='Accords et politesse (thaï khrap/kha, espagnol, italien, portugais, grec, russe, arabe, hindi…) et thème rose en mode Femme';for(const id of ['eco','sexTheme']){$(id).classList.toggle('on',!!S[id]);$(id).textContent=S[id]?'Oui':'Non'}}}
+for(const id of ['eco','sexTheme'])$(id).onclick=()=>{S[id]=!S[id];save();themeApply();setUI()};
+{const _sa=sunApply;sunApply=function(){_sa();themeApply()}}
+$('sunny').onclick=()=>{S.sunny=!S.sunny;save();sunApply()};
+const hm=tz=>{try{return new Intl.DateTimeFormat('fr-FR',{timeZone:tz,hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){return''}};
+function clk2(){const c=ctry(),el=$('clk2');if(!el)return;const fr=hm('Europe/Paris');
+ if(c&&c.tz!=='Europe/Paris'&&hm(c.tz)!==fr)el.innerHTML=`Ici <b>${hm(c.tz)}</b> · France <b>${fr}</b>`;else el.innerHTML=`${c?c.fl+' ':''}<b>${fr}</b>${c&&c.tz!=='Europe/Paris'?' · même heure qu’en France':''}`}
+setInterval(clk2,20000);
+{const _ch=$('lang').onchange;$('lang').onchange=e=>{_ch(e);themeApply();clk2();vCheck();offCheck()}}
+
+/* ---- carte Hero : phonétique, pastille, onde, voix lente, retourner ---- */
+{const tin=document.querySelector('.them .tin'),lb=$('tLbl'),ps=document.createElement('span');ps.className='pst';ps.id='tSex';
+ const pr=document.createElement('div');pr.className='tpr';pr.id='tPr';$('tMsg').after(pr);
+ const nv=document.createElement('div');nv.className='nov';nv.id='tNoV';nv.hidden=true;nv.textContent='Voix locale absente : montre la phrase ou lis la phonétique';pr.after(nv);
+ const wv=document.createElement('div');wv.className='wave';wv.innerHTML='<i></i><i></i><i></i><i></i><i></i>';nv.after(wv);
+ const pf=document.createElement('i');pf.className='perf';wv.after(pf);
+ const ta=tin.querySelector('.ta');
+ const mk=(id,t,l)=>{const b=document.createElement('button');b.className='sm';b.id=id;b.textContent=t;b.setAttribute('aria-label',l);return b};
+ const sl=mk('tSlow','🐢','Voix lente'),ro=mk('tRot','⟲','Retourner'),an=mk('tAns','👉','Réponses');
+ ta.insertBefore(sl,$('fullBtn'));ta.appendChild(ro);ta.insertBefore(an,$('favBtn'));
+ const lr=document.createElement('div');lr.className='lrow';lb.parentNode.insertBefore(lr,lb);lr.append(ps,lb)}
+function heroPr(){const p=$('tPr');if(!p)return;p.textContent=cur&&cur.pr?cur.pr:'';p.hidden=!p.textContent}
+{const _h=head;head=function(){_h();heroPr();sexQUI()}}
+{const _sh=show;show=function(it,key,force){_sh(it,key,force);heroPr()}}
+$('tSlow').onclick=()=>{const o=S.slow;S.slow=true;say(cur?cur.tr:$('tMsg').textContent,true);S.slow=o};
+$('tRot').onclick=()=>{S.flip=!S.flip;save();topUI()};
+$('tAns').onclick=()=>openAns('six');
+let spT=0;setInterval(()=>{const on=!!(SS&&SS.speaking);if(on){spT=spT||Date.now()}else spT=0;document.documentElement.classList.toggle('speaking',on&&Date.now()-spT<25000)},300);
+
+/* ---- voix locale présente ? ---- */
+function vCheck(){if(!SS)return;const vs=SS.getVoices();if(!vs.length)return;const c=L(S.lang)[2].toLowerCase(),n=v=>v.lang.toLowerCase().replace('_','-');
+ const ok=vs.some(v=>(n(v)===c||n(v).startsWith(c.slice(0,2)))&&v.localService!==false);
+ document.documentElement.classList.toggle('novoice',!ok);$('tNoV').hidden=ok;S.vOk=S.vOk||{};S.vOk[S.lang]=ok}
+if(SS){try{SS.addEventListener('voiceschanged',vCheck)}catch(e){}}setTimeout(vCheck,600);setTimeout(vCheck,2500);
+
+/* ---- plein écran : phonétique + verrou anti-fausse manip ---- */
+function lockify(wrap,fn){const b=document.createElement('button');b.className='lockB';b.textContent='🔓';b.setAttribute('aria-label','Verrouiller');fn.appendChild(b);
+ let t=null,tip=null,jt=0;const unlock=()=>{wrap.classList.remove('locked');b.textContent='🔓';if(tip)tip.remove();tip=null};
+ b.addEventListener('click',()=>{if(Date.now()-jt<800)return;if(wrap.classList.contains('locked')){if(!tip){tip=document.createElement('div');tip.className='lockT';tip.textContent='Appui long sur 🔒 pour déverrouiller';wrap.appendChild(tip);setTimeout(()=>{if(tip&&wrap.classList.contains('locked'))tip.style.opacity='.0'},2500)}return}
+  wrap.classList.add('locked');b.textContent='🔒';try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}});
+ const st=e=>{if(!wrap.classList.contains('locked'))return;t=setTimeout(()=>{unlock();jt=Date.now();try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(e){}},900)},en=()=>clearTimeout(t);
+ b.addEventListener('touchstart',st,{passive:true});b.addEventListener('mousedown',st);b.addEventListener('touchend',en);b.addEventListener('mouseup',en);b.addEventListener('touchcancel',en);
+ b.addEventListener('contextmenu',e=>e.preventDefault());return unlock}
+const unlockFull=lockify($('full'),$('full').querySelector('.fn'));
+const unlockCard=lockify($('cardV'),$('cardV').querySelector('.fn'));
+{const _of=openFull;openFull=function(){unlockFull();_of()}}
+$('fullBtn').onclick=()=>openFull();
+{const _bs=bigShow;bigShow=function(...a){unlockCard();_bs(...a)}}
+{const _cv=cardView;cardView=function(){unlockCard();_cv()}}
+$('cShow').onclick=()=>cardView();
+function cardShow(html,speech,noRot){unlockCard();$('cvBox').innerHTML=html;cardSpeech=speech||'';$('cvBox').classList.toggle('rot',!noRot&&!!S.flip);$('cardV').hidden=false;if(speech)say(speech,false)}
+
+/* ---- montrer un texte libre ---- */
+function ftShow(t,rot){t=String(t||'').trim();if(!t)return;S.ft=[t,...(S.ft||[]).filter(x=>x!==t)].slice(0,6);save();
+ $('fta').hidden=true;cur={tr:t,pr:'',fr:'',key:null};$('tMsg').textContent=t;fit();heroPr();topUI();unlockFull();openFull();$('fBox').classList.toggle('rot',rot!==false)}
+function ftaUI(){$('ftL').innerHTML=(S.ft||[]).map((t,i)=>`<button class="row" data-ft="${i}"><b>${esc(t)}</b><span>⤢</span></button>`).join('')||'<p class="hint">Rien pour l’instant.</p>'}
+$('ftGo').onclick=()=>ftShow($('ftT').value,true);$('ftGo2').onclick=()=>ftShow($('ftT').value,false);
+$('ftL').onclick=e=>{const b=e.target.closest('[data-ft]');if(b)ftShow(S.ft[+b.dataset.ft],true)};
+$('ftPaste').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t&&t.trim()){$('ftT').value=t;ftShow(t,true);return}}catch(e){}
+ $('ftT').focus();alert('Touche longuement la zone de texte puis « Coller », et ensuite « Montrer retourné ».')};
+
+/* ---- stockage local des plans (IndexedDB) ---- */
+let mdbP=null;function mdb(){return mdbP||(mdbP=new Promise((ok,ko)=>{const r=indexedDB.open('passerelle-maps',1);r.onupgradeneeded=()=>r.result.createObjectStore('maps',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}))}
+async function mTx(mode,fn){const d=await mdb();return new Promise((ok,ko)=>{const t=d.transaction('maps',mode),s=t.objectStore('maps');const r=fn(s);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>ko(t.error)})}
+const mAll=()=>mTx('readonly',s=>s.getAll()).catch(()=>[]);
+const mGet=id=>mTx('readonly',s=>s.get(id)).catch(()=>null);
+let mUrls=[];const mUrl=b=>{const u=URL.createObjectURL(b);mUrls.push(u);return u};
+
+/* ---- vol & réservation ---- */
+const TPF=[['tpFl','fl'],['tpAir','air'],['tpDt','dt'],['tpGt','gt'],['tpRt','rt'],['tpHn','hn'],['tpHa','ha'],['tpHt','ht'],['tpBk','bk'],['tpCd','cd'],['tpNo','no']];
+const trip=()=>S.trip||(S.trip={});
+function hotelAddr(){const t=trip();return t.ha||(S.card&&S.card.hotel)||''}
+function tripView(){const t=trip(),d=t.dt?new Date(t.dt):null,F=(l,v,w)=>v?`<div class="${w||''}"><small>${l}</small><b>${esc(v)}</b></div>`:'';
+ if(!t.fl&&!t.hn&&!t.bk&&!t.cd)return'';
+ return`<div class="bp"><div class="bh"><small>${esc(t.air||'Mon vol')}</small><b>${esc(t.fl||'—')} ${t.rt?'· '+esc(t.rt):''}</b>${d&&!isNaN(d)?`<small>${d.toLocaleString('fr-FR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small>`:''}</div>
+ <div class="bg">${F('Terminal / porte',t.gt)}${F('Hôtel',t.hn)}${F('Réservation',t.bk)}${t.cd?`<div class="w"><small>Code d’entrée / boîte à clés</small><b class="code">${esc(t.cd)}</b></div>`:''}${F('Téléphone hôtel',t.ht)}${F('Notes',t.no,'w')}</div></div>`}
+async function tripUI(){const t=trip();for(const [id,k] of TPF)$(id).value=t[k]||'';if(!t.ha&&S.card&&S.card.hotel)$('tpHa').value=S.card.hotel;$('tpView').innerHTML=tripView();
+ const m=await mGet('hotel');$('tpMapS').textContent=m?'✓ Plan enregistré : il s’affiche dans « Retour à l’hôtel ».':'Aucun plan pour l’instant (capture d’écran de Plans ou Google Maps).';$('tpMapX').hidden=!m}
+for(const [id,k] of TPF)$(id).oninput=()=>{trip()[k]=$(id).value.trim();save();$('tpView').innerHTML=tripView()};
+$('tpMap').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const b=await shrink(f);await mTx('readwrite',s=>s.put({id:'hotel',t:'Plan de l’hôtel',n:'',b,d:Date.now()}));tripUI()}catch(err){alert('Image impossible à lire.')}};
+$('tpMapX').onclick=async()=>{await mTx('readwrite',s=>s.delete('hotel'));tripUI()};
+$('tpShow').onclick=()=>{const t=trip(),r=twg(G.resa);cardShow(`<h3>${esc(r)}</h3><div class="bigt">${esc(t.bk||'—')}</div><div class="fl"><small>Nom</small><div>${esc(S.card&&S.card.name||'')}</div></div>${t.hn?`<div class="fl"><small>Hôtel</small><div>${esc(t.hn)}</div></div>`:''}<div class="fl"><div style="opacity:.7">« J’ai une réservation »</div></div>`,r)};
+$('tpHome').onclick=()=>{$('trip').hidden=true;hotelGo()};
+async function hotelGo(){const a=hotelAddr(),t=trip();if(!a){openOv('trip');setTimeout(()=>{$('tpHa').focus()},200);alert('Ajoute d’abord l’adresse de ton hôtel (en écriture locale si possible).');return}
+ const ph=tw(TXP.taxi),m=await mGet('hotel');
+ cardShow(`<h3>${esc(ph)}</h3><div class="bigt mid" style="font-size:clamp(24px,7vw,40px)">${esc(a)}</div>${t.hn?`<div class="fl"><div>${esc(t.hn)}</div></div>`:''}${t.ht?`<a class="tel" href="tel:${esc(t.ht.replace(/[^\d+]/g,''))}">📞 ${esc(t.ht)}</a>`:''}${m?`<img class="hmap" src="${mUrl(m.b)}" alt="Plan">`:''}<div class="fl"><div style="opacity:.7">« Emmenez-moi à cette adresse, s’il vous plaît »</div></div>`,ph)}
+
+/* ---- plans hors ligne ---- */
+async function plansUI(){mUrls.forEach(u=>URL.revokeObjectURL(u));mUrls=[];const L2=(await mAll()).filter(x=>x.id!=='hotel').sort((a,b)=>a.d-b.d);
+ $('plL').innerHTML=L2.map(x=>`<div class="plan" data-pl="${x.id}"><img src="${mUrl(x.b)}" alt=""><div><b>${esc(x.t||'Plan')}</b><small>${esc(x.n||'')}</small></div><button aria-label="Ouvrir">⤢</button></div>`).join('')||'<p class="hint">Aucun plan enregistré.</p>'}
+$('plF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const b=await shrink(f);await mTx('readwrite',s=>s.put({id:'m'+Date.now(),t:$('plT').value.trim()||'Plan',n:$('plN').value.trim(),b,d:Date.now()}));$('plT').value=$('plN').value='';plansUI()}catch(err){alert('Image impossible à lire.')}};
+let pvId=null;
+$('plL').onclick=async e=>{const r=e.target.closest('[data-pl]');if(!r)return;const x=await mGet(r.dataset.pl);if(!x)return;pvId=x.id;$('pvT').innerHTML=esc(x.t||'Plan')+(x.n?`<small>${esc(x.n)}</small>`:'');$('pvI').src=mUrl(x.b);$('pvI').classList.remove('z');$('planV').hidden=false};
+$('pvZ').onclick=()=>$('pvI').classList.toggle('z');$('pvI').ondblclick=()=>$('pvI').classList.toggle('z');
+$('pvX').onclick=()=>{$('planV').hidden=true};
+$('pvD').onclick=async()=>{if(!pvId||!confirm('Supprimer ce plan ?'))return;await mTx('readwrite',s=>s.delete(pvId));$('planV').hidden=true;plansUI()};
+
+/* ---- horloge visuelle ---- */
+let ckM=null;
+const ckLoc=s=>{const l=DIG[S.lang];return l?s.replace(/\d/g,d=>[...l][+d]):''};
+function ckSvg(h,m){const a=(h%12+m/60)*30,b=m*6,pt=(g,r)=>[60+r*Math.sin(g*Math.PI/180),60-r*Math.cos(g*Math.PI/180)].map(v=>v.toFixed(1));
+ let t='';for(let i=0;i<12;i++){const [x1,y1]=pt(i*30,48),[x2,y2]=pt(i*30,i%3?52:55);t+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${i%3?2:4}" stroke-linecap="round"/>`}
+ const [hx,hy]=pt(a,30),[mx,my]=pt(b,44),day=h>=6&&h<19;
+ return`<svg viewBox="0 0 120 120" role="img" aria-label="Horloge"><circle cx="60" cy="60" r="57" fill="${day?'#fff7dc':'#1f2a44'}" stroke="currentColor" stroke-width="3"/>${t}<line x1="60" y1="60" x2="${hx}" y2="${hy}" stroke="${day?'#1e1e1e':'#fff'}" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="60" x2="${mx}" y2="${my}" stroke="#d92d20" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="#d92d20"/><text x="60" y="88" text-anchor="middle" font-size="12">${day?'☀️':'🌙'}</text></svg>`}
+function ckStr(){const h=Math.floor(ckM/60)%24,m=ckM%60;return[h,m,String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')]}
+function ckNow(){const c=ctry();let s;try{s=new Intl.DateTimeFormat('fr-FR',{timeZone:c?c.tz:undefined,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date())}catch(e){const d=new Date();s=d.getHours()+':'+d.getMinutes()}const [h,m]=s.split(':').map(Number);ckM=h*60+m}
+function ckUI(){if(ckM==null)ckNow();const [h,m,s]=ckStr(),h12=(h%12||12)+':'+String(m).padStart(2,'0')+(h<12?' AM':' PM'),loc=ckLoc(s);
+ $('ckW').innerHTML=ckSvg(h,m)+`<div class="clkd">${s}</div><div class="clkl">${h12}${loc?' · '+loc:''}</div>`;$('ckIn').value=s}
+$('clock').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;ckM=(ckM+ +b.dataset.ck+1440)%1440;ckUI()});
+$('ckIn').oninput=()=>{const [h,m]=$('ckIn').value.split(':').map(Number);if(!isNaN(h)){ckM=h*60+(m||0);ckUI()}};
+$('ckNow').onclick=()=>{ckNow();ckUI()};
+$('ckShow').onclick=()=>{const [h,m,s]=ckStr(),loc=ckLoc(s),hd=twg(G.time);cardShow(`<h3>${esc(hd)}</h3><div class="clkw" style="color:inherit">${ckSvg(h,m)}<div class="clkd">${s}</div><div class="clkl" style="color:inherit;opacity:.8">${(h%12||12)+':'+String(m).padStart(2,'0')+(h<12?' AM':' PM')}${loc?' · '+loc:''}</div></div>`,'')};
+
+/* ---- je suis perdu(e) ---- */
+function lostGo(){const a=hotelAddr(),p=twg(G.lost),s=twg(G.seek);
+ cardShow(`<h3>🧭</h3><div class="bigt mid" style="font-size:clamp(26px,7.5vw,44px)">${esc(p)}</div>${a?`<div class="fl"><small>${esc(s)}</small><div style="font-size:24px;font-weight:900">${esc(a)}</div></div>`:''}<div class="fl"><div style="opacity:.7">« ${frg('Excusez-moi, je suis ⟨perdu/perdue⟩. Pouvez-vous m’aider, s’il vous plaît ?')} »</div></div>`,p)}
+
+/* ---- sans… (restaurant) ---- */
+function dietUI(){const D=S.diet||[];$('dgL').innerHTML=DIET.map((d,i)=>`<button data-dg="${i}" aria-pressed="${D.includes(i)}"><span class="no-ic">${d[0]}</span>${esc(d[1])}</button>`).join('')}
+$('dgL').onclick=e=>{const b=e.target.closest('[data-dg]');if(!b)return;const i=+b.dataset.dg,D=S.diet||[];S.diet=D.includes(i)?D.filter(x=>x!==i):[...D,i];save();dietUI()};
+$('dgShow').onclick=()=>{const D=(S.diet||[]).slice().sort((a,b)=>a-b);if(!D.length){alert('Coche au moins un élément.');return}const hd=twg(G.diet),it=D.map(i=>DIET[i]);
+ cardShow(`<h3>${esc(hd)}</h3><div class="dshow">${it.map(d=>`<div><span class="no-ic">${d[0]}</span><span><b>${esc(tw(d[2]))}</b><small>${esc(d[1])}</small></span></div>`).join('')}</div>`,hd+' '+it.map(d=>tw(d[2])).join('. '))};
+
+/* ---- douleur ---- */
+let pnSel=[],pnLv=0;const PCOL=['#bbf7d0','#bbf7d0','#d9f99d','#fef08a','#fde68a','#fed7aa','#fdba74','#fca5a5','#f87171','#ef4444'],PFACE=['🙂','🙂','🙂','😐','😐','😟','😣','😖','😫','😭'];
+function painUI(){$('bpL').innerHTML=BP.map(b=>`<button data-bpb="${b[0]}" aria-pressed="${pnSel.includes(b[0])}">${b[1]} ${esc(b[2])}</button>`).join('');
+ document.querySelectorAll('#pain [data-bp]').forEach(e=>e.classList.toggle('on',pnSel.includes(e.dataset.bp)));
+ $('pnS').innerHTML=Array.from({length:10},(_,i)=>`<button data-pn="${i+1}" style="background:${PCOL[i]}" aria-pressed="${pnLv===i+1}">${i+1}<small>${PFACE[i]}</small></button>`).join('')}
+$('pain').addEventListener('click',e=>{const z=e.target.closest('[data-bp],[data-bpb]');if(z){const k=z.dataset.bp||z.dataset.bpb;pnSel=pnSel.includes(k)?pnSel.filter(x=>x!==k):[...pnSel,k];painUI();return}
+ const p=e.target.closest('[data-pn]');if(p){pnLv=+p.dataset.pn;painUI()}});
+$('pnShow').onclick=()=>{if(!pnSel.length&&!pnLv){alert('Touche l’endroit où tu as mal.');return}const parts=BP.filter(b=>pnSel.includes(b[0])),hd=twg(G.hurt),lv=pnLv?tw(G.lvl).replace('X',pnLv):'';
+ cardShow(`<h3>${esc(hd)}</h3>${parts.map(b=>`<div class="bigt" style="margin:8px 0;font-size:clamp(30px,9vw,56px)">${b[1]} ${esc(tw(b[3]))}</div>`).join('')}${pnLv?`<div class="pbig" style="text-align:center">${PFACE[pnLv-1]} ${pnLv}/10</div><div class="fl" style="text-align:center"><div>${esc(lv)}</div></div>`:''}<div class="fl"><div style="opacity:.7">${esc(parts.map(b=>b[2]).join(', '))}${pnLv?' · douleur '+pnLv+'/10':''}</div></div>`,[hd,parts.map(b=>tw(b[3])).join(', '),lv].filter(Boolean).join(' '))};
+
+/* ---- SOS zéro panique ---- */
+{const o=$('sos'),h2=o.querySelector('h2');h2.textContent='Zéro panique';
+ const med=document.createElement('button');med.className='medbig';med.id='sMed';med.textContent='❤ Lire mon alerte médicale';h2.after(med);
+ const s1=document.createElement('p');s1.className='sec';s1.textContent='Numéros d’urgence (touche pour appeler)';med.after(s1);
+ const emb=document.createElement('div');emb.id='sEmb';$('ems').after(emb);
+ const s2=document.createElement('p');s2.className='sec';s2.textContent='Phrases fermes (touche pour montrer et dire)';const fm=document.createElement('div');fm.className='firm';fm.id='sFirm';
+ $('sPos').after(s2);s2.after(fm)}
+function sosUI(){const c=ctry(),e=c?(S.emb||{})[c.id]||'':'',ea=c?(S.embA||{})[c.id]||'':'';
+ $('sEmb').innerHTML=c?`<p class="sec">Ambassade de France${c?' · '+esc(c.n):''}</p><div class="emb">${e?`<a href="tel:${esc(e.replace(/[^\d+]/g,''))}">📞 ${esc(e)}</a>`:'<small class="hint">Note le numéro avant de partir :</small>'}
+ <input class="in1" id="sEmbN" placeholder="Numéro (+…)" value="${esc(e)}" inputmode="tel" style="margin-top:6px"><textarea class="in" id="sEmbA" rows="2" placeholder="Adresse de l’ambassade ou du consulat" style="margin-top:6px">${esc(ea)}</textarea>
+ <a class="lnk" href="https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/" target="_blank" rel="noopener">Trouver l’adresse (France Diplomatie, avec internet) ›</a></div>`:'';
+ if(c){$('sEmbN').oninput=()=>{(S.emb=S.emb||{})[c.id]=$('sEmbN').value.trim();save()};$('sEmbA').oninput=()=>{(S.embA=S.embA||{})[c.id]=$('sEmbA').value.trim();save()}}
+ $('sFirm').innerHTML=FIRM.map((f,i)=>`<button data-fm="${i}">${f[0]} ${esc(frg(f[1]))}</button>`).join('')}
+$('sFirm').onclick=e=>{const b=e.target.closest('[data-fm]');if(!b)return;const f=FIRM[+b.dataset.fm],t=twg(G[f[2]]);cardShow(`<div class="bigt" style="font-size:clamp(34px,10vw,64px)">${esc(t)}</div><div class="fl"><div style="opacity:.7">« ${esc(frg(f[1]))} »</div></div>`,t);say(t,true)};
+$('sMed').onclick=()=>{const c=S.card||{};if(!c.name&&!(c.alg||[]).length&&!c.blood&&!c.meds&&!c.contact){$('sos').hidden=true;openOv('card');alert('Remplis d’abord ta carte (allergies, groupe sanguin, traitement, contact).');return}cardView();setTimeout(()=>say(cardSpeech,true),150)};
+
+/* ---- badge hors ligne ---- */
+async function offCheck(){let app=false;try{app=!!(navigator.serviceWorker&&navigator.serviceWorker.controller)&&!!(await caches.match('./index.html'))}catch(e){}
+ S._app=app;const b=$('offB');if(b){b.textContent=app?'✓ Prêt hors ligne':'⚠ Pas encore hors ligne';b.classList.toggle('no',!app)}return app}
+$('offB').onclick=async()=>{const app=await offCheck();let nd=0,np=0;try{nd=(await dAll()).filter(x=>!x.p||x.p===S.prof).length}catch(e){}try{np=(await mAll()).length}catch(e){}
+ const c=S.card||{},card=!!(c.name||(c.alg||[]).length||c.blood||c.meds),n=keysOf(-1).length;vCheck();const vo=S.vOk&&S.vOk[S.lang];
+ const I=(ok,t,s)=>`<div class="oi"><span>${ok?'✅':'⚠️'}</span><div>${t}<small>${s}</small></div></div>`;
+ $('ofL').innerHTML=I(app,'Appli enregistrée dans le téléphone',app?'Elle s’ouvre même en mode avion.':'Ouvre-la une fois avec internet depuis l’écran d’accueil, puis attends quelques secondes.')+
+ I(true,n+' phrases prêtes en '+L(S.lang)[1],'Incluses dans l’appli, sans réseau.')+
+ I(card,'Carte médicale',card?'Remplie et stockée sur ce téléphone.':'Pas encore remplie : ▣ Ma carte.')+
+ I(true,nd+' document'+(nd>1?'s':'')+' dans Mes papiers'+(S.pin?' · 🔒 code PIN':''),'Photos stockées sur ce téléphone.')+
+ I(np>0,np+' plan'+(np>1?'s':'')+' hors ligne','Captures d’itinéraires et plan de l’hôtel.')+
+ I(vo!==false,'Voix '+L(S.lang)[1],vo===false?'Pas de voix locale : montre l’écran ou lis la phonétique. Pour l’ajouter : '+(ANDROID?'Paramètres → Synthèse vocale → installer la langue.':'Réglages → Accessibilité → Contenu énoncé → Voix.'):'Installée sur le téléphone.');
+ $('offi').hidden=false};
+setTimeout(offCheck,1500);if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('controllerchange',()=>setTimeout(offCheck,800));
+
+/* ---- prix : montants rapides, pourboire, date du taux ---- */
+{const p=$('pN'),qa=document.createElement('div');qa.className='qamt';qa.id='pQA';p.after(qa);
+ const tp=document.createElement('div');tp.id='pTip';tp.innerHTML='<p class="sec">Pourboire</p><div class="tipb"><button data-tp="5">5 %</button><button data-tp="10">10 %</button><button data-tp="15">15 %</button></div><div class="tipr" id="pTipR"></div>';$('pConv').after(tp)}
+let tipP=0;
+function qMul(){const c=curOf(),r=c?rateOf(c[2]):1;return r>=5000?1000:r>=500?100:r>=120?10:1}
+{const _p=priceUI;priceUI=function(){_p();const m=qMul(),c=curOf();$('pQA').innerHTML=[20,50,100,200,500,1000].map(v=>`<button data-qa="${v*m}">${(v*m).toLocaleString('fr-FR')}</button>`).join('');
+ const cc=ctry(),v=pv(),r=c?rateOf(c[2]):1;
+ if(c&&S.ratesT&&S.ratesT[c[2]]&&S.rates[c[2]])$('pHint').textContent='Taux saisi par toi le '+new Date(S.ratesT[c[2]]).toLocaleDateString('fr-FR')+'. Efface-le pour revenir au taux automatique'+(S.fx&&S.fx.t?' (du '+new Date(S.fx.t).toLocaleDateString('fr-FR')+')':'')+'.';
+ else if(c&&!(S.fx&&S.fx.r&&S.fx.r[c[2]]))$('pHint').textContent='Pas encore de taux : entre celui du bureau de change, l’appli le retient hors ligne.';
+ const w=S.lang==='th'?'฿':c?c[2]:'€';
+ $('pTipR').innerHTML=(tipP&&!isNaN(v)?`Pourboire ${tipP} % : <b>${fmt(v*tipP/100,0)} ${w}</b> · total <b>${fmt(v*(1+tipP/100),0)} ${w}</b>${c&&r>0?' (≈ '+fmt(v*(1+tipP/100)/r)+' €)':''}<br>`:'')+`<small>${cc?esc(cc.fl+' '+cc.n+' : '+cc.tip):'Choisis un pays dans la Fiche pays.'}</small>`}}
+$('price').addEventListener('click',e=>{const q=e.target.closest('[data-qa]');if(q){$('pN').value=q.dataset.qa;priceUI();return}const t=e.target.closest('[data-tp]');if(t){tipP=+t.dataset.tp===tipP?0:+t.dataset.tp;for(const b of t.parentNode.children)b.classList.toggle('on',+b.dataset.tp===tipP);priceUI()}});
+$('pN').oninput=()=>priceUI();
+$('pRate').addEventListener('input',()=>{const c=curOf();if(c){S.ratesT=S.ratesT||{};S.ratesT[c[2]]=Date.now();save()}});
+
+/* ---- budget restant par jour ---- */
+{const d=document.createElement('div');d.id='eBud';$('eL').parentNode.insertBefore(d,$('eL').previousElementSibling);
+ d.innerHTML='<div class="budget" id="eBudV"></div><div class="row2"><div><label class="lab" for="eBT">Budget total du voyage (€)</label><input class="in1" id="eBT" inputmode="decimal" placeholder="1500"></div><div><label class="lab" for="eBD">Date de retour</label><input class="in1" id="eBD" type="date"></div></div>'}
+function budUI(){const B=S.bud||{},c=curOf();$('eBT').value=B.t||'';$('eBD').value=B.d||'';
+ let tot=0;for(const x of S.exp||[]){const r=x.c==='EUR'?1:(x.r||rateOf(x.c));if(r>0)tot+=x.a/r}
+ const bt=parseFloat(String(B.t||'').replace(',','.'));if(!(bt>0)){$('eBudV').innerHTML='<b>Budget</b><small>Entre ton budget total et ta date de retour : l’appli calcule ce qu’il te reste par jour.</small>';return}
+ let days=null;if(B.d){const end=new Date(B.d+'T23:59:59'),now=new Date();days=Math.max(1,Math.ceil((end-now)/864e5))}
+ const left=bt-tot,pd=days?left/days:null,r=c?rateOf(c[2]):NaN;
+ $('eBudV').innerHTML=pd!=null?`<small>Il te reste environ</small><b>${fmt(pd,0)} € / jour${c&&r>0?' <span style="font-size:.6em">≈ '+fmt(pd*r,0)+' '+(S.lang==='th'?'฿':c[2])+'</span>':''}</b><small>${fmt(left,0)} € sur ${fmt(bt,0)} € · ${days} jour${days>1?'s':''} restant${days>1?'s':''}</small>`:`<small>Il te reste</small><b>${fmt(left,0)} €</b><small>Ajoute ta date de retour pour voir le montant par jour.</small>`}
+$('eBT').oninput=()=>{(S.bud=S.bud||{}).t=$('eBT').value;save();budUI()};$('eBD').oninput=()=>{(S.bud=S.bud||{}).d=$('eBD').value;save();budUI()};
+{const _e=expUI;expUI=function(){_e();budUI()}}
+
+/* ---- Ma carte : sélecteur H/F synchronisé ---- */
+{const d=document.createElement('div');d.className='opt';d.innerHTML='<div>Je suis<small>Accords, politesse et thème</small></div><div class="seg" id="cSex"><button data-cs="m">Homme</button><button data-cs="f">Femme</button></div>';
+ $('cProf').closest('.prof').after(d);$('cSex').onclick=e=>{const b=e.target.closest('[data-cs]');if(b)setSex(b.dataset.cs)}}
+
+/* ---- accueil : favoris du jour, bento, nouveaux outils ---- */
+TOOLS.push(['parler','qa','✍','Montrer un texte','fta'],['comp','qc','🚫','Sans… (resto)','diet'],['comp','qe','🩺','Douleur','pain'],['comp','qd','🕒','Horloge','clock'],['prat','qg','🏨','Retour hôtel','hotelGo'],['prat','qi','🗺','Plans hors ligne','plans'],['prat','qb','🧭','Je suis perdu·e','lost'],['voy','qj','✈','Vol & résa','trip']);
+for(const t of TOOLS)if(t[4]==='docs')t[3]='Mes papiers 🔒';
+{const _hh=homeHTML;homeHTML=function(){const F=favs().slice(0,5),t=trip();
+ const fav=F.length?`<p class="sec">⭐ Mes favoris du jour</p><div class="favrow">${F.map(k=>{const it=item(k);return it?`<button class="row chip" data-k="${k}"><small>${esc(it.fr)}</small><b>${esc(it.tr)}</b></button>`:''}).join('')}</div>`:'';
+ const pass=t.fl||t.hn||t.bk?`<button class="pass" data-open="trip"><small>${t.fl?'✈ '+esc(t.fl)+(t.gt?' · '+esc(t.gt):''):'🛏 Ma réservation'}</small><span>🎫</span><b>${esc(t.hn||t.rt||t.air||'Mon voyage')}</b>${t.cd?`<small>Code : ${esc(t.cd)}</small>`:''}</button>`:'';
+ const bento=`<div class="bento"><button class="w2" data-open="hotelGo"><b>🏨</b>Retour à l’hôtel<small>${hotelAddr()?'Adresse prête pour le chauffeur':'À remplir une fois'}</small></button><button class="lost" data-open="lost"><b>🧭</b>${frg('⟨Perdu/Perdue⟩ ?')}<small>Demander de l’aide</small></button>
+ <button data-open="fta"><b>✍</b>Montrer<small>un texte</small></button><button data-open="diet"><b>🚫</b>Sans…<small>au resto</small></button><button data-open="pain"><b>🩺</b>Douleur<small>médecin</small></button></div>`;
+ return fav+pass+bento+_hh().replace(/^<p class="sec">Mes favoris<\/p>[\s\S]*?(?=<div class="gtabs">)/,'')}}
+{const _o=openOv;openOv=function(id){if(id==='hotelGo'){hotelGo();return}if(id==='lost'){lostGo();return}
+ _o(id);if(id==='fta')ftaUI();if(id==='trip')tripUI();if(id==='plans')plansUI();if(id==='clock'){ckNow();ckUI()}if(id==='diet')dietUI();if(id==='pain')painUI();if(id==='sos')sosUI();if(id==='answ')$('aGrid').classList.toggle('six',ansSet==='six')}}
+/* recherche : montrer le texte tapé tel quel */
+{const _r=render;render=function(){_r();const raw=$('q').value.trim();if(raw){const b=document.createElement('button');b.className='go b';b.id='qShow';b.textContent='⤢ Montrer ce texte tel quel, en grand';$('list').prepend(b)}else{const g=$('list').querySelector('.golive'),bt=$('list').querySelector('.bento');if(g&&bt)bt.after(g)}dockUI()}}
+$('q').oninput=render;
+$('list').addEventListener('click',e=>{if(e.target.closest('#qShow')){e.stopPropagation();ftShow($('q').value,true)}},true);
+
+/* ---- dock ---- */
+function dockUI(){const d=$('dock');if(!d)return;for(const b of d.children)b.setAttribute('aria-current',String(b.dataset.dk==='ph'))}
+$('dock').onclick=e=>{const b=e.target.closest('[data-dk]');if(!b)return;const k=b.dataset.dk;
+ document.querySelectorAll('.ov:not([hidden])').forEach(o=>{o.hidden=true});
+ if(k==='ph'){go(-1);return}if(k==='live'){if(online())openConv();else alert('Le Live a besoin d’internet. Sans réseau : 👉 Pointer, les phrases prêtes et « Montrer un texte ».');return}
+ if(k==='answ'){openAns('six');return}openOv(k)};
+
+/* ---- aide ---- */
+AIDE.push(['✨','Nouveautés · Édition Signature',`<ul><li><b>♂ H / ♀ F</b> en haut : change les accords (thaï khrap/kha, espagnol, italien, portugais, grec, russe, arabe, hindi…) et le thème (rose en mode Femme, désactivable dans ⚙).</li><li>Le thème prend les <b>couleurs du pays</b> choisi. ⚙ → <b>Économie de batterie</b> : fond noir, sans animations.</li><li>Bandeau : <b>heure ici et en France</b>, badge <b>Prêt hors ligne</b> (touche-le pour le détail).</li><li>Carte du haut : phonétique, 🐢 voix lente, ⟲ retourner, 👉 6 grosses réponses (Oui, Non, Ici, Plus tard, Attendez, Combien).</li><li>En plein écran, <b>🔓</b> verrouille l’écran pour que la personne en face ne le quitte pas par erreur (appui long pour déverrouiller).</li><li>Accueil : favoris du jour, 🏨 Retour à l’hôtel, 🧭 Perdu·e, ✍ Montrer un texte, 🚫 Sans… au resto, 🩺 Douleur.</li><li>Nouveaux outils : ✈ Vol & résa, 🗺 Plans hors ligne, 🕒 Horloge, pourboire et montants rapides dans Prix, budget par jour dans Dépenses, SOS « Zéro panique ».</li><li>Barre du bas : Phrases, Live, Pointer, Prix, Ma carte.</li></ul>`]);
+
+/* v51 init */
+if(!S.mig51){S.mig51=1;if(S.eco===undefined)S.eco=false;save()}
+themeApply();clk2();dockUI();
+
 head();netUI();render();
 }
 </script>
