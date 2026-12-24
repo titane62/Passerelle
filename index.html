@@ -283,7 +283,7 @@ html.speaking .wave i{animation:wv .9s ease-in-out infinite}
 .sm{width:46px;height:46px;font-size:17px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 /* accueil bento */
 .me{padding:10px 14px 0}
-.list{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.list{padding-bottom:16px}
 .favrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}
 .favrow::-webkit-scrollbar{display:none}
 .row.chip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:0 0 auto;width:auto;max-width:72%;margin:0;padding:10px 14px;border-radius:18px;box-shadow:var(--sh);border:1px solid var(--line)}
@@ -314,10 +314,12 @@ html.eco .bento .lost{background:#1a120c;color:#f0b98d}
 .ov h2{font-size:clamp(24px,7vw,30px);letter-spacing:-.01em}
 .save,.go{border-radius:18px}
 /* dock */
-.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;border-radius:26px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);box-shadow:0 10px 30px rgba(20,20,40,.18);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
-.dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;border-radius:20px;font-size:11px;font-weight:800;color:var(--mute)}
-.dock button b{font-size:20px;line-height:1.1}
-.dock button[aria-current="true"]{background:var(--a);color:#fff}
+body{height:100vh;height:100dvh}
+.dock{position:relative;flex:none;z-index:8;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:4px 8px calc(2px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:44px;border-radius:14px;font-size:10.5px;font-weight:800;color:var(--mute)}
+.dock button b{font-size:18px;line-height:1.1}
+.dock button[aria-current="true"]{color:var(--a)}
+.dock button[aria-current="true"] b{transform:scale(1.1)}
 html.sunny .dock{background:#fff;border:2px solid #000}
 /* plein écran + verrou */
 .full{background:var(--hero);background-color:var(--a)}
@@ -448,7 +450,7 @@ html.fem .tile,html.fem .row,html.fem .bento button{border-color:#f9d3de}
  <div class="opt"><div>Micro neuf à chaque tour (iPhone)<small>Recharge l'appli entre deux tours de parole pour que le micro fonctionne à chaque fois. Il faut toucher le bouton deux fois.</small></div><button class="tg" id="micFresh"></button></div>
  <div class="opt"><div>Dicter avec le clavier<small>Conversation en direct : utilise le micro du clavier du téléphone (si le micro de l'appli n'écrit rien)</small></div><button class="tg" id="micKb"></button></div>
  <div class="opt"><div>Utiliser internet quand il y en a<small>Conversation en direct et traduction instantanée. Non : tout reste hors ligne.</small></div><button class="tg" id="net"></button></div>
- <p class="hint" style="margin-top:14px"><b>Version 51 · Édition Signature</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
+ <p class="hint" style="margin-top:14px"><b>Version 52 · Édition Signature</b> · Si tu ne vois pas une nouveauté : ferme l'appli complètement et rouvre-la avec internet.</p>
  <h2 style="margin-top:20px;font-size:20px">Sauvegarde & partage</h2>
  <p class="hint">Tout est enregistré dans ce téléphone. Crée un fichier de sauvegarde pour ne rien perdre, ou envoie-le à un compagnon de voyage pour partager tes phrases, adresses, dépenses et check-lists.</p>
  <label class="ck" style="grid-template-columns:28px 1fr"><input type="checkbox" id="bDocs"><span>Inclure les photos de Mes papiers (fichier plus lourd, à n'envoyer qu'à une personne de confiance)</span></label>
